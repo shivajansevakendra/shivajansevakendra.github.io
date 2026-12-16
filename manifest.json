@@ -1,0 +1,22 @@
+{
+  "name": "शिवा जन सेवा केंद्र - दौलतपुर",
+  "short_name": "शिवा जन सेवा",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#061529",
+  "theme_color": "#091e3a",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+
+
