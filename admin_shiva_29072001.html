@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>एडमिन पैनल - शिवा जन सेवा केंद्र</title>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🔒 एडमिन हिसाब - शिवा CSC</div>
+        <nav>
+            <a href="index.html" class="admin-btn" style="background:#334155; text-decoration:none;">← मुख्य वेबसाइट</a>
+        </nav>
+    </header>
+
+    <div class="container" style="max-width: 750px;">
+        <div id="pinScreen" class="admin-box" style="text-align: center; padding: 30px;">
+            <p style="margin-bottom: 10px; font-weight: 600; font-size:1.1rem;">🔒 सुरक्षा पिन दर्ज करें</p>
+            <input type="password" id="adminPinInput" maxlength="4" placeholder="4-अंकों का पिन" style="padding: 10px; font-size: 1.2rem; text-align: center; border: 1px solid #cbd5e1; border-radius: 8px; width: 170px; margin-bottom: 12px;"><br>
+            <button id="unlockBtn" class="btn-sm" style="background: var(--primary); padding:10px 24px;">🔓 अनलॉक करें</button>
+            <p id="pinError" style="color: var(--danger); margin-top: 10px; display: none;">गलत पिन! कृपया पुनः प्रयास करें।</p>
+        </div>
+
+        <div id="adminDashboard" style="display: none;">
+            <div class="stats-grid">
+                <div class="stat-card"><span>💵 कैश (Cash)</span><strong id="dispCash">₹ 0</strong></div>
+                <div class="stat-card"><span>🌐 पोर्टल (Portal)</span><strong id="dispPortal">₹ 0</strong></div>
+                <div class="stat-card"><span>📈 कमाई</span><strong id="dispKamai">₹ 0</strong></div>
+                <div class="stat-card"><span>⏳ उधार</span><strong id="dispUdhaar">₹ 0</strong></div>
+            </div>
+            <div class="admin-box">
+                <h4>💳 नई एंट्री करें</h4>
+                <div class="row">
+                    <select id="txType">
+                        <option value="aeps">AEPS निकासी (कैश -, पोर्टल +)</option>
+                        <option value="deposit">कैश जमा (कैश +, पोर्टल -)</option>
+                        <option value="dmt">मनी ट्रांसफर (कैश +, पोर्टल -)</option>
+                        <option value="csc">CSC ऑनलाइन / पैन / बिल (कैश +)</option>
+                    </select>
+                </div>
+                <div class="row">
+                    <input type="number" id="txAmount" placeholder="राशि (₹)">
+                    <input type="number" id="txComm" placeholder="कमीशन / चार्ज (₹)">
+                    <input type="text" id="txNote" placeholder="ग्राहक का नाम / नोट">
+                </div>
+                <button id="saveTxBtn" class="btn-sm" style="background: var(--success); width: 100%;">✅ एंट्री सेव करें</button>
+            </div>
+
+            <div class="admin-box">
+                <h4>💰 सुबह ओपनिंग बैलेंस और सेटलमेंट</h4>
+                <div class="row">
+                    <input type="number" id="openCash" placeholder="सुबह कैश (₹)">
+                    <input type="number" id="openPortal" placeholder="सुबह पोर्टल (₹)">
+                    <button id="setOpenBtn" class="btn-sm" style="background: var(--primary);">सेट करें</button>
+                </div>
+                <div class="row" style="margin-top: 10px;">
+                    <input type="number" id="settleAmt" placeholder="सेटलमेंट राशि (₹)">
+                    <button id="p2cBtn" class="btn-sm" style="background: #0284c7;">पोर्टल ➔ कैश</button>
+                    <button id="c2pBtn" class="btn-sm" style="background: #d97706;">कैश ➔ पोर्टल</button>
+                </div>
+            </div>
+
+            <div class="admin-box">
+                <h4>💵 नोट गिनती कैलकुलेटर (कुल कैश: <span id="noteTotal">₹ 0</span>)</h4>
+                <div class="note-grid">
+                    <div>₹500 x <input type="number" class="note-in" data-val="500" placeholder="0"></div>
+                    <div>₹200 x <input type="number" class="note-in" data-val="200" placeholder="0"></div>
+                    <div>₹100 x <input type="number" class="note-in" data-val="100" placeholder="0"></div>
+                    <div>₹50 x <input type="number" class="note-in" data-val="50" placeholder="0"></div>
+                    <div>₹20 x <input type="number" class="note-in" data-val="20" placeholder="0"></div>
+                    <div>₹10 x <input type="number" class="note-in" data-val="10" placeholder="0"></div>
+                </div>
+            </div>
+            <div class="admin-box">
+                <h4>📩 ग्राहकों की ऑनलाइन रिक्वेस्ट (<span id="reqCount">0</span>)</h4>
+                <div id="adminReqList" style="font-size: 0.92rem;">कोई नई रिक्वेस्ट नहीं है।</div>
+            </div>
+
+            <div class="admin-box">
+                <h4>🔑 एडमिन पिन बदलें</h4>
+                <div class="row">
+                    <input type="password" id="newPinInput" maxlength="4" placeholder="नया 4-अंकों का पिन">
+                    <button id="chgPinBtn" class="btn-sm" style="background: var(--primary);">पिन अपडेट करें</button>
+                </div>
+            </div>
+
+            <div class="admin-box" style="text-align: center;">
+                <h4 style="margin-bottom: 10px;">📊 दैनिक क्लोजिंग रिपोर्ट</h4>
+                <div class="row" style="justify-content: center;">
+                    <button id="copyBtn" class="btn-sm" style="background: var(--primary);">📋 रिपोर्ट कॉपी करें</button>
+                    <button id="clrBtn" class="btn-sm" style="background: var(--danger);">🗑 नया दिन शुरू करें</button>
+                    <button id="lockBtn" class="btn-sm" style="background: #475569;">🔒 लॉक करें</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main_hisab.js"></script>
+    <script src="shop_config.js"></script>
+    <script src="history_report.js"></script>
+    <script src="udhaar_khata.js"></script>
+    <script src="kharch_rasid.js"></script>
+    <script src="token_autolock.js"></script>
+    <script src="suraksha_lock.js"></script>
+    <script src="upi_payment.js"></script>
+    <script src="public_sync.js"></script>
+    <script src="coaching_module.js"></script>
+</body>
+</html>

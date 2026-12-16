@@ -1,0 +1,4 @@
+<FilesMatch "(vault_9301_shiva_data\.json|server_key_config\.txt|login_attempts\.json)">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
