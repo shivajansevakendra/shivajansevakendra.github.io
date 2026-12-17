@@ -5,10 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>शिवा जन सेवा केंद्र - दौलतपुर, उदयपुर (सरगुजा) | CSC & लोक सेवा केंद्र</title>
-    <meta name="description" content="Shiva Jan Seva Kendra, Daulatpur (Dandgaon), District Surguja, Chhattisgarh. Yahan sabhi online sarkari suvidhayein jaise Aay, Jati, Niwas Praman Patra, PAN Card, aur Digital Seva uplabdh hain.">
-    <meta name="keywords" content="Shiva Jan Seva Kendra, Shiva Jan Seva Kendra Daulatpur, Jan Seva Kendra Dandgaon, CSC Center Surguja, Online Center Daulatpur Chhattisgarh">
+    <meta name="description" content="शिवा जन सेवा केंद्र (Shiva Jan Seva Kendra), ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा (छत्तीसगढ़)। यहाँ आय, जाति, निवास प्रमाण पत्र, पैन कार्ड, आयुष्मान कार्ड और आधार बैंकिंग (AEPS) की सुविधा उपलब्ध है।">
+    <meta name="keywords" content="Shiva Jan Seva Kendra, Shiva Jan Seva Kendra Daulatpur, Jan Seva Kendra Dandgaon, CSC Center Udaipur Surguja, Online Center Daulatpur Chhattisgarh">
     <meta name="geo.region" content="IN-CT">
-    <meta name="geo.placename" content="Daulatpur, Dandgaon, Surguja, Chhattisgarh">
+    <meta name="geo.placename" content="Daulatpur, Dandgaon, Udaipur, Surguja, Chhattisgarh">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
     <link rel="stylesheet" href="design.css">
 </head>
 <body>
@@ -41,11 +43,12 @@
             </div>
             <div class="row" style="margin-bottom: 0;">
                 <input type="text" id="publicTokenInput" placeholder="टोकन नंबर डालें (जैसे: 1001)">
-                <button type="button" id="publicTokenBtn" class="btn-sm" onclick="checkLiveToken()">स्थिति देखें</button>
+                <button type="button" id="publicTokenBtn" class="btn-sm">स्थिति देखें</button>
             </div>
             <div id="publicTokenResult" class="success-banner"></div>
         </div>
     </div>
+
     <div class="container" id="services">
         <div class="section-title">
             <h2>हमारी मुख्य सेवाएँ</h2>
@@ -103,6 +106,7 @@
             </div>
         </div>
     </div>
+
     <div class="container" id="request">
         <div class="two-col">
             <div class="doc-box">
@@ -150,6 +154,7 @@
             </div>
         </div>
     </div>
+
     <footer>
         <div>© 2026 शिवा जन सेवा केंद्र — ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा (छ.ग.)</div>
         <div style="margin-top: 10px;">
@@ -159,7 +164,7 @@
 
     <div class="sticky-bar">
         <a href="tel:+919301034208">📞 कॉल करें</a>
-        <a href="https://wa.me्ते%20शिवा%20जन%20सेवा%20केंद्र,%20मुझे%20एक%20जानकारी%20चाहिए।">💬 WhatsApp</a>
+        <a href="https://wa.me" target="_blank">💬 WhatsApp</a>
     </div>
 
     <script src="main_hisab.js"></script>
@@ -171,24 +176,4 @@
     <script src="coaching_module.js"></script>
     <script src="app_install.js"></script>
 
-    <script>
-        function checkLiveToken() {
-            const num = document.getElementById('publicTokenInput').value.trim();
-            const res = document.getElementById('publicTokenResult');
-            if (!num) {
-                alert('कृपया अपना टोकन नंबर डालें');
-                return;
-            }
-            const tokens = JSON.parse(localStorage.getItem('shiva_app_tokens') || '[]');
-            const found = tokens.find(t => String(t.token || t.id || t.tokenNo) === num);
-            res.style.display = 'block';
-            if (found) {
-                res.innerHTML = '✅ <b>टोकन #' + num + '</b> (' + (found.name || 'ग्राहक') + ') — स्थिति: <b>' + (found.status || 'प्रक्रिया में है') + '</b>';
-            } else {
-                res.innerHTML = '⚠️ टोकन #' + num + ' अभी सिस्टम में उपलब्ध नहीं है। कृपया कुछ देर बाद पुनः जांचें या WhatsApp पर संपर्क करें।';
-            }
-        }
-    </script>
-
 </body>
-</html>
