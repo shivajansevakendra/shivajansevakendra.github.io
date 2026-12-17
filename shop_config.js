@@ -51,7 +51,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const footerEl = document.querySelector("footer");
         if (footerEl) {
-            footerEl.innerHTML = `© 2026 ${cfg.shopName} — ${cfg.address}<br><small style="color:#bae6fd;">${cfg.developerCredit}</small>`;
+            footerEl.innerHTML = `© 2026 ${cfg.shopName} — ${cfg.address}<br><small style="color:#bae6fd;">${cfg.developerCredit}</small>` +
+                '<div style="margin-top: 10px;"><a href="admin_shiva_29072001.html" style="color: #fde68a; text-decoration: none; font-size: 0.82rem; border: 1px solid rgba(253,230,138,0.4); padding: 4px 10px; border-radius: 6px;">🔒 एडमिन पैनल (Shop Login)</a></div>';
         }
 
         setTimeout(() => {
