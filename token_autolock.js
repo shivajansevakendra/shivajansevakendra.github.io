@@ -2,33 +2,24 @@
 document.addEventListener("DOMContentLoaded", function () {
     let tokens = JSON.parse(localStorage.getItem("shiva_app_tokens") || "[]");
 
-    // 1. मुख्य वेबसाइट (index.html) पर ग्राहक के लिए लाइव स्टेटस व रिमार्क जांच बॉक्स
-    const reqSection = document.getElementById("request");
-    if (reqSection && !document.getElementById("adminDashboard")) {
-        const statusWrap = document.createElement("div");
-        statusWrap.className = "container";
-        statusWrap.style.paddingBottom = "0";
-        statusWrap.innerHTML = `
-            <div class="doc-box" style="border-left: 5px solid #d97706; background: #fffbeb;">
-                <h3 style="color: var(--navy-deep, #0f4c81); margin-bottom: 8px;">🔍 अपने आवेदन की लाइव स्थिति (Token Status) जांचें</h3>
-                <p style="font-size: 0.9rem; color: var(--text-sub, #475569); margin-bottom: 12px;">केंद्र से मिला 4-अंकों का टोकन नंबर डालें और अपने काम की स्थिति व संदेश देखें:</p>
-                <div class="row">
-                    <input type="text" id="custTokenInput" maxlength="6" placeholder="टोकन नंबर डालें (जैसे: 1001)" style="max-width: 240px;">
-                    <button type="button" id="checkTokenBtn" class="btn-sm" style="background: #d97706;">स्थिति देखें</button>
-                </div>
-                <div id="tokenResultBox" style="margin-top: 10px; font-size: 0.95rem;"></div>
-            </div>
-        `;
-        reqSection.parentNode.insertBefore(statusWrap, reqSection);
+    const checkBtn = document.getElementById("publicTokenBtn") || document.getElementById("checkTokenBtn");
+    const tokenInp = document.getElementById("publicTokenInput") || document.getElementById("custTokenInput");
+    const resBox = document.getElementById("publicTokenResult") || document.getElementById("tokenResultBox");
 
-        document.getElementById("checkTokenBtn").addEventListener("click", function () {
-            const code = document.getElementById("custTokenInput").value.trim();
-            const resBox = document.getElementById("tokenResultBox");
+    if (checkBtn && tokenInp && resBox && !document.getElementById("adminDashboard")) {
+        checkBtn.onclick = null;
+        checkBtn.addEventListener("click", function () {
+            tokens = JSON.parse(localStorage.getItem("shiva_app_tokens") || "[]");
+            const code = tokenInp.value.trim();
+            resBox.style.display = "block";
+            resBox.style.background = "transparent";
+            resBox.style.border = "none";
+            resBox.style.padding = "0";
             if (!code) {
                 resBox.innerHTML = `<span style="color:#dc2626; font-weight:600;">⚠️ कृपया सही टोकन नंबर डालें।</span>`;
                 return;
             }
-            const found = tokens.find(t => t.token === code);
+            const found = tokens.find(t => String(t.token) === code);
             if (!found) {
                 resBox.innerHTML = `<span style="color:#dc2626; font-weight:600;">❌ टोकन नंबर "${code}" नहीं मिला। कृपया सही नंबर जांचें या केंद्र पर संपर्क करें।</span>`;
             } else {
@@ -37,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     ? `<div style="margin-top:6px; padding:6px 10px; background:#f8fafc; border-left:3px solid #0284c7; font-size:0.88rem;">💬 <strong>केंद्र संदेश (Remark):</strong> ${found.remark}</div>`
                     : "";
                 resBox.innerHTML = `
-                    <div style="background:#fff; padding:14px; border-radius:10px; border:1px solid #cbd5e1; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+                    <div style="background:#fff; padding:14px; border-radius:10px; border:1px solid #cbd5e1; box-shadow:0 2px 8px rgba(0,0,0,0.05); margin-top:8px;">
                         👤 <strong>आवेदक:</strong> ${found.name} &nbsp;|&nbsp; 🛠 <strong>सेवा:</strong> ${found.work}<br>
                         📌 <strong>वर्तमान स्थिति:</strong> <span style="color:${badgeColor}; font-weight:700;">${found.status}</span>
                         ${remarkHtml}
@@ -46,8 +37,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
-
-    // 2. एडमिन पैनल में रिमार्क-युक्त टोकन मैनेजर + 5-मिनट ऑटो-लॉक
     const adminDash = document.getElementById("adminDashboard");
     if (adminDash) {
         const tokBox = document.createElement("div");
@@ -71,7 +60,6 @@ document.addEventListener("DOMContentLoaded", function () {
             <div id="adminTkList" style="max-height: 220px; overflow-y: auto; font-size: 0.86rem;"></div>
         `;
         adminDash.insertBefore(tokBox, adminDash.children[3]);
-
         function renderTokens() {
             const list = document.getElementById("adminTkList");
             if (tokens.length === 0) {
@@ -88,9 +76,9 @@ document.addEventListener("DOMContentLoaded", function () {
                             ${t.remark ? `<br><small style="color:#0284c7;">💬 रिमार्क: ${t.remark}</small>` : ""}
                         </div>
                         <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
-                            <button type="button" onclick="editTokenRemark(${realIdx})" class="btn-sm" style="background:#d97706; padding:4px 7px; font-size:0.76rem;" title="रिमार्क या स्थिति बदलें">✏️</button>
-                            <button type="button" onclick="markTokenReady(${realIdx})" class="btn-sm" style="background:#16a34a; padding:4px 7px; font-size:0.76rem;" title="तैयार मार्क करें">✅</button>
-                            <button type="button" onclick="delToken(${realIdx})" class="btn-sm" style="background:#dc2626; padding:4px 7px; font-size:0.76rem;" title="हटाएं">🗑</button>
+                            <button type="button" onclick="editTokenRemark(${realIdx})" class="btn-sm" style="background:#d97706; padding:4px 7px; font-size:0.76rem;">✏️</button>
+                            <button type="button" onclick="markTokenReady(${realIdx})" class="btn-sm" style="background:#16a34a; padding:4px 7px; font-size:0.76rem;">✅</button>
+                            <button type="button" onclick="delToken(${realIdx})" class="btn-sm" style="background:#dc2626; padding:4px 7px; font-size:0.76rem;">🗑</button>
                         </div>
                     </div>
                 `;
@@ -116,8 +104,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         window.editTokenRemark = function (idx) {
-            const item = tokens[idx];
-            const newRemark = prompt(`टोकन #${item.token} (${item.name}) के लिए नया रिमार्क / संदेश लिखें:`, item.remark || "");
+            const newRemark = prompt(`टोकन #${tokens[idx].token} के लिए नया रिमार्क लिखें:`, tokens[idx].remark || "");
             if (newRemark === null) return;
             tokens[idx].remark = newRemark.trim();
             localStorage.setItem("shiva_app_tokens", JSON.stringify(tokens));
@@ -139,19 +126,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         renderTokens();
 
-        // B. 5-मिनट निष्क्रियता साइलेंट ऑटो-लॉक सुरक्षा
         let idleTimer;
         function resetIdleTimer() {
             clearTimeout(idleTimer);
             if (adminDash.style.display === "block") {
-                idleTimer = setTimeout(() => {
-                    document.getElementById("lockBtn")?.click();
-                }, 5 * 60 * 1000);
+                idleTimer = setTimeout(() => document.getElementById("lockBtn")?.click(), 5 * 60 * 1000);
             }
         }
-        ["click", "touchstart", "keypress", "scroll"].forEach(evt => {
-            document.addEventListener(evt, resetIdleTimer, true);
-        });
+        ["click", "touchstart", "keypress", "scroll"].forEach(evt => document.addEventListener(evt, resetIdleTimer, true));
         document.getElementById("unlockBtn")?.addEventListener("click", () => setTimeout(resetIdleTimer, 100));
     }
 });

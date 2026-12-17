@@ -2,51 +2,29 @@ document.addEventListener("DOMContentLoaded", function () {
     const isAdmin = !!document.getElementById("adminDashboard") || !!document.getElementById("pinScreen");
     const ADMIN_PAGE = "admin_shiva_29072001.html";
 
-    // 1. सही Manifest फाइल लिंक करना
     const manifestLink = document.createElement("link");
     manifestLink.rel = "manifest";
     manifestLink.href = isAdmin ? "admin_manifest.json" : "manifest.json";
     document.head.appendChild(manifestLink);
 
-    // 2. Service Worker रजिस्टर करना
     if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("sw.js").catch(() => {});
     }
 
     let deferredPrompt = null;
 
-    // 3. मुख्य वेबसाइट (Public) पर 'ऐप डाउनलोड करें' बटन जोड़ना
     const heroBtns = document.querySelector(".hero-btns");
     let pubBtn = null;
     if (!isAdmin && heroBtns) {
         pubBtn = document.createElement("button");
         pubBtn.type = "button";
         pubBtn.className = "btn-outline";
-        pubBtn.style.cssText = "background: linear-gradient(135deg, #059669, #047857); border-color: #34d399; cursor: pointer;";
+        pubBtn.style.cssText = "background: linear-gradient(135deg, #059669, #047857); border-color: #34d399; color: #ffffff; cursor: pointer;";
         pubBtn.innerHTML = "📲 ऐप डाउनलोड करें";
         heroBtns.appendChild(pubBtn);
         pubBtn.addEventListener("click", triggerInstall);
     }
 
-    // 4. मुख्य वेबसाइट के ऊपर मेनू और नीचे फुटर में '🔒 एडमिन' बटन जोड़ना
-    const navBar = document.querySelector("header nav");
-    if (!isAdmin && navBar) {
-        const adminNavLink = document.createElement("a");
-        adminNavLink.href = ADMIN_PAGE;
-        adminNavLink.style.cssText = "background: rgba(245, 158, 11, 0.25); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.5);";
-        adminNavLink.innerHTML = "🔒 एडमिन";
-        navBar.appendChild(adminNavLink);
-    }
-
-    const footerEl = document.querySelector("footer");
-    if (!isAdmin && footerEl) {
-        const footerAdminDiv = document.createElement("div");
-        footerAdminDiv.style.marginTop = "12px";
-        footerAdminDiv.innerHTML = `<a href="${ADMIN_PAGE}" style="display:inline-block; background:#1e293b; color:#fde68a; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:0.82rem; border:1px solid #f59e0b;">🔒 एडमिन पैनल (Shop Login)</a>`;
-        footerEl.appendChild(footerAdminDiv);
-    }
-
-    // 5. एडमिन पैनल पर '📲 एडमिन ऐप' बटन (एक लाइन में साफ-सुथरा)
     const headerNav = document.querySelector("header nav") || document.querySelector("header");
     let adminBtn = null;
     if (isAdmin && headerNav) {
@@ -59,7 +37,18 @@ document.addEventListener("DOMContentLoaded", function () {
         adminBtn.addEventListener("click", triggerInstall);
     }
 
-    // 6. ऐप इंस्टॉल पॉप-अप चलाना
+    // फुटर में एडमिन बटन को हमेशा सुरक्षित रखना
+    setTimeout(function () {
+        const footerEl = document.querySelector("footer");
+        if (!isAdmin && footerEl && !footerEl.querySelector('a[href*="admin"]')) {
+            footerEl.style.paddingBottom = "85px";
+            const div = document.createElement("div");
+            div.style.marginTop = "12px";
+            div.innerHTML = `<a href="${ADMIN_PAGE}" style="display:inline-block; background:#1e293b; color:#fde68a; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:0.82rem; border:1px solid #f59e0b;">🔒 एडमिन पैनल (Shop Login)</a>`;
+            footerEl.appendChild(div);
+        }
+    }, 400);
+
     window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredPrompt = e;
@@ -79,3 +68,4 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 });
+

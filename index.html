@@ -2,14 +2,13 @@
 <html lang="hi">
 <head>
     <meta name="google-site-verification" content="TT8E7ueaDf0vXoUs8EmyFJCwx8kF0mSCel9Mer2Gotw" />
-    <title>Shiva Jan Seva Kendra - Daulatpur, Dandgaon, Surguja (C.G.)</title>
-<meta name="description" content="Shiva Jan Seva Kendra, Daulatpur (Dandgaon), District Surguja, Chhattisgarh. Yahan sabhi online sarkari suvidhayein jaise Aay, Jati, Niwas Praman Patra, PAN Card, aur Digital Seva uplabdh hain.">
-<meta name="keywords" content="Shiva Jan Seva Kendra, Shiva Jan Seva Kendra Daulatpur, Jan Seva Kendra Dandgaon, CSC Center Surguja, Online Center Daulatpur Chhattisgarh">
-<meta name="geo.region" content="IN-CT">
-<meta name="geo.placename" content="Daulatpur, Dandgaon, Surguja, Chhattisgarh">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>शिवा जन सेवा केंद्र - दौलतपुर, उदयपुर (सरगुजा)</title>
+    <title>शिवा जन सेवा केंद्र - दौलतपुर, उदयपुर (सरगुजा) | CSC & लोक सेवा केंद्र</title>
+    <meta name="description" content="Shiva Jan Seva Kendra, Daulatpur (Dandgaon), District Surguja, Chhattisgarh. Yahan sabhi online sarkari suvidhayein jaise Aay, Jati, Niwas Praman Patra, PAN Card, aur Digital Seva uplabdh hain.">
+    <meta name="keywords" content="Shiva Jan Seva Kendra, Shiva Jan Seva Kendra Daulatpur, Jan Seva Kendra Dandgaon, CSC Center Surguja, Online Center Daulatpur Chhattisgarh">
+    <meta name="geo.region" content="IN-CT">
+    <meta name="geo.placename" content="Daulatpur, Dandgaon, Surguja, Chhattisgarh">
     <link rel="stylesheet" href="design.css">
 </head>
 <body>
@@ -17,10 +16,10 @@
     <header>
         <div class="logo">🕉 शिवा जन सेवा केंद्र</div>
         <nav>
+            <a href="#token-section">टोकन</a>
             <a href="#services">सेवाएँ</a>
-            <a href="#documents">जरूरी कागजात</a>
-            <a href="#request">ऑनलाइन आवेदन</a>
-            <a href="#contact">पता</a>
+            <a href="#documents">कागजात</a>
+            <a href="#contact">पता व भुगतान</a>
         </nav>
     </header>
 
@@ -33,6 +32,20 @@
             <a href="#documents" class="btn-outline">📄 जरूरी कागजात देखें</a>
         </div>
     </section>
+
+    <div class="container" id="token-section" style="padding-top: 0;">
+        <div class="token-box">
+            <div style="margin-bottom: 10px;">
+                <h3 style="color: var(--navy-deep); font-size: 1.12rem; margin-bottom: 3px;">🔍 अपने आवेदन की लाइव स्थिति (Token Status) जांचें</h3>
+                <p style="color: var(--text-sub); font-size: 0.88rem;">केंद्र से मिला 4-अंकों का टोकन नंबर डालें और अपने काम की लाइव स्थिति देखें:</p>
+            </div>
+            <div class="row" style="margin-bottom: 0;">
+                <input type="text" id="publicTokenInput" placeholder="टोकन नंबर डालें (जैसे: 1001)">
+                <button type="button" id="publicTokenBtn" class="btn-sm" onclick="checkLiveToken()">स्थिति देखें</button>
+            </div>
+            <div id="publicTokenResult" class="success-banner"></div>
+        </div>
+    </div>
     <div class="container" id="services">
         <div class="section-title">
             <h2>हमारी मुख्य सेवाएँ</h2>
@@ -65,6 +78,7 @@
             </div>
         </div>
     </div>
+
     <div class="container" id="documents">
         <div class="section-title">
             <h2>केंद्र आने से पहले जरूरी कागजात (Documents)</h2>
@@ -128,6 +142,7 @@
                 <h3 style="color: var(--primary); margin-bottom: 14px;">📍 केंद्र का पता और समय</h3>
                 <p style="margin-bottom: 12px;"><strong>🏢 केंद्र:</strong> शिवा जन सेवा केंद्र</p>
                 <p style="margin-bottom: 12px;"><strong>📌 पता:</strong><br>ग्राम दौलतपुर, पोस्ट डांडगांव,<br>तहसील उदयपुर, जिला सरगुजा,<br>छत्तीसगढ़</p>
+                <p style="margin-bottom: 12px;"><strong>📞 संपर्क:</strong> <a href="tel:+919301034208" style="color: var(--navy-mid); font-weight: 700; text-decoration: none;">+91 9301034208</a></p>
                 <p style="margin-bottom: 12px;"><strong>⏰ खुलने का समय:</strong><br>सोमवार से शनिवार: सुबह 9:00 बजे से रात 8:00 बजे तक<br>रविवार: सुबह 10:00 बजे से शाम 5:00 बजे तक</p>
                 <p style="background: #f1f5f9; padding: 10px; border-radius: 8px; font-size: 0.9rem;">
                     💡 <strong>सुविधा:</strong> भीड़ से बचने के लिए बगल में दिए गए फॉर्म से अपनी रिक्वेस्ट पहले ही सबमिट कर दें।
@@ -135,12 +150,19 @@
             </div>
         </div>
     </div>
-
     <footer>
-        © 2026 शिवा जन सेवा केंद्र — ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा (छ.ग.)
+        <div>© 2026 शिवा जन सेवा केंद्र — ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा (छ.ग.)</div>
+        <div style="margin-top: 10px;">
+            <a href="admin_shiva_29072001.html" style="color: #fde68a; text-decoration: none; font-size: 0.82rem; border: 1px solid rgba(253,230,138,0.4); padding: 4px 10px; border-radius: 6px;">🔒 एडमिन पैनल (Shop Login)</a>
+        </div>
     </footer>
 
-        <script src="main_hisab.js"></script>
+    <div class="sticky-bar">
+        <a href="tel:+919301034208">📞 कॉल करें</a>
+        <a href="https://wa.me्ते%20शिवा%20जन%20सेवा%20केंद्र,%20मुझे%20एक%20जानकारी%20चाहिए।">💬 WhatsApp</a>
+    </div>
+
+    <script src="main_hisab.js"></script>
     <script src="shop_config.js"></script>
     <script src="customer_whatsapp.js"></script>
     <script src="token_autolock.js"></script>
@@ -148,6 +170,25 @@
     <script src="public_sync.js"></script>
     <script src="coaching_module.js"></script>
     <script src="app_install.js"></script>
+
+    <script>
+        function checkLiveToken() {
+            const num = document.getElementById('publicTokenInput').value.trim();
+            const res = document.getElementById('publicTokenResult');
+            if (!num) {
+                alert('कृपया अपना टोकन नंबर डालें');
+                return;
+            }
+            const tokens = JSON.parse(localStorage.getItem('shiva_app_tokens') || '[]');
+            const found = tokens.find(t => String(t.token || t.id || t.tokenNo) === num);
+            res.style.display = 'block';
+            if (found) {
+                res.innerHTML = '✅ <b>टोकन #' + num + '</b> (' + (found.name || 'ग्राहक') + ') — स्थिति: <b>' + (found.status || 'प्रक्रिया में है') + '</b>';
+            } else {
+                res.innerHTML = '⚠️ टोकन #' + num + ' अभी सिस्टम में उपलब्ध नहीं है। कृपया कुछ देर बाद पुनः जांचें या WhatsApp पर संपर्क करें।';
+            }
+        }
+    </script>
+
 </body>
 </html>
-
