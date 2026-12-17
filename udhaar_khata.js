@@ -1,4 +1,4 @@
-// Independent Module: Customer Udhaar Khata & Request Manager (Auto-Sync Fixed)
+// Independent Module: Customer Udhaar Khata (Conflict-Free with Firebase Live Requests)
 document.addEventListener("DOMContentLoaded", function () {
     const adminDash = document.getElementById('adminDashboard');
     if (!adminDash) return;
@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function renderKhata() {
         const div = document.getElementById('ukListDiv');
+        if (!div) return;
         if (udhaarList.length === 0) {
             div.innerHTML = "<p style='color:#64748b;'>किसी ग्राहक पर उधार बाकी नहीं है।</p>";
             return;
@@ -73,7 +74,9 @@ document.addEventListener("DOMContentLoaded", function () {
         let ledger = JSON.parse(localStorage.getItem('shiva_ledger')) || { cash: 0, portal: 0, kamai: 0, udhaar: 0 };
         ledger.cash += paid;
         localStorage.setItem('shiva_ledger', JSON.stringify(ledger));
-        document.getElementById('dispCash').innerText = "₹ " + ledger.cash;
+        if (document.getElementById('dispCash')) {
+            document.getElementById('dispCash').innerText = "₹ " + ledger.cash;
+        }
 
         if (paid >= item.amt) {
             udhaarList.splice(idx, 1);
@@ -85,34 +88,7 @@ document.addEventListener("DOMContentLoaded", function () {
         renderKhata();
     };
 
-    function enhanceRequests() {
-        const reqDiv = document.getElementById('adminReqList');
-        let reqs = JSON.parse(localStorage.getItem('shiva_requests')) || [];
-        if (reqs.length === 0) return;
-
-        reqDiv.innerHTML = reqs.map((r, i) => `
-            <div style="padding:8px 0; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
-                <div><strong>${i + 1}. ${r.name} (${r.village})</strong><br><small>${r.service} [${r.note || 'कोई नोट नहीं'}]</small></div>
-                <button type="button" onclick="doneRequest(${i})" class="btn-sm" style="background:#16a34a; padding:5px 8px; font-size:0.8rem;">✔ पूरा हुआ</button>
-            </div>
-        `).join('');
-    }
-
-    window.doneRequest = function (i) {
-        let reqs = JSON.parse(localStorage.getItem('shiva_requests')) || [];
-        reqs.splice(i, 1);
-        localStorage.setItem('shiva_requests', JSON.stringify(reqs));
-        document.getElementById('reqCount').innerText = reqs.length;
-        if (reqs.length === 0) {
-            document.getElementById('adminReqList').innerHTML = "कोई नई रिक्वेस्ट नहीं है।";
-        } else {
-            enhanceRequests();
-        }
-    };
-
     document.getElementById('clrBtn')?.addEventListener('click', () => setTimeout(syncUdhaarTotal, 250));
-    document.getElementById('unlockBtn')?.addEventListener('click', () => {
-        setTimeout(() => { enhanceRequests(); syncUdhaarTotal(); }, 100);
-    });
+    document.getElementById('unlockBtn')?.addEventListener('click', () => setTimeout(syncUdhaarTotal, 100));
     renderKhata();
 });
