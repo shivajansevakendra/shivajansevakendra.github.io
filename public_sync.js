@@ -1,6 +1,6 @@
 // Public Live Sync + Firebase Auth (secured). Rules: firebase_rules.json
 const FIREBASE_URL = "https://shiva-csc-default-rtdb.asia-southeast1.firebasedatabase.app";
-const FIREBASE_API_KEY = "YAHAN_APNI_WEB_API_KEY_PASTE_KAREN";
+const FIREBASE_API_KEY = "AIzaSyBlgTQ7UAo5YjTAyCVB52TdgybvG89V3u4";
 const UPI_RE = /^[\w.\-]{2,}@[A-Za-z]{2,}$/;
 
 function escHtml(s) {
