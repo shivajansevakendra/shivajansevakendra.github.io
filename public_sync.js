@@ -1,5 +1,5 @@
 // Public Live Sync Module (GitHub Pages + Firebase Cloud Auto-Sync)
-const FIREBASE_URL = "https://firebasedatabase.app";
+const FIREBASE_URL = "https://" + "shiva-csc-default-rtdb.asia-southeast1.firebasedatabase.app";
 
 function pushToFirebase(showAlert) {
     const publicPayload = {
