@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const shopName = savedCfg.shopName || "शिवा जन सेवा केंद्र";
     const noticeText = savedCfg.notice || "📢 सूचना: पीएम किसान e-KYC, नया आयुष्मान कार्ड, पैन कार्ड, जाति-आय-निवास प्रमाण पत्र एवं सभी बैंकों से आधार निकासी की सुविधा उपलब्ध है।";
 
+    // 1. लाइव दुकान स्टेटस और सूचना पट्टी
     const header = document.querySelector("header");
     if (header) {
         const now = new Date();
@@ -20,28 +21,43 @@ document.addEventListener("DOMContentLoaded", function () {
         header.insertAdjacentElement("afterend", ticker);
     }
 
-    const floatBar = document.createElement("div");
-    floatBar.style.cssText = "position:fixed; bottom:0; left:0; right:0; background:rgba(6,21,41,0.96); backdrop-filter:blur(8px); padding:8px 14px; display:flex; justify-content:center; gap:10px; z-index:950; border-top:1px solid rgba(245,158,11,0.45); box-shadow:0 -4px 14px rgba(0,0,0,0.25);";
-    floatBar.innerHTML = '<a href="tel:+' + SHOP_WHATSAPP + '" style="flex:1; max-width:200px; text-align:center; background:linear-gradient(135deg, #0284c7, #0369a1); color:#fff; padding:9px 12px; border-radius:8px; text-decoration:none; font-weight:700; font-size:0.9rem;">📞 कॉल करें</a>' +
-        '<a href="https://wa.me' + '/' + SHOP_WHATSAPP + '" target="_blank" style="flex:1; max-width:200px; text-align:center; background:linear-gradient(135deg, #16a34a, #15803d); color:#fff; padding:9px 12px; border-radius:8px; text-decoration:none; font-weight:700; font-size:0.9rem;">💬 WhatsApp</a>';
-    document.body.appendChild(floatBar);
+    // 2. नीचे वाली कॉल व WhatsApp पट्टी को अपडेट करना (डबल बार से बचाव)
+    const defaultMsg = encodeURIComponent("नमस्ते " + shopName + ", मुझे एक जानकारी चाहिए।");
+    const waBaseUrl = "https://whatsapp.com" + SHOP_WHATSAPP + "&text=" + defaultMsg;
 
-    const footer = document.querySelector("footer");
-    if (footer) footer.style.paddingBottom = "65px";
+    const existingSticky = document.querySelector(".sticky-bar");
+    if (existingSticky) {
+        const links = existingSticky.querySelectorAll("a");
+        if (links[0]) links[0].href = "tel:+" + SHOP_WHATSAPP;
+        if (links[1]) {
+            links[1].href = waBaseUrl;
+            links[1].target = "_blank";
+        }
+    } else {
+        const floatBar = document.createElement("div");
+        floatBar.className = "sticky-bar";
+        floatBar.innerHTML = '<a href="tel:+' + SHOP_WHATSAPP + '">📞 कॉल करें</a>' +
+            '<a href="' + waBaseUrl + '" target="_blank">💬 WhatsApp</a>';
+        document.body.appendChild(floatBar);
+    }
 
+    // 3. सर्विस कार्ड पर क्लिक करने से सीधे रिक्वेस्ट फॉर्म चुनना
     const serviceSelect = document.getElementById("custService");
     const cards = document.querySelectorAll("#services .card");
     if (serviceSelect && cards.length > 0) {
+        const hasCoachingOpt = serviceSelect.options[0] && serviceSelect.options[0].value.includes("कोचिंग");
         cards.forEach(function (card, idx) {
             card.style.cursor = "pointer";
             card.addEventListener("click", function () {
-                if (serviceSelect.options[idx]) serviceSelect.selectedIndex = idx;
+                const targetIdx = hasCoachingOpt ? idx + 1 : idx;
+                if (serviceSelect.options[targetIdx]) serviceSelect.selectedIndex = targetIdx;
                 const reqEl = document.getElementById("request");
                 if (reqEl) reqEl.scrollIntoView({ behavior: "smooth" });
             });
         });
     }
 
+    // 4. रिक्वेस्ट सबमिट होने पर WhatsApp पर भेजना
     const reqForm = document.getElementById("reqForm");
     if (reqForm) {
         reqForm.addEventListener("submit", function () {
@@ -54,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
             try { navigator.clipboard.writeText(msg); } catch (e) {}
 
             setTimeout(function () {
-                window.open("https://wa.me" + "/" + SHOP_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+                window.open("https://whatsapp.com" + SHOP_WHATSAPP + "&text=" + encodeURIComponent(msg), "_blank");
             }, 350);
         });
     }
