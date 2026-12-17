@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>एडमिन पैनल - शिवा जन सेवा केंद्र</title>
+    <link rel="icon" type="image/png" href="admin_logo.png">
+    <link rel="apple-touch-icon" href="admin_logo.png">
     <link rel="stylesheet" href="design.css">
 </head>
 <body>
     <header>
         <div class="logo">🔒 एडमिन हिसाब - शिवा CSC</div>
         <nav>
-            <a href="index.html" class="admin-btn" style="background:#334155; text-decoration:none;">← मुख्य वेबसाइट</a>
+            <a href="index.html" class="btn-sm" style="background:#334155; text-decoration:none; padding:6px 12px; font-size:0.84rem;">← मुख्य वेबसाइट</a>
         </nav>
     </header>
 
@@ -19,16 +21,17 @@
             <p style="margin-bottom: 10px; font-weight: 600; font-size:1.1rem;">🔒 सुरक्षा पिन दर्ज करें</p>
             <input type="password" id="adminPinInput" maxlength="4" placeholder="4-अंकों का पिन" style="padding: 10px; font-size: 1.2rem; text-align: center; border: 1px solid #cbd5e1; border-radius: 8px; width: 170px; margin-bottom: 12px;"><br>
             <button id="unlockBtn" class="btn-sm" style="background: var(--primary); padding:10px 24px;">🔓 अनलॉक करें</button>
-            <p id="pinError" style="color: var(--danger); margin-top: 10px; display: none;">गलत पिन! कृपया पुनः प्रयास करें।</p>
+            <p id="pinError" style="color: #dc2626; margin-top: 10px; display: none; font-weight: 600;">गलत पिन! कृपया पुनः प्रयास करें।</p>
         </div>
 
         <div id="adminDashboard" style="display: none;">
-            <div class="stats-grid">
-                <div class="stat-card"><span>💵 कैश (Cash)</span><strong id="dispCash">₹ 0</strong></div>
-                <div class="stat-card"><span>🌐 पोर्टल (Portal)</span><strong id="dispPortal">₹ 0</strong></div>
-                <div class="stat-card"><span>📈 कमाई</span><strong id="dispKamai">₹ 0</strong></div>
-                <div class="stat-card"><span>⏳ उधार</span><strong id="dispUdhaar">₹ 0</strong></div>
+            <div class="stat-grid">
+                <div class="stat-card"><span>💵 कैश (Cash)</span><br><strong id="dispCash" style="font-size:1.15rem;">₹ 0</strong></div>
+                <div class="stat-card" style="border-left-color: #0284c7;"><span>🌐 पोर्टल (Portal)</span><br><strong id="dispPortal" style="font-size:1.15rem;">₹ 0</strong></div>
+                <div class="stat-card" style="border-left-color: #059669;"><span>📈 कमाई</span><br><strong id="dispKamai" style="font-size:1.15rem; color:#059669;">₹ 0</strong></div>
+                <div class="stat-card" style="border-left-color: #d97706;"><span>⏳ उधार</span><br><strong id="dispUdhaar" style="font-size:1.15rem; color:#dc2626;">₹ 0</strong></div>
             </div>
+
             <div class="admin-box">
                 <h4>💳 नई एंट्री करें</h4>
                 <div class="row">
@@ -44,7 +47,7 @@
                     <input type="number" id="txComm" placeholder="कमीशन / चार्ज (₹)">
                     <input type="text" id="txNote" placeholder="ग्राहक का नाम / नोट">
                 </div>
-                <button id="saveTxBtn" class="btn-sm" style="background: var(--success); width: 100%;">✅ एंट्री सेव करें</button>
+                <button id="saveTxBtn" class="btn-sm" style="background: #059669; width: 100%;">✅ एंट्री सेव करें</button>
             </div>
 
             <div class="admin-box">
@@ -72,6 +75,7 @@
                     <div>₹10 x <input type="number" class="note-in" data-val="10" placeholder="0"></div>
                 </div>
             </div>
+
             <div class="admin-box">
                 <h4>📩 ग्राहकों की ऑनलाइन रिक्वेस्ट (<span id="reqCount">0</span>)</h4>
                 <div id="adminReqList" style="font-size: 0.92rem;">कोई नई रिक्वेस्ट नहीं है।</div>
@@ -87,9 +91,9 @@
 
             <div class="admin-box" style="text-align: center;">
                 <h4 style="margin-bottom: 10px;">📊 दैनिक क्लोजिंग रिपोर्ट</h4>
-                <div class="row" style="justify-content: center;">
+                <div class="row" style="justify-content: center; flex-wrap: wrap;">
                     <button id="copyBtn" class="btn-sm" style="background: var(--primary);">📋 रिपोर्ट कॉपी करें</button>
-                    <button id="clrBtn" class="btn-sm" style="background: var(--danger);">🗑 नया दिन शुरू करें</button>
+                    <button id="clrBtn" class="btn-sm" style="background: #dc2626;">🗑 नया दिन शुरू करें</button>
                     <button id="lockBtn" class="btn-sm" style="background: #475569;">🔒 लॉक करें</button>
                 </div>
             </div>
