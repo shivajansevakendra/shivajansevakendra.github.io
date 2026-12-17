@@ -17,7 +17,8 @@ document.addEventListener("DOMContentLoaded", function () {
         ticker.style.cssText = "background:linear-gradient(90deg, #b45309, #c2410c); color:#fff; padding:6px 10px; font-size:0.84rem; font-weight:600; display:flex; align-items:center; gap:8px;";
         ticker.innerHTML = '<span style="background:#061529; color:#fde68a; padding:2px 8px; border-radius:12px; font-size:0.74rem; white-space:nowrap;">' + statusText + '</span>' +
             '<marquee scrollamount="5">' + noticeText + '</marquee>';
-        header.insertAdjacentElement("afterend", ticker);
+        const slot = document.getElementById("tickerSlot");
+        if (slot) slot.appendChild(ticker); else header.insertAdjacentElement("afterend", ticker);
     }
 
     const defaultMsg = encodeURIComponent("नमस्ते " + shopName + ", मुझे एक जानकारी चाहिए।");

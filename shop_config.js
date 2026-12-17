@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const contactBox = document.getElementById("contact");
         if (contactBox) {
             contactBox.innerHTML = `
-                <h3 style="color: var(--aero-blue-dark, #0f4c81); margin-bottom: 14px;">📍 केंद्र का पता और समय</h3>
+                <h2 style="color: var(--aero-blue-dark, #0f4c81); margin-bottom: 14px; font-size: 1.17rem;">📍 केंद्र का पता और समय</h2>
                 <p style="margin-bottom: 12px;"><strong>🏢 केंद्र:</strong> ${cfg.shopName}</p>
                 <p style="margin-bottom: 12px;"><strong>📌 पता:</strong><br>${cfg.address.replace(/,/g, ",<br>")}</p>
                 <p style="margin-bottom: 12px;"><strong>📞 संपर्क नंबर:</strong> +91 ${cfg.phone}</p>

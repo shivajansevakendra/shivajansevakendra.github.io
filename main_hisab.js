@@ -1,10 +1,12 @@
 // Shiva Jan Seva Kendra - Main Script (Part 1 of 3 - Bug Free)
 document.addEventListener("DOMContentLoaded", function () {
-  let currentPin = localStorage.getItem('shiva_admin_pin') || atob("NTU3NQ==");
+  let currentPin = localStorage.getItem('shiva_admin_pin') || "";
   let ledger = JSON.parse(localStorage.getItem('shiva_ledger')) || { cash: 0, portal: 0, kamai: 0, udhaar: 0 };
   let requests = JSON.parse(localStorage.getItem('shiva_requests')) || [];
 
   const $ = id => document.getElementById(id);
+  const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function reloadLedger() { ledger = JSON.parse(localStorage.getItem('shiva_ledger')) || ledger; }
 
   function updateUI() {
     if ($('dispCash')) $('dispCash').innerText = "₹ " + ledger.cash;
@@ -21,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
       } else {
         reqDiv.innerHTML = requests.map((r, i) => `
           <div style="padding:6px 0; border-bottom:1px solid #eee;">
-            <strong>${i + 1}. ${r.name} (${r.village})</strong> - ${r.service} [${r.note || 'कोई विवरण नहीं'}]
+            <strong>${i + 1}. ${esc(r.name)} (${esc(r.village)})</strong> - ${esc(r.service)} [${esc(r.note || 'कोई विवरण नहीं')}]
           </div>
         `).join('');
       }
@@ -51,7 +53,12 @@ document.addEventListener("DOMContentLoaded", function () {
   $('unlockBtn')?.addEventListener('click', function () {
     const entered = $('adminPinInput')?.value || '';
     if ($('adminPinInput')) $('adminPinInput').value = '';
-    if (entered === currentPin) {
+    if (!currentPin && /^\d{4}$/.test(entered)) {
+      currentPin = entered; localStorage.setItem('shiva_admin_pin', entered);
+      alert("✅ आपका नया पिन सेट हो गया है। इसे याद रखें।");
+    }
+    if (currentPin && entered === currentPin) {
+      reloadLedger();
       if ($('pinScreen')) $('pinScreen').style.display = 'none';
       if ($('adminDashboard')) $('adminDashboard').style.display = 'block';
       if ($('pinError')) $('pinError').style.display = 'none';
@@ -73,6 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   $('saveTxBtn')?.addEventListener('click', function () {
+    reloadLedger();
     const type = $('txType')?.value;
     const amt = parseFloat($('txAmount')?.value) || 0;
     const comm = parseFloat($('txComm')?.value) || 0;
@@ -93,6 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   // Shiva Jan Seva Kendra - Main Script (Part 3 of 3 - Bug Free)
   $('setOpenBtn')?.addEventListener('click', function () {
+    reloadLedger();
     const c = parseFloat($('openCash')?.value);
     const p = parseFloat($('openPortal')?.value);
     if (!isNaN(c)) ledger.cash = c;
@@ -104,6 +113,7 @@ document.addEventListener("DOMContentLoaded", function () {
   $('p2cBtn')?.addEventListener('click', function () {
     const amt = parseFloat($('settleAmt')?.value) || 0;
     if (amt > 0) {
+      reloadLedger();
       ledger.portal -= amt;
       ledger.cash += amt;
       if ($('settleAmt')) $('settleAmt').value = '';
@@ -114,6 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
   $('c2pBtn')?.addEventListener('click', function () {
     const amt = parseFloat($('settleAmt')?.value) || 0;
     if (amt > 0) {
+      reloadLedger();
       ledger.cash -= amt;
       ledger.portal += amt;
       if ($('settleAmt')) $('settleAmt').value = '';
@@ -148,6 +159,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   $('copyBtn')?.addEventListener('click', function () {
+    reloadLedger();
     const rep = `🕉 शिवा जन सेवा केंद्र (दौलतपुर, उदयपुर)\n💵 कैश: ₹${ledger.cash}\n🌐 पोर्टल: ₹${ledger.portal}\n📈 कमाई: ₹${ledger.kamai}\n⏳ उधार: ₹${ledger.udhaar}`;
     navigator.clipboard.writeText(rep);
     alert("दैनिक रिपोर्ट कॉपी हो गई!");

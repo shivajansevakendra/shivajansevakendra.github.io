@@ -1,226 +1,102 @@
-// Security Shield Module: Encrypted Private Vault Sync & Rate Limiting (All 9 Modules)
+// Security Module: Firebase-login protected cloud vault + PIN rate limiting
 document.addEventListener("DOMContentLoaded", function () {
     const adminDash = document.getElementById("adminDashboard");
     if (!adminDash) return;
 
-    const FIREBASE_VAULT_URL = "https://" + "shiva-csc-default-rtdb.asia-southeast1.firebasedatabase.app/private_vault_9301.json";
-
-    function getVaultKey() {
-        return localStorage.getItem("shiva_server_secret") || "Shiva@9301#CSC";
+    const KEYS = {
+        ledger: ["shiva_ledger", {}], history: ["shiva_tx_history", []], udhaarKhata: ["shiva_udhaar_khata", []],
+        coachingStudents: ["shiva_coaching_students", []], expenses: ["shiva_expenses", []],
+        monthlyLog: ["shiva_monthly_log", []], appTokens: ["shiva_app_tokens", []], whiteLabelCfg: ["csc_white_label_cfg", {}]
+    };
+    function snapshotObj() {
+        const o = {};
+        Object.keys(KEYS).forEach(k => { try { o[k] = JSON.parse(localStorage.getItem(KEYS[k][0]) || "null") || KEYS[k][1]; } catch (e) { o[k] = KEYS[k][1]; } });
+        o.shopUpiId = localStorage.getItem("shiva_shop_upi_id") || "";
+        return o;
     }
+    const snap = () => JSON.stringify(snapshotObj());
 
-    function lockData(plainStr, key) {
-        let out = "";
-        for (let i = 0; i < plainStr.length; i++) {
-            out += String.fromCharCode(plainStr.charCodeAt(i) ^ key.charCodeAt(i % key.length));
-        }
-        return btoa(unescape(encodeURIComponent(out)));
-    }
-
-    function unlockData(cipherStr, key) {
+    async function pushVault(showAlert) {
         try {
-            const raw = decodeURIComponent(escape(atob(cipherStr)));
-            let out = "";
-            for (let i = 0; i < raw.length; i++) {
-                out += String.fromCharCode(raw.charCodeAt(i) ^ key.charCodeAt(i % key.length));
-            }
-            return out;
+            const body = Object.assign(snapshotObj(), { savedAt: new Date().toLocaleString("hi-IN") });
+            const r = await fbFetch("/admin_vault.json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+            if (!r.ok) throw new Error("DENIED");
+            if (showAlert) alert("✅ आपका हिसाब सुरक्षित क्लाउड (सिर्फ़ एडमिन-लॉगिन से खुलने वाला) पर सेव हो गया!");
         } catch (e) {
-            return null;
+            if (showAlert) alert(e.message === "NOT_LOGGED_IN" ? "⚠️ पहले क्लाउड लॉगिन करें।" : "❌ सेव नहीं हुआ: इंटरनेट/Rules जाँचें।");
         }
     }
 
-    function buildVaultSnapshot() {
-        return JSON.stringify({
-            ledger: JSON.parse(localStorage.getItem("shiva_ledger") || "{}"),
-            history: JSON.parse(localStorage.getItem("shiva_tx_history") || "[]"),
-            udhaarKhata: JSON.parse(localStorage.getItem("shiva_udhaar_khata") || "[]"),
-            coachingStudents: JSON.parse(localStorage.getItem("shiva_coaching_students") || "[]"),
-            expenses: JSON.parse(localStorage.getItem("shiva_expenses") || "[]"),
-            monthlyLog: JSON.parse(localStorage.getItem("shiva_monthly_log") || "[]"),
-            appTokens: JSON.parse(localStorage.getItem("shiva_app_tokens") || "[]"),
-            whiteLabelCfg: JSON.parse(localStorage.getItem("csc_white_label_cfg") || "{}"),
-            shopUpiId: localStorage.getItem("shiva_shop_upi_id") || "",
-            adminPin: localStorage.getItem("shiva_admin_pin") || ""
-        });
+    async function pullVault(isManual) {
+        try {
+            const r = await fbFetch("/admin_vault.json?t=" + Date.now());
+            const d = await r.json();
+            if (!r.ok || !d || d.error || !d.ledger) { if (isManual) alert("⚠️ क्लाउड पर अभी कोई बैकअप नहीं मिला।"); return; }
+            Object.keys(KEYS).forEach(k => { if (d[k] !== undefined && (k !== "whiteLabelCfg" || Object.keys(d[k]).length)) localStorage.setItem(KEYS[k][0], JSON.stringify(d[k])); });
+            if (d.shopUpiId && /^[\w.\-]{2,}@[A-Za-z]{2,}$/.test(d.shopUpiId)) localStorage.setItem("shiva_shop_upi_id", d.shopUpiId);
+            alert("✅ क्लाउड से डेटा लोड हो गया (" + (d.savedAt || "") + ")");
+            location.reload();
+        } catch (e) { if (isManual) alert("❌ क्लाउड से डेटा नहीं मिल पाया।"); }
     }
 
-    function autoPushAdminToFirebase(showAlert) {
-        const key = getVaultKey();
-        const encryptedPayload = lockData(buildVaultSnapshot(), key);
-
-        const vaultBox = {
-            vaultKey: key,
-            encryptedData: encryptedPayload,
-            savedAt: new Date().toLocaleString("hi-IN")
-        };
-
-        fetch(FIREBASE_VAULT_URL, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(vaultBox)
-        })
-        .then(r => r.json())
-        .then(res => {
-            if (res && res.error) {
-                if (showAlert) alert("❌ Firebase पासवर्ड अस्वीकृत! कृपया सही पासवर्ड सेट करें।");
-                return;
-            }
-            if (typeof pushToFirebase === "function") pushToFirebase(false);
-            if (showAlert) alert("✅ आपका पूरा हिसाब एन्क्रिप्ट होकर सुरक्षित क्लाउड पर सेव हो गया है!");
-        })
-        .catch(() => {
-            if (showAlert) alert("❌ इंटरनेट कनेक्शन की जाँच करें।");
-        });
-    }
-    function autoPullAdminFromFirebase(isManual) {
-        fetch(FIREBASE_VAULT_URL + "?t=" + Date.now())
-        .then(r => r.json())
-        .then(wrapper => {
-            if (!wrapper || !wrapper.encryptedData) {
-                if (isManual) alert("⚠️ क्लाउड पर अभी कोई एन्क्रिप्टेड बैकअप नहीं मिला।");
-                return;
-            }
-
-            let key = getVaultKey();
-            let decryptedJson = unlockData(wrapper.encryptedData, key);
-            let data = null;
-
-            try { data = JSON.parse(decryptedJson); } catch (e) { data = null; }
-
-            if (!data || !data.ledger) {
-                if (!isManual) return;
-                const enteredKey = prompt("🔐 डेटा अनलॉक करने के लिए अपना निजी Firebase पासवर्ड दर्ज करें:");
-                if (!enteredKey) return;
-                decryptedJson = unlockData(wrapper.encryptedData, enteredKey);
-                try { data = JSON.parse(decryptedJson); } catch (e) { data = null; }
-
-                if (!data || !data.ledger) {
-                    return alert("❌ गलत पासवर्ड! डेटा अनलॉक नहीं हो सका।");
-                }
-                localStorage.setItem("shiva_server_secret", enteredKey);
-            }
-
-            const incomingSnap = JSON.stringify({
-                ledger: data.ledger || {},
-                history: data.history || [],
-                udhaarKhata: data.udhaarKhata || [],
-                coachingStudents: data.coachingStudents || [],
-                expenses: data.expenses || [],
-                monthlyLog: data.monthlyLog || [],
-                appTokens: data.appTokens || [],
-                whiteLabelCfg: data.whiteLabelCfg || {},
-                shopUpiId: data.shopUpiId || "",
-                adminPin: data.adminPin || ""
-            });
-
-            if (incomingSnap !== buildVaultSnapshot() || isManual) {
-                localStorage.setItem("shiva_ledger", JSON.stringify(data.ledger));
-                localStorage.setItem("shiva_tx_history", JSON.stringify(data.history || []));
-                localStorage.setItem("shiva_udhaar_khata", JSON.stringify(data.udhaarKhata || []));
-                localStorage.setItem("shiva_coaching_students", JSON.stringify(data.coachingStudents || []));
-                localStorage.setItem("shiva_expenses", JSON.stringify(data.expenses || []));
-                localStorage.setItem("shiva_monthly_log", JSON.stringify(data.monthlyLog || []));
-                localStorage.setItem("shiva_app_tokens", JSON.stringify(data.appTokens || []));
-                if (data.shopUpiId) localStorage.setItem("shiva_shop_upi_id", data.shopUpiId);
-                if (data.adminPin) localStorage.setItem("shiva_admin_pin", data.adminPin);
-                if (data.whiteLabelCfg && Object.keys(data.whiteLabelCfg).length > 0) {
-                    localStorage.setItem("csc_white_label_cfg", JSON.stringify(data.whiteLabelCfg));
-                }
-
-                if (isManual) {
-                    alert(`✅ क्लाउड से एन्क्रिप्टेड डेटा (${wrapper.savedAt || ''}) सफलतापूर्वक लोड हो गया!`);
-                    location.reload();
-                } else {
-                    if (document.getElementById("dispCash")) document.getElementById("dispCash").innerText = "₹ " + (data.ledger.cash || 0);
-                    if (document.getElementById("dispPortal")) document.getElementById("dispPortal").innerText = "₹ " + (data.ledger.portal || 0);
-                    if (document.getElementById("dispKamai")) document.getElementById("dispKamai").innerText = "₹ " + (data.ledger.kamai || 0);
-                    if (document.getElementById("dispUdhaar")) document.getElementById("dispUdhaar").innerText = "₹ " + (data.ledger.udhaar || 0);
-                }
-            }
-        })
-        .catch(() => {
-            if (isManual) alert("❌ क्लाउड से डेटा नहीं मिल पाया।");
-        });
-    }
-
+    // PIN rate limit
     let failCount = parseInt(localStorage.getItem("shiva_pin_fails") || "0");
     let lockUntil = parseInt(localStorage.getItem("shiva_lock_until") || "0");
-
-    const unlockBtn = document.getElementById("unlockBtn");
-    if (unlockBtn) {
-        unlockBtn.addEventListener("click", function (e) {
-            const now = Date.now();
-            if (now < lockUntil) {
-                e.stopImmediatePropagation();
-                const mins = Math.ceil((lockUntil - now) / 60000);
-                return alert(`⚠️ सुरक्षा कारणों से एडमिन पैनल ${mins} मिनट के लिए लॉक है!`);
+    document.getElementById("unlockBtn")?.addEventListener("click", function (e) {
+        const now = Date.now();
+        if (now < lockUntil) {
+            e.stopImmediatePropagation();
+            return alert("⚠️ सुरक्षा कारणों से एडमिन पैनल " + Math.ceil((lockUntil - now) / 60000) + " मिनट के लिए लॉक है!");
+        }
+        setTimeout(() => {
+            if (adminDash.style.display === "block") { failCount = 0; localStorage.setItem("shiva_pin_fails", "0"); }
+            else {
+                failCount++; localStorage.setItem("shiva_pin_fails", String(failCount));
+                if (failCount >= 3) { lockUntil = Date.now() + 5 * 60 * 1000; localStorage.setItem("shiva_lock_until", String(lockUntil)); alert("🚫 3 बार गलत पिन! पैनल 5 मिनट के लिए लॉक।"); }
             }
+        }, 50);
+    }, true);
 
-            setTimeout(() => {
-                if (adminDash.style.display === "block") {
-                    failCount = 0;
-                    localStorage.setItem("shiva_pin_fails", "0");
-                    autoPullAdminFromFirebase(false);
-                } else {
-                    failCount++;
-                    localStorage.setItem("shiva_pin_fails", failCount.toString());
-                    if (failCount >= 3) {
-                        lockUntil = Date.now() + 5 * 60 * 1000;
-                        localStorage.setItem("shiva_lock_until", lockUntil.toString());
-                        alert("🚫 3 बार गलत पिन डालने के कारण पैनल 5 मिनट के लिए लॉक कर दिया गया है!");
-                    }
-                }
-            }, 50);
-        }, true);
+    // Cloud login UI
+    const box = document.createElement("div");
+    box.className = "admin-box";
+    box.style.borderLeft = "4px solid #16a34a";
+    box.innerHTML = '<h4>☁️ क्लाउड लॉगिन व सुरक्षित वॉल्ट</h4>' +
+        '<p id="cloudStatus" style="font-size:0.85rem; font-weight:600; margin-bottom:8px;"></p>' +
+        '<div class="row"><input type="email" id="cloudEmail" aria-label="एडमिन ईमेल" placeholder="एडमिन ईमेल" autocomplete="username">' +
+        '<input type="password" id="cloudPass" aria-label="पासवर्ड" placeholder="पासवर्ड" autocomplete="current-password">' +
+        '<button type="button" id="cloudLoginBtn" class="btn-sm" style="background:#15803d;">🔑 लॉगिन</button></div>' +
+        '<div class="row"><button type="button" id="secBackupBtn" class="btn-sm" style="background:#15803d;">🛡️ अभी सुरक्षित सेव करें</button>' +
+        '<button type="button" id="secRestoreBtn" class="btn-sm" style="background:#0f4c81;">📥 डेटा वापस लाएं</button></div>';
+    adminDash.appendChild(box);
+
+    const status = document.getElementById("cloudStatus");
+    function showStatus() {
+        status.textContent = fbLoggedIn() ? "🟢 क्लाउड से जुड़े हैं — हिसाब अपने-आप सेव होगा।" : "🔴 क्लाउड लॉगिन नहीं है — हिसाब सिर्फ़ इसी फ़ोन में है।";
+        status.style.color = fbLoggedIn() ? "#059669" : "#dc2626";
     }
+    showStatus();
 
-    let lastAdminSnapshot = buildVaultSnapshot();
-    setInterval(function () {
-        if (adminDash.style.display !== "block") return;
-        const currentSnap = buildVaultSnapshot();
-        if (currentSnap !== lastAdminSnapshot) {
-            lastAdminSnapshot = currentSnap;
-            autoPushAdminToFirebase(false);
-        }
-    }, 3000);
-
-    const secBox = document.createElement("div");
-    secBox.className = "admin-box";
-    secBox.style.borderLeft = "4px solid #16a34a";
-    secBox.innerHTML = `
-        <h4>🔐 एन्क्रिप्टेड क्लाउड वॉल्ट (Password Protected)</h4>
-        <p style="font-size:0.82rem; color:#059669; font-weight:600; margin-bottom:8px;">🟢 आपका पूरा हिसाब पासवर्ड से लॉक होकर सुरक्षित क्लाउड पर सेव हो रहा है।</p>
-        <div class="row">
-            <button type="button" id="secBackupBtn" class="btn-sm" style="background:#15803d;">🛡️ अभी सुरक्षित सेव करें</button>
-            <button type="button" id="secRestoreBtn" class="btn-sm" style="background:#0f4c81;">📥 डेटा वापस लाएं</button>
-        </div>
-        <hr style="margin:12px 0; border:0; border-top:1px solid #e2e8f0;">
-        <p style="font-size:0.85rem; font-weight:600; margin-bottom:6px;">🔑 निजी Firebase वॉल्ट पासवर्ड सेट करें</p>
-        <div class="row">
-            <input type="password" id="newServerKeyInput" placeholder="नया गुप्त पासवर्ड (कम से कम 6 अक्षर)">
-            <button type="button" id="chgServerKeyBtn" class="btn-sm" style="background:#b45309;">पासवर्ड सेव करें</button>
-        </div>
-    `;
-    adminDash.appendChild(secBox);
-
-    document.getElementById("chgServerKeyBtn").addEventListener("click", function () {
-        const nextKey = document.getElementById("newServerKeyInput").value.trim();
-        if (nextKey.length < 6) return alert("कृपया कम से कम 6 अक्षरों का मजबूत पासवर्ड लिखें!");
-        localStorage.setItem("shiva_server_secret", nextKey);
-        document.getElementById("newServerKeyInput").value = "";
-        autoPushAdminToFirebase(true);
+    document.getElementById("cloudLoginBtn").addEventListener("click", async function () {
+        const email = document.getElementById("cloudEmail").value.trim();
+        const pass = document.getElementById("cloudPass").value;
+        document.getElementById("cloudPass").value = "";
+        if (!email || !pass) return alert("ईमेल और पासवर्ड डालें!");
+        try {
+            await fbLogin(email, pass);
+            showStatus();
+            if (!localStorage.getItem("shiva_ledger")) pullVault(false).then(() => {}); else lastSnap = "";
+            document.dispatchEvent(new Event("fb-login"));
+        } catch (e) { alert("❌ लॉगिन असफल: ईमेल/पासवर्ड जाँचें।"); }
     });
+    document.getElementById("secBackupBtn").addEventListener("click", () => { pushVault(true); pushToFirebase(false); });
+    document.getElementById("secRestoreBtn").addEventListener("click", () => { if (confirm("क्लाउड से डेटा लोड करें? (अभी का डेटा बदल जाएगा)")) pullVault(true); });
+    document.getElementById("lockBtn")?.addEventListener("click", () => { fbLogout(); showStatus(); });
 
-    document.getElementById("secBackupBtn").addEventListener("click", function (e) {
-        e.stopImmediatePropagation();
-        autoPushAdminToFirebase(true);
-    }, true);
-
-    document.getElementById("secRestoreBtn").addEventListener("click", function (e) {
-        e.stopImmediatePropagation();
-        if (confirm("क्या आप क्लाउड से अपना एन्क्रिप्टेड डेटा लोड करना चाहते हैं?")) {
-            autoPullAdminFromFirebase(true);
-        }
-    }, true);
+    let lastSnap = snap();
+    setInterval(function () {
+        if (adminDash.style.display !== "block" || !fbLoggedIn()) return;
+        const cur = snap();
+        if (cur !== lastSnap) { lastSnap = cur; pushVault(false); }
+    }, 3000);
 });

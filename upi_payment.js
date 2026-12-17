@@ -2,7 +2,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const savedCfg = JSON.parse(localStorage.getItem("csc_white_label_cfg") || "{}");
     const shopName = savedCfg.shopName || "शिवा जन सेवा केंद्र";
     const defaultUpi = (savedCfg.phone || "9301034208").replace(/\D/g, "") + "@ybl";
-    const UPI_ID = localStorage.getItem("shiva_shop_upi_id") || defaultUpi;
+    const _u = localStorage.getItem("shiva_shop_upi_id") || "";
+    const UPI_ID = /^[\w.\-]{2,}@[A-Za-z]{2,}$/.test(_u) ? _u : defaultUpi;
 
     const qrHost = "api" + "." + "qrserver" + "." + "com";
     const qrPath = "/v1/" + "create-qr-code" + "/?size=180x180&data=";
@@ -20,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
         payCard.innerHTML = '<h3 style="color: #065f46; margin-bottom: 6px;">💳 ऑनलाइन UPI भुगतान (GPay / PhonePe / Paytm)</h3>' +
             '<p style="font-size: 0.88rem; color: #475569; margin-bottom: 12px;">ऑनलाइन सेवा शुल्क या अपना बकाया जमा करने के लिए QR स्कैन करें या राशि डालकर पेमेंट करें:</p>' +
             '<div style="background:#fff; display:inline-block; padding:10px; border-radius:12px; border:1.5px solid #86efac; box-shadow:0 4px 12px rgba(0,0,0,0.06); margin-bottom:10px;">' +
-            '<img id="liveUpiQrImg" src="' + qrApiUrl + '" alt="UPI QR Code" style="width:165px; height:165px; display:block;"></div>' +
+            '<img id="liveUpiQrImg" src="' + qrApiUrl + '" alt="UPI QR Code" width="165" height="165" style="width:165px; height:165px; display:block;"></div>' +
             '<p style="font-size: 0.88rem; font-weight: 700; color: #0f172a; margin-bottom: 10px;">' +
             'UPI ID: <span id="dispUpiText" style="color:#0284c7;">' + UPI_ID + '</span>' +
             '<button type="button" id="copyUpiBtn" style="margin-left:6px; background:#e2e8f0; border:none; padding:3px 8px; border-radius:5px; font-size:0.78rem; font-weight:700; cursor:pointer;">📋 कॉपी</button></p>' +
@@ -61,7 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         document.getElementById("saveUpiBtn").addEventListener("click", function () {
             const newUpi = document.getElementById("adminUpiInput").value.trim();
-            if (!newUpi || !newUpi.includes("@")) return alert("⚠️ कृपया सही UPI ID डालें!");
+            if (!/^[\w.\-]{2,}@[A-Za-z]{2,}$/.test(newUpi)) return alert("⚠️ कृपया सही UPI ID डालें!");
             localStorage.setItem("shiva_shop_upi_id", newUpi);
             alert("✅ UPI ID अपडेट हो गई!");
             location.reload();

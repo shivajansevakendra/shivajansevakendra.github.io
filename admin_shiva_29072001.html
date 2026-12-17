@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>एडमिन पैनल - शिवा जन सेवा केंद्र</title>
     <link rel="icon" type="image/png" href="admin_logo.png">
@@ -16,10 +17,11 @@
         </nav>
     </header>
 
-    <div class="container" style="max-width: 750px;">
+    <main class="container" style="max-width: 750px;">
         <div id="pinScreen" class="admin-box" style="text-align: center; padding: 30px;">
             <p style="margin-bottom: 10px; font-weight: 600; font-size:1.1rem;">🔒 सुरक्षा पिन दर्ज करें</p>
-            <input type="password" id="adminPinInput" maxlength="4" placeholder="4-अंकों का पिन" style="padding: 10px; font-size: 1.2rem; text-align: center; border: 1px solid #cbd5e1; border-radius: 8px; width: 170px; margin-bottom: 12px;"><br>
+            <p style="margin-bottom: 10px; font-size: 0.82rem; color: #475569;">पहली बार: जो 4-अंकों का पिन डालेंगे, वही आपका पिन बन जाएगा।</p>
+            <input type="password" id="adminPinInput" aria-label="एडमिन पिन" maxlength="4" placeholder="4-अंकों का पिन" style="padding: 10px; font-size: 1.2rem; text-align: center; border: 1px solid #cbd5e1; border-radius: 8px; width: 170px; margin-bottom: 12px;"><br>
             <button id="unlockBtn" class="btn-sm" style="background: var(--primary); padding:10px 24px;">🔓 अनलॉक करें</button>
             <p id="pinError" style="color: #dc2626; margin-top: 10px; display: none; font-weight: 600;">गलत पिन! कृपया पुनः प्रयास करें।</p>
         </div>
@@ -35,7 +37,7 @@
             <div class="admin-box">
                 <h4>💳 नई एंट्री करें</h4>
                 <div class="row">
-                    <select id="txType">
+                    <select id="txType" aria-label="एंट्री का प्रकार">
                         <option value="aeps">AEPS निकासी (कैश -, पोर्टल +)</option>
                         <option value="deposit">कैश जमा (कैश +, पोर्टल -)</option>
                         <option value="dmt">मनी ट्रांसफर (कैश +, पोर्टल -)</option>
@@ -67,12 +69,12 @@
             <div class="admin-box">
                 <h4>💵 नोट गिनती कैलकुलेटर (कुल कैश: <span id="noteTotal">₹ 0</span>)</h4>
                 <div class="note-grid">
-                    <div>₹500 x <input type="number" class="note-in" data-val="500" placeholder="0"></div>
-                    <div>₹200 x <input type="number" class="note-in" data-val="200" placeholder="0"></div>
-                    <div>₹100 x <input type="number" class="note-in" data-val="100" placeholder="0"></div>
-                    <div>₹50 x <input type="number" class="note-in" data-val="50" placeholder="0"></div>
-                    <div>₹20 x <input type="number" class="note-in" data-val="20" placeholder="0"></div>
-                    <div>₹10 x <input type="number" class="note-in" data-val="10" placeholder="0"></div>
+                    <div>₹500 x <input type="number" class="note-in" aria-label="₹500 नोट की संख्या" data-val="500" placeholder="0"></div>
+                    <div>₹200 x <input type="number" class="note-in" aria-label="₹200 नोट की संख्या" data-val="200" placeholder="0"></div>
+                    <div>₹100 x <input type="number" class="note-in" aria-label="₹100 नोट की संख्या" data-val="100" placeholder="0"></div>
+                    <div>₹50 x <input type="number" class="note-in" aria-label="₹50 नोट की संख्या" data-val="50" placeholder="0"></div>
+                    <div>₹20 x <input type="number" class="note-in" aria-label="₹20 नोट की संख्या" data-val="20" placeholder="0"></div>
+                    <div>₹10 x <input type="number" class="note-in" aria-label="₹10 नोट की संख्या" data-val="10" placeholder="0"></div>
                 </div>
             </div>
 
@@ -98,7 +100,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
     <script src="main_hisab.js"></script>
     <script src="shop_config.js"></script>

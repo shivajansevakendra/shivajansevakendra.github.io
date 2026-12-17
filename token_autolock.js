@@ -1,40 +1,40 @@
-// Commercial Pro Add-on: Customer Token Tracker with Remarks + 5-Minute Silent Auto-Lock
+// Customer Token Tracker: safe public lookup (one token at a time) + admin manager + 5-min auto-lock
 document.addEventListener("DOMContentLoaded", function () {
     let tokens = JSON.parse(localStorage.getItem("shiva_app_tokens") || "[]");
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
-    const checkBtn = document.getElementById("publicTokenBtn") || document.getElementById("checkTokenBtn");
-    const tokenInp = document.getElementById("publicTokenInput") || document.getElementById("custTokenInput");
-    const resBox = document.getElementById("publicTokenResult") || document.getElementById("tokenResultBox");
+    const checkBtn = document.getElementById("publicTokenBtn");
+    const tokenInp = document.getElementById("publicTokenInput");
+    const resBox = document.getElementById("publicTokenResult");
 
     if (checkBtn && tokenInp && resBox && !document.getElementById("adminDashboard")) {
-        checkBtn.onclick = null;
-        checkBtn.addEventListener("click", function () {
-            tokens = JSON.parse(localStorage.getItem("shiva_app_tokens") || "[]");
+        checkBtn.addEventListener("click", async function () {
             const code = tokenInp.value.trim();
             resBox.style.display = "block";
-            resBox.style.background = "transparent";
-            resBox.style.border = "none";
-            resBox.style.padding = "0";
-            if (!code) {
-                resBox.innerHTML = `<span style="color:#dc2626; font-weight:600;">⚠️ कृपया सही टोकन नंबर डालें।</span>`;
+            resBox.style.background = "transparent"; resBox.style.border = "none"; resBox.style.padding = "0";
+            if (!/^\d{4,8}$/.test(code)) {
+                resBox.innerHTML = '<span style="color:#dc2626; font-weight:600;">⚠️ कृपया सही टोकन नंबर डालें।</span>';
                 return;
             }
-            const found = tokens.find(t => String(t.token) === code);
-            if (!found) {
-                resBox.innerHTML = `<span style="color:#dc2626; font-weight:600;">❌ टोकन नंबर "${code}" नहीं मिला। कृपया सही नंबर जांचें या केंद्र पर संपर्क करें।</span>`;
-            } else {
-                const badgeColor = found.status.includes("तैयार") ? "#059669" : (found.status.includes("अधूरे") ? "#dc2626" : "#d97706");
-                const remarkHtml = found.remark
-                    ? `<div style="margin-top:6px; padding:6px 10px; background:#f8fafc; border-left:3px solid #0284c7; font-size:0.88rem;">💬 <strong>केंद्र संदेश (Remark):</strong> ${found.remark}</div>`
-                    : "";
-                resBox.innerHTML = `
-                    <div style="background:#fff; padding:14px; border-radius:10px; border:1px solid #cbd5e1; box-shadow:0 2px 8px rgba(0,0,0,0.05); margin-top:8px;">
-                        👤 <strong>आवेदक:</strong> ${found.name} &nbsp;|&nbsp; 🛠 <strong>सेवा:</strong> ${found.work}<br>
-                        📌 <strong>वर्तमान स्थिति:</strong> <span style="color:${badgeColor}; font-weight:700;">${found.status}</span>
-                        ${remarkHtml}
-                    </div>
-                `;
+            resBox.innerHTML = "⏳ खोज रहे हैं...";
+            let found = null;
+            try {
+                const r = await fetch(FIREBASE_URL + "/public_tokens/" + code + ".json?t=" + Date.now());
+                found = await r.json();
+            } catch (e) {
+                resBox.innerHTML = '<span style="color:#dc2626; font-weight:600;">❌ इंटरनेट जाँचें और दोबारा कोशिश करें।</span>';
+                return;
             }
+            if (!found || !found.status) {
+                resBox.innerHTML = '<span style="color:#dc2626; font-weight:600;">❌ टोकन नंबर "' + esc(code) + '" नहीं मिला। कृपया सही नंबर जांचें या केंद्र पर संपर्क करें।</span>';
+                return;
+            }
+            const st = String(found.status);
+            const badgeColor = st.includes("तैयार") ? "#059669" : (st.includes("अधूरे") ? "#dc2626" : "#d97706");
+            const remarkHtml = found.remark ? '<div style="margin-top:6px; padding:6px 10px; background:#f8fafc; border-left:3px solid #0284c7; font-size:0.88rem;">💬 <strong>केंद्र संदेश (Remark):</strong> ' + esc(found.remark) + '</div>' : "";
+            resBox.innerHTML = '<div style="background:#fff; padding:14px; border-radius:10px; border:1px solid #cbd5e1; box-shadow:0 2px 8px rgba(0,0,0,0.05); margin-top:8px;">' +
+                '👤 <strong>आवेदक:</strong> ' + esc(found.name) + ' &nbsp;|&nbsp; 🛠 <strong>सेवा:</strong> ' + esc(found.work) + '<br>' +
+                '📌 <strong>वर्तमान स्थिति:</strong> <span style="color:' + badgeColor + '; font-weight:700;">' + esc(st) + '</span>' + remarkHtml + '</div>';
         });
     }
     const adminDash = document.getElementById("adminDashboard");
@@ -71,9 +71,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 return `
                     <div style="padding:8px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; gap:6px;">
                         <div>
-                            <strong>टोकन #${t.token}</strong> — ${t.name} (${t.work})<br>
-                            <span style="font-size:0.82rem; color:#091e3a; font-weight:600;">${t.status}</span>
-                            ${t.remark ? `<br><small style="color:#0284c7;">💬 रिमार्क: ${t.remark}</small>` : ""}
+                            <strong>टोकन #${t.token}</strong> — ${esc(t.name)} (${esc(t.work)})<br>
+                            <span style="font-size:0.82rem; color:#091e3a; font-weight:600;">${esc(t.status)}</span>
+                            ${t.remark ? `<br><small style="color:#0284c7;">💬 रिमार्क: ${esc(t.remark)}</small>` : ""}
                         </div>
                         <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
                             <button type="button" onclick="editTokenRemark(${realIdx})" class="btn-sm" style="background:#d97706; padding:4px 7px; font-size:0.76rem;">✏️</button>
@@ -92,7 +92,8 @@ document.addEventListener("DOMContentLoaded", function () {
             const remark = document.getElementById("tkRemark").value.trim();
             if (!name || !work) return alert("ग्राहक का नाम और काम लिखें!");
 
-            const nextNum = (1001 + tokens.length).toString();
+            let nextNum;
+            do { nextNum = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); } while (tokens.some(t => String(t.token) === nextNum));
             tokens.push({ token: nextNum, name, work, status, remark });
             localStorage.setItem("shiva_app_tokens", JSON.stringify(tokens));
 

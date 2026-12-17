@@ -37,17 +37,6 @@ document.addEventListener("DOMContentLoaded", function () {
         adminBtn.addEventListener("click", triggerInstall);
     }
 
-    // फुटर में एडमिन बटन को हमेशा सुरक्षित रखना
-    setTimeout(function () {
-        const footerEl = document.querySelector("footer");
-        if (!isAdmin && footerEl && !footerEl.querySelector('a[href*="admin"]')) {
-            footerEl.style.paddingBottom = "85px";
-            const div = document.createElement("div");
-            div.style.marginTop = "12px";
-            div.innerHTML = `<a href="${ADMIN_PAGE}" style="display:inline-block; background:#1e293b; color:#fde68a; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:0.82rem; border:1px solid #f59e0b;">🔒 एडमिन पैनल (Shop Login)</a>`;
-            footerEl.appendChild(div);
-        }
-    }, 400);
 
     window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
