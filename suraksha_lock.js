@@ -1,4 +1,4 @@
-// Security Shield Module: Rate Limiting, Password Lock & Firebase Private Vault Sync (All 9 Modules)
+// Security Shield Module: Rate Limiting, Password Lock & Automatic Firebase Cloud Sync (All 9 Modules)
 document.addEventListener("DOMContentLoaded", function () {
     const adminDash = document.getElementById("adminDashboard");
     if (!adminDash) return;
@@ -9,10 +9,103 @@ document.addEventListener("DOMContentLoaded", function () {
         return localStorage.getItem("shiva_server_secret") || "Shiva@9301#CSC";
     }
 
+    function buildVaultSnapshot() {
+        return JSON.stringify({
+            ledger: JSON.parse(localStorage.getItem("shiva_ledger") || "{}"),
+            history: JSON.parse(localStorage.getItem("shiva_tx_history") || "[]"),
+            udhaarKhata: JSON.parse(localStorage.getItem("shiva_udhaar_khata") || "[]"),
+            coachingStudents: JSON.parse(localStorage.getItem("shiva_coaching_students") || "[]"),
+            expenses: JSON.parse(localStorage.getItem("shiva_expenses") || "[]"),
+            monthlyLog: JSON.parse(localStorage.getItem("shiva_monthly_log") || "[]"),
+            appTokens: JSON.parse(localStorage.getItem("shiva_app_tokens") || "[]"),
+            whiteLabelCfg: JSON.parse(localStorage.getItem("csc_white_label_cfg") || "{}"),
+            shopUpiId: localStorage.getItem("shiva_shop_upi_id") || "",
+            adminPin: localStorage.getItem("shiva_admin_pin") || ""
+        });
+    }
+
+    function autoPushAdminToFirebase(showAlert) {
+        const snapObj = JSON.parse(buildVaultSnapshot());
+        snapObj.vaultKey = getVaultKey();
+        snapObj.savedAt = new Date().toLocaleString("hi-IN");
+
+        fetch(FIREBASE_VAULT_URL, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(snapObj)
+        })
+        .then(r => r.json())
+        .then(() => {
+            if (typeof pushToFirebase === "function") pushToFirebase(false);
+            if (showAlert) alert("✅ आपका पूरा एडमिन हिसाब और सेटिंग्स Firebase पर लाइव सेव हो गई हैं!");
+        })
+        .catch(() => {
+            if (showAlert) alert("❌ इंटरनेट कनेक्शन की जाँच करें, क्लाउड सेव नहीं हो पाया।");
+        });
+    }
+
+    function autoPullAdminFromFirebase(isManual) {
+        fetch(FIREBASE_VAULT_URL + "?t=" + Date.now())
+        .then(r => r.json())
+        .then(data => {
+            if (!data || !data.ledger) {
+                if (isManual) alert("⚠️ क्लाउड पर अभी कोई डेटा सेव नहीं है।");
+                return;
+            }
+
+            if (isManual && data.vaultKey && data.vaultKey !== getVaultKey()) {
+                const enteredKey = prompt("🔐 डेटा वापस लाने के लिए सुरक्षा पासवर्ड दर्ज करें:");
+                if (enteredKey !== data.vaultKey) return alert("❌ गलत पासवर्ड!");
+                localStorage.setItem("shiva_server_secret", enteredKey);
+            }
+
+            const incomingSnap = JSON.stringify({
+                ledger: data.ledger || {},
+                history: data.history || [],
+                udhaarKhata: data.udhaarKhata || [],
+                coachingStudents: data.coachingStudents || [],
+                expenses: data.expenses || [],
+                monthlyLog: data.monthlyLog || [],
+                appTokens: data.appTokens || [],
+                whiteLabelCfg: data.whiteLabelCfg || {},
+                shopUpiId: data.shopUpiId || "",
+                adminPin: data.adminPin || ""
+            });
+
+            if (incomingSnap !== buildVaultSnapshot() || isManual) {
+                localStorage.setItem("shiva_ledger", JSON.stringify(data.ledger));
+                localStorage.setItem("shiva_tx_history", JSON.stringify(data.history || []));
+                localStorage.setItem("shiva_udhaar_khata", JSON.stringify(data.udhaarKhata || []));
+                localStorage.setItem("shiva_coaching_students", JSON.stringify(data.coachingStudents || []));
+                localStorage.setItem("shiva_expenses", JSON.stringify(data.expenses || []));
+                localStorage.setItem("shiva_monthly_log", JSON.stringify(data.monthlyLog || []));
+                localStorage.setItem("shiva_app_tokens", JSON.stringify(data.appTokens || []));
+                if (data.shopUpiId) localStorage.setItem("shiva_shop_upi_id", data.shopUpiId);
+                if (data.adminPin) localStorage.setItem("shiva_admin_pin", data.adminPin);
+                if (data.whiteLabelCfg && Object.keys(data.whiteLabelCfg).length > 0) {
+                    localStorage.setItem("csc_white_label_cfg", JSON.stringify(data.whiteLabelCfg));
+                }
+
+                if (isManual) {
+                    alert(`✅ क्लाउड से पूरा डेटा (${data.savedAt || ''}) लोड हो गया है!`);
+                    location.reload();
+                } else {
+                    if (document.getElementById("dispCash")) document.getElementById("dispCash").innerText = "₹ " + (data.ledger.cash || 0);
+                    if (document.getElementById("dispPortal")) document.getElementById("dispPortal").innerText = "₹ " + (data.ledger.portal || 0);
+                    if (document.getElementById("dispKamai")) document.getElementById("dispKamai").innerText = "₹ " + (data.ledger.kamai || 0);
+                    if (document.getElementById("dispUdhaar")) document.getElementById("dispUdhaar").innerText = "₹ " + (data.ledger.udhaar || 0);
+                }
+            }
+        })
+        .catch(() => {
+            if (isManual) alert("❌ क्लाउड से डेटा नहीं मिल पाया।");
+        });
+    }
+
+    // 1. 3 बार गलत पिन डालने पर 5 मिनट का सुरक्षा लॉक + अनलॉक पर लाइव सिंक
     let failCount = parseInt(localStorage.getItem("shiva_pin_fails") || "0");
     let lockUntil = parseInt(localStorage.getItem("shiva_lock_until") || "0");
 
-    // 1. 3 बार गलत पिन डालने पर 5 मिनट का सुरक्षा लॉक
     const unlockBtn = document.getElementById("unlockBtn");
     if (unlockBtn) {
         unlockBtn.addEventListener("click", function (e) {
@@ -27,6 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (adminDash.style.display === "block") {
                     failCount = 0;
                     localStorage.setItem("shiva_pin_fails", "0");
+                    autoPullAdminFromFirebase(false);
                 } else {
                     failCount++;
                     localStorage.setItem("shiva_pin_fails", failCount.toString());
@@ -40,16 +134,27 @@ document.addEventListener("DOMContentLoaded", function () {
         }, true);
     }
 
-    // 2. संपूर्ण क्लाउड बैकअप बॉक्स
+    // 2. हर 3 सेकंड में एडमिन बदलावों को अपने आप Firebase पर सेव करना
+    let lastAdminSnapshot = buildVaultSnapshot();
+    setInterval(function () {
+        if (adminDash.style.display !== "block") return;
+        const currentSnap = buildVaultSnapshot();
+        if (currentSnap !== lastAdminSnapshot) {
+            lastAdminSnapshot = currentSnap;
+            autoPushAdminToFirebase(false);
+        }
+    }, 3000);
+
+    // 3. क्लाउड सिंक स्टेटस व मैनुअल कंट्रोल बॉक्स
     const secBox = document.createElement("div");
     secBox.className = "admin-box";
     secBox.style.borderLeft = "4px solid #16a34a";
     secBox.innerHTML = `
-        <h4>🔐 संपूर्ण क्लाउड बैकअप (Firebase Private Vault)</h4>
-        <p style="font-size:0.82rem; color:#475569; margin-bottom:8px;">आपके दुकान का पूरा हिसाब, उधार खाता, कोचिंग फीस, खर्च और टोकन सुरक्षित क्लाउड पर सेव होंगे:</p>
+        <h4>☁️ लाइव एडमिन क्लाउड सिंक (Auto-Online)</h4>
+        <p style="font-size:0.82rem; color:#059669; font-weight:600; margin-bottom:8px;">🟢 ऑटो-सिंक चालू है: आपकी हर एंट्री अपने आप ऑनलाइन सेव हो रही है।</p>
         <div class="row">
-            <button type="button" id="secBackupBtn" class="btn-sm" style="background:#15803d;">🛡️ संपूर्ण बैकअप लें</button>
-            <button type="button" id="secRestoreBtn" class="btn-sm" style="background:#0f4c81;">📥 संपूर्ण डेटा वापस लाएं</button>
+            <button type="button" id="secBackupBtn" class="btn-sm" style="background:#15803d;">☁️ अभी सेव करें</button>
+            <button type="button" id="secRestoreBtn" class="btn-sm" style="background:#0f4c81;">📥 क्लाउड से लोड करें</button>
         </div>
         <hr style="margin:12px 0; border:0; border-top:1px solid #e2e8f0;">
         <p style="font-size:0.85rem; font-weight:600; margin-bottom:6px;">🔑 बैकअप सुरक्षा पासवर्ड (डिफ़ॉल्ट: Shiva@9301#CSC)</p>
@@ -60,84 +165,23 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
     adminDash.appendChild(secBox);
 
-    // नया बैकअप पासवर्ड सेट करना
     document.getElementById("chgServerKeyBtn").addEventListener("click", function () {
         const nextKey = document.getElementById("newServerKeyInput").value.trim();
         if (nextKey.length < 6) return alert("कृपया कम से कम 6 अक्षरों का पासवर्ड लिखें!");
-
         localStorage.setItem("shiva_server_secret", nextKey);
         document.getElementById("newServerKeyInput").value = "";
-        alert("✅ नया बैकअप पासवर्ड सेव हो गया है! अब 'संपूर्ण बैकअप लें' दबाकर इसे क्लाउड पर भी अपडेट कर दें।");
+        autoPushAdminToFirebase(true);
     });
 
-    // संपूर्ण बैकअप लेना (सभी 9 मॉड्यूल + पब्लिक सिंक सहित)
     document.getElementById("secBackupBtn").addEventListener("click", function (e) {
         e.stopImmediatePropagation();
-
-        const fullPayload = {
-            vaultKey: getVaultKey(),
-            savedAt: new Date().toLocaleString("hi-IN"),
-            ledger: JSON.parse(localStorage.getItem("shiva_ledger") || "{}"),
-            history: JSON.parse(localStorage.getItem("shiva_tx_history") || "[]"),
-            udhaarKhata: JSON.parse(localStorage.getItem("shiva_udhaar_khata") || "[]"),
-            coachingStudents: JSON.parse(localStorage.getItem("shiva_coaching_students") || "[]"),
-            expenses: JSON.parse(localStorage.getItem("shiva_expenses") || "[]"),
-            monthlyLog: JSON.parse(localStorage.getItem("shiva_monthly_log") || "[]"),
-            appTokens: JSON.parse(localStorage.getItem("shiva_app_tokens") || "[]"),
-            whiteLabelCfg: JSON.parse(localStorage.getItem("csc_white_label_cfg") || "{}"),
-            shopUpiId: localStorage.getItem("shiva_shop_upi_id") || ""
-        };
-
-        fetch(FIREBASE_VAULT_URL, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(fullPayload)
-        })
-        .then(r => r.json())
-        .then(() => {
-            if (typeof pushToFirebase === "function") {
-                pushToFirebase(false);
-            }
-            alert("✅ संपूर्ण दुकान हिसाब, उधार खाता, कोचिंग फीस और टोकन सुरक्षित क्लाउड पर सेव हो गए हैं!");
-        })
-        .catch(() => alert("❌ बैकअप लेने में समस्या आई, कृपया अपना इंटरनेट कनेक्शन जाँचें।"));
+        autoPushAdminToFirebase(true);
     }, true);
 
-    // संपूर्ण बैकअप वापस लाना (पासवर्ड वेरिफिकेशन के साथ)
     document.getElementById("secRestoreBtn").addEventListener("click", function (e) {
         e.stopImmediatePropagation();
-        if (!confirm("क्या आप क्लाउड से अपना संपूर्ण सुरक्षित डेटा वापस लोड करना चाहते हैं?")) return;
-
-        fetch(FIREBASE_VAULT_URL + "?t=" + Date.now())
-        .then(r => r.json())
-        .then(data => {
-            if (!data || !data.ledger) {
-                return alert("⚠️ क्लाउड पर अभी कोई बैकअप डेटा नहीं मिला।");
-            }
-
-            if (data.vaultKey && data.vaultKey !== getVaultKey()) {
-                const enteredKey = prompt("🔐 बैकअप वापस लाने के लिए अपना सुरक्षा पासवर्ड दर्ज करें:");
-                if (enteredKey !== data.vaultKey) {
-                    return alert("❌ गलत पासवर्ड! डेटा लोड नहीं किया गया।");
-                }
-                localStorage.setItem("shiva_server_secret", enteredKey);
-            }
-
-            localStorage.setItem("shiva_ledger", JSON.stringify(data.ledger));
-            localStorage.setItem("shiva_tx_history", JSON.stringify(data.history || []));
-            localStorage.setItem("shiva_udhaar_khata", JSON.stringify(data.udhaarKhata || []));
-            localStorage.setItem("shiva_coaching_students", JSON.stringify(data.coachingStudents || []));
-            localStorage.setItem("shiva_expenses", JSON.stringify(data.expenses || []));
-            localStorage.setItem("shiva_monthly_log", JSON.stringify(data.monthlyLog || []));
-            localStorage.setItem("shiva_app_tokens", JSON.stringify(data.appTokens || []));
-            if (data.shopUpiId) localStorage.setItem("shiva_shop_upi_id", data.shopUpiId);
-            if (data.whiteLabelCfg && Object.keys(data.whiteLabelCfg).length > 0) {
-                localStorage.setItem("csc_white_label_cfg", JSON.stringify(data.whiteLabelCfg));
-            }
-
-            alert(`✅ आपका संपूर्ण डेटा (${data.savedAt || 'सुरक्षित बैकअप'}) सफलतापूर्वक वापस आ गया है!`);
-            location.reload();
-        })
-        .catch(() => alert("❌ क्लाउड से डेटा नहीं मिल पाया, इंटरनेट कनेक्शन जाँचें।"));
+        if (confirm("क्या आप क्लाउड से अपना पूरा ताज़ा डेटा लोड करना चाहते हैं?")) {
+            autoPullAdminFromFirebase(true);
+        }
     }, true);
 });
