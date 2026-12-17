@@ -6,6 +6,8 @@
   --gold-bright: #d97706;
   --gold-light: #fef3c7;
   --emerald: #059669;
+  --success: #059669;
+  --danger: #dc2626;
   --bg-page: #f4f7fb;
   --surface: #ffffff;
   --text-main: #0f172a;
@@ -293,7 +295,8 @@ nav a:hover {
   margin-bottom: 16px;
 }
 
-.stat-grid {
+.stat-grid,
+.stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 12px;
@@ -398,4 +401,3 @@ footer {
   nav a { font-size: 0.78rem; }
   .hero h1 { font-size: 1.55rem; }
 }
-
