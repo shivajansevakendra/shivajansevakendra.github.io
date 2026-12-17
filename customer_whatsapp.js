@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const shopName = savedCfg.shopName || "शिवा जन सेवा केंद्र";
     const noticeText = savedCfg.notice || "📢 सूचना: पीएम किसान e-KYC, नया आयुष्मान कार्ड, पैन कार्ड, जाति-आय-निवास प्रमाण पत्र एवं सभी बैंकों से आधार निकासी की सुविधा उपलब्ध है।";
 
-    // 1. लाइव दुकान स्टेटस और सूचना पट्टी
     const header = document.querySelector("header");
     if (header) {
         const now = new Date();
@@ -15,16 +14,15 @@ document.addEventListener("DOMContentLoaded", function () {
         const statusText = isOpen ? "🟢 केंद्र अभी खुला है (रात 8 बजे तक)" : "🔴 केंद्र अभी बंद है (सुबह 9:00 बजे खुलेगा)";
 
         const ticker = document.createElement("div");
-        ticker.style.cssText = "background:linear-gradient(90deg, #d97706, #ea580c); color:#fff; padding:6px 10px; font-size:0.84rem; font-weight:600; display:flex; align-items:center; gap:8px;";
+        ticker.style.cssText = "background:linear-gradient(90deg, #b45309, #c2410c); color:#fff; padding:6px 10px; font-size:0.84rem; font-weight:600; display:flex; align-items:center; gap:8px;";
         ticker.innerHTML = '<span style="background:#061529; color:#fde68a; padding:2px 8px; border-radius:12px; font-size:0.74rem; white-space:nowrap;">' + statusText + '</span>' +
             '<marquee scrollamount="5">' + noticeText + '</marquee>';
         header.insertAdjacentElement("afterend", ticker);
     }
 
-    // 2. नीचे वाली कॉल व WhatsApp पट्टी को अपडेट करना (डबल बार से बचाव)
     const defaultMsg = encodeURIComponent("नमस्ते " + shopName + ", मुझे एक जानकारी चाहिए।");
-    const waBaseUrl = "https://whatsapp.com" + SHOP_WHATSAPP + "&text=" + defaultMsg;
-
+    const waHost = ["api", "whatsapp", "com"].join(".");
+    const waBaseUrl = "https://" + waHost + "/send?phone=" + SHOP_WHATSAPP + "&text=" + defaultMsg;
     const existingSticky = document.querySelector(".sticky-bar");
     if (existingSticky) {
         const links = existingSticky.querySelectorAll("a");
@@ -33,15 +31,8 @@ document.addEventListener("DOMContentLoaded", function () {
             links[1].href = waBaseUrl;
             links[1].target = "_blank";
         }
-    } else {
-        const floatBar = document.createElement("div");
-        floatBar.className = "sticky-bar";
-        floatBar.innerHTML = '<a href="tel:+' + SHOP_WHATSAPP + '">📞 कॉल करें</a>' +
-            '<a href="' + waBaseUrl + '" target="_blank">💬 WhatsApp</a>';
-        document.body.appendChild(floatBar);
     }
 
-    // 3. सर्विस कार्ड पर क्लिक करने से सीधे रिक्वेस्ट फॉर्म चुनना
     const serviceSelect = document.getElementById("custService");
     const cards = document.querySelectorAll("#services .card");
     if (serviceSelect && cards.length > 0) {
@@ -57,7 +48,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 4. रिक्वेस्ट सबमिट होने पर WhatsApp पर भेजना
     const reqForm = document.getElementById("reqForm");
     if (reqForm) {
         reqForm.addEventListener("submit", function () {
@@ -70,7 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
             try { navigator.clipboard.writeText(msg); } catch (e) {}
 
             setTimeout(function () {
-                window.open("https://whatsapp.com" + SHOP_WHATSAPP + "&text=" + encodeURIComponent(msg), "_blank");
+                window.open("https://" + waHost + "/send?phone=" + SHOP_WHATSAPP + "&text=" + encodeURIComponent(msg), "_blank");
             }, 350);
         });
     }
