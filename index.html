@@ -584,10 +584,8 @@
             <label for="custNote">संदेश / विवरण (वैकल्पिक)</label>
             <textarea id="custNote" rows="2" placeholder="काम से जुड़ा कोई संदेश लिखें..."></textarea>
           </div>
-          <button type="submit" class="btn btn-success" style="width:100%;">✅ रिक्वेस्ट भेजें</button>
-          <div id="reqSuccessMsg" style="display:none; margin-top:10px; padding:10px; border-radius:9px; background:#dcfce7; color:#166534; font-weight:700; font-size:0.88rem;">
-            ✔ आपकी रिक्वेस्ट सफलतापूर्वक दर्ज हो गई है!
-          </div>
+          <button type="submit" id="reqSubmitBtn" class="btn btn-success" style="width:100%;">✅ रिक्वेस्ट भेजें</button>
+          <div id="reqSuccessMsg" style="display:none; margin-top:10px; padding:11px; border-radius:9px; font-weight:700; font-size:0.88rem;"></div>
         </form>
       </section>
 
@@ -640,7 +638,7 @@
       <button type="button" class="chat-chip" onclick="quickBotAsk('टोकन कैसे देखें')">🎫 टोकन</button>
       <button type="button" class="chat-chip" onclick="quickBotAsk('कोचिंग बैच व समय')">🎓 कोचिंग</button>
       <button type="button" class="chat-chip" onclick="quickBotAsk('केंद्र खुला है क्या')">⏰ समय</button>
-      <button type="button" class="chat-chip" style="background:#dcfce7; color:#166534; border-color:#86efac;" onclick="enableLiveChatMode()">👤 लाइव बात करें</button>
+      <button type="button" id="liveToggleChip" class="chat-chip" style="background:#dcfce7; color:#166534; border-color:#86efac;" onclick="toggleLiveChatMode()">👤 लाइव बात करें</button>
     </div>
     <div id="chatMsgsBox" class="chat-msgs"></div>
     <div id="chatLiveInfoForm" class="chat-live-form">
@@ -731,8 +729,8 @@
         el.innerHTML = `<div class="empty-msg">रेट लिस्ट जल्द अपडेट होगी।</div>`;
         return;
       }
-      el.innerHTML = rateCard.map(item => `
-        <div class="rate-item" onclick="pickCustomRate('${esc(item.name)}')">
+      el.innerHTML = rateCard.map((item, idx) => `
+        <div class="rate-item" onclick="pickCustomRateByIdx(${idx})">
           <div>
             <span class="rate-name">${esc(item.name)}</span>
             ${item.note ? `<span class="rate-note">${esc(item.note)}</span>` : ""}
@@ -740,6 +738,12 @@
           <span class="rate-price">₹${Number(item.fee || 0)}</span>
         </div>
       `).join("");
+    }
+
+    function pickCustomRateByIdx(idx) {
+      const item = rateCard[idx];
+      if (!item || !item.name) return;
+      pickCustomRate(item.name);
     }
 
     function pickCustomRate(name) {
@@ -800,28 +804,57 @@
       document.getElementById("request").scrollIntoView({ behavior: "smooth" });
     }
 
-    async function loadPublicData() {
+    async function refreshPublicDataSilent() {
       try {
         const r = await fetch(FIREBASE_URL + "/public_data.json?t=" + Date.now());
+        if (!r.ok) return false;
         const d = await r.json();
-        if (d) {
+        if (d && !d.error) {
           publicData = d;
           if (d.whiteLabelCfg) cfg = { ...cfg, ...d.whiteLabelCfg };
           if (d.shopUpiId) upiId = d.shopUpiId;
           if (Array.isArray(d.rateCard) && d.rateCard.length > 0) rateCard = d.rateCard;
           updateShopStatusBadge(d.shopStatus || "auto");
           renderPublicNotices(d.coachingNotices || []);
+          applyConfigUI();
+          return true;
         }
-      } catch (e) {
-        updateShopStatusBadge("auto");
-      }
-      applyConfigUI();
+      } catch (e) {}
+      return false;
+    }
 
+    async function loadPublicData() {
+      const ok = await refreshPublicDataSilent();
+      if (!ok) {
+        updateShopStatusBadge("auto");
+        applyConfigUI();
+      }
       const urlTk = new URLSearchParams(window.location.search).get("token");
       if (urlTk) {
         document.getElementById("publicTokenInput").value = urlTk.trim();
         searchPublicToken();
       }
+    }
+
+    function triggerPrintWithImages() {
+      const area = document.getElementById("printArea");
+      const imgs = [...area.querySelectorAll("img")];
+      if (imgs.length === 0) { window.print(); return; }
+      let done = false;
+      const go = () => { if (!done) { done = true; window.print(); } };
+      let loaded = 0;
+      imgs.forEach(img => {
+        if (img.complete) {
+          loaded++;
+          if (loaded >= imgs.length) setTimeout(go, 100);
+        } else {
+          img.onload = img.onerror = () => {
+            loaded++;
+            if (loaded >= imgs.length) setTimeout(go, 100);
+          };
+        }
+      });
+      setTimeout(go, 1800);
     }
 
     async function searchPublicToken() {
@@ -835,13 +868,16 @@
 
       let foundList = [];
       try {
-        if (/^\d{10}$/.test(q) && publicData.tokenIndex) {
-          const tokensArr = publicData.tokenIndex[hashMob(q)] || publicData.tokenIndex[q] || [];
-          if (Array.isArray(tokensArr) && tokensArr.length > 0) {
-            const fetches = tokensArr.map(tk =>
-              fetch(`${FIREBASE_URL}/public_tokens/${encodeURIComponent(tk)}.json?t=${Date.now()}`).then(r => r.json()).then(d => d ? ({ token: tk, ...d }) : null)
-            );
-            foundList = (await Promise.all(fetches)).filter(Boolean);
+        if (/^\d{10}$/.test(q)) {
+          await refreshPublicDataSilent();
+          if (publicData.tokenIndex) {
+            const tokensArr = publicData.tokenIndex[hashMob(q)] || publicData.tokenIndex[q] || [];
+            if (Array.isArray(tokensArr) && tokensArr.length > 0) {
+              const fetches = tokensArr.map(tk =>
+                fetch(`${FIREBASE_URL}/public_tokens/${encodeURIComponent(tk)}.json?t=${Date.now()}`).then(r => r.json()).then(d => d ? ({ token: tk, ...d }) : null)
+              );
+              foundList = (await Promise.all(fetches)).filter(Boolean);
+            }
           }
         } else {
           const r = await fetch(`${FIREBASE_URL}/public_tokens/${encodeURIComponent(q)}.json?t=${Date.now()}`);
@@ -929,16 +965,19 @@
           <div class="print-foot">लाइव स्टेटस: ${trackUrl}</div>
         </div>
       `;
-      setTimeout(() => window.print(), 350);
+      triggerPrintWithImages();
     }
 
-    function searchCoachingPortal() {
+    async function searchCoachingPortal() {
       const mob = document.getElementById("coachMobileInput").value.trim();
       const box = document.getElementById("coachPortalResult");
       if (!/^\d{10}$/.test(mob)) {
         box.innerHTML = `<div class="empty-msg">कृपया अभिभावक का सही 10-अंकों का मोबाइल नंबर डालें।</div>`;
         return;
       }
+      box.innerHTML = `<div class="empty-msg">⏳ छात्र रिपोर्ट लोड हो रही है...</div>`;
+      await refreshPublicDataSilent();
+
       const map = publicData.coachingByMobile || {};
       const list = map[hashMob(mob)] || map[mob] || [];
       if (list.length === 0) {
@@ -1012,7 +1051,7 @@
           <div class="print-foot">UPI भुगतान: ${esc(upiId)} | प्रिंट दिनांक: ${today}</div>
         </div>
       `;
-      setTimeout(() => window.print(), 350);
+      triggerPrintWithImages();
     }
 
     function renderPublicNotices(notices) {
@@ -1032,31 +1071,62 @@
 
     async function submitPublicRequest(e) {
       e.preventDefault();
+      const btn = document.getElementById("reqSubmitBtn");
       const name = document.getElementById("custName").value.trim();
       const mobile = document.getElementById("custMobile").value.trim();
       const village = document.getElementById("custVillage").value.trim();
       const service = document.getElementById("custService").value;
       const note = document.getElementById("custNote").value.trim();
 
-      const payload = { name, mobile, village, service, note, time: new Date().toLocaleString("hi-IN") };
+      if (!name || !/^\d{10}$/.test(mobile) || !village) {
+        return alert("कृपया नाम, 10-अंकों का मोबाइल नंबर और गाँव सही भरें!");
+      }
 
+      const payload = { name, mobile, village, service, note, time: new Date().toLocaleString("hi-IN") };
+      btn.disabled = true;
+      btn.textContent = "⏳ भेजा जा रहा है...";
+
+      let savedToCloud = false;
       try {
-        await fetch(FIREBASE_URL + "/online_requests.json", {
+        const r = await fetch(FIREBASE_URL + "/online_requests.json", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
+        savedToCloud = r.ok;
       } catch (err) {}
 
-      e.target.reset();
-      const msgBox = document.getElementById("reqSuccessMsg");
-      msgBox.style.display = "block";
-      setTimeout(() => { msgBox.style.display = "none"; }, 5000);
+      btn.disabled = false;
+      btn.textContent = "✅ रिक्वेस्ट भेजें";
 
       const rawPhone = (cfg.phone || "9301034208").replace(/\D/g, "");
       const waNum = rawPhone.length === 10 ? "91" + rawPhone : rawPhone;
       const waText = `🕉 *${cfg.shopName} - नई ऑनलाइन रिक्वेस्ट*\n\n👤 नाम: ${name}\n📞 मोबाइल: ${mobile}\n🏡 गाँव: ${village}\n📋 सेवा: ${service}\n📝 नोट: ${note || "कोई नहीं"}`;
-      setTimeout(() => window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`, "_blank"), 300);
+      const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`;
+
+      const msgBox = document.getElementById("reqSuccessMsg");
+      msgBox.style.display = "block";
+
+      if (savedToCloud) {
+        e.target.reset();
+        msgBox.style.background = "#dcfce7";
+        msgBox.style.color = "#166534";
+        msgBox.innerHTML = `
+          ✔ आपकी रिक्वेस्ट सफलतापूर्वक दर्ज हो गई है! केंद्र से जल्द संपर्क किया जाएगा।
+          <div style="margin-top:8px;">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="width:100%; min-height:38px; font-size:0.86rem;">📲 तुरंत WhatsApp पर भी भेजें</a>
+          </div>
+        `;
+      } else {
+        msgBox.style.background = "#fef3c7";
+        msgBox.style.color = "#92400e";
+        msgBox.innerHTML = `
+          ⚠️ इंटरनेट समस्या के कारण ऑनलाइन सर्वर पर सेव नहीं हो सका। कृपया नीचे बटन दबाकर सीधे WhatsApp पर भेजें:
+          <div style="margin-top:8px;">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="width:100%; min-height:38px; font-size:0.86rem;">📲 WhatsApp पर रिक्वेस्ट भेजें</a>
+          </div>
+        `;
+      }
     }
 
     // =========================================================================
@@ -1069,38 +1139,73 @@
     ];
     let liveMsgs = [];
     let chatPollTimer = null;
+    let lastLiveChatSig = "";
+    let liveWelcomeShown = false;
+
+    function updateChatModeUI() {
+      const lbl = document.getElementById("chatModeLabel");
+      const chip = document.getElementById("liveToggleChip");
+      const infoForm = document.getElementById("chatLiveInfoForm");
+      const inp = document.getElementById("chatInput");
+      if (liveChatActive) {
+        lbl.textContent = "🟢 लाइव चैट चालू (संचालक से जुड़े)";
+        chip.textContent = "🤖 बॉट पर वापस जाएं";
+        chip.style.background = "#fef3c7";
+        chip.style.color = "#92400e";
+        chip.style.borderColor = "#fde68a";
+        inp.placeholder = "संचालक को संदेश लिखें...";
+        infoForm.style.display = localStorage.getItem("shiva_chat_user_name") ? "none" : "flex";
+      } else {
+        lbl.textContent = "त्वरित उत्तर व लाइव सहायता";
+        chip.textContent = "👤 लाइव बात करें";
+        chip.style.background = "#dcfce7";
+        chip.style.color = "#166534";
+        chip.style.borderColor = "#86efac";
+        inp.placeholder = "सवाल या 6-अंकों का टोकन लिखें...";
+        infoForm.style.display = "none";
+      }
+    }
 
     function toggleChatDrawer() {
       const dr = document.getElementById("chatDrawer");
       const open = dr.classList.toggle("open");
       if (open) {
+        updateChatModeUI();
         if (liveChatActive && chatId) {
-          document.getElementById("chatModeLabel").textContent = "🟢 लाइव चैट चालू (संचालक से जुड़े)";
-          fetchLiveChatMessages();
+          fetchLiveChatMessages(true);
           startChatPolling();
         }
-        renderChatMessages();
+        renderChatMessages(true);
       } else {
         clearInterval(chatPollTimer);
       }
     }
 
-    function enableLiveChatMode() {
-      liveChatActive = true;
-      localStorage.setItem("shiva_live_chat_active", "1");
-      document.getElementById("chatModeLabel").textContent = "🟢 लाइव चैट मोड चालू";
-      if (!localStorage.getItem("shiva_chat_user_name")) {
-        document.getElementById("chatLiveInfoForm").style.display = "flex";
+    function toggleLiveChatMode() {
+      liveChatActive = !liveChatActive;
+      localStorage.setItem("shiva_live_chat_active", liveChatActive ? "1" : "0");
+      updateChatModeUI();
+
+      if (liveChatActive) {
+        if (!liveWelcomeShown) {
+          liveWelcomeShown = true;
+          localBotMsgs.push({
+            sender: "bot",
+            text: "👤 लाइव चैट शुरू हो गई है! अपना नाम लिखें और नीचे संदेश भेजें — केंद्र से जवाब यहीं दिखेगा। (ऑटो-जवाब के लिए ऊपर '🤖 बॉट पर वापस जाएं' दबा सकते हैं।)",
+            time: ""
+          });
+        }
+        if (chatId) {
+          fetchLiveChatMessages(true);
+          startChatPolling();
+        }
+      } else {
+        clearInterval(chatPollTimer);
       }
-      localBotMsgs.push({
-        sender: "bot",
-        text: "👤 लाइव चैट शुरू हो गई है! कृपया ऊपर अपना नाम लिखें और नीचे अपना संदेश भेजें — केंद्र से जवाब यहीं दिखेगा। (तुरंत बात करनी हो तो WhatsApp भी कर सकते हैं।)",
-        time: ""
-      });
-      renderChatMessages();
+      renderChatMessages(true);
     }
 
-    function renderChatMessages() {
+    function renderChatMessages(forceScroll) {
       const box = document.getElementById("chatMsgsBox");
       const combined = [...localBotMsgs, ...liveMsgs];
       box.innerHTML = combined.map(m => {
@@ -1108,12 +1213,18 @@
         const prefix = m.sender === "admin" ? "👨‍💼 संचालक: " : "";
         return `<div class="msg-b ${cls}">${prefix}${esc(m.text)}${m.time ? `<span class="msg-time">${esc(m.time)}</span>` : ""}</div>`;
       }).join("");
-      box.scrollTop = box.scrollHeight;
+      if (forceScroll) {
+        box.scrollTop = box.scrollHeight;
+      }
     }
 
-    function quickBotAsk(txt) {
-      document.getElementById("chatInput").value = txt;
-      sendChatMessage({ preventDefault: () => {} });
+    async function quickBotAsk(txt) {
+      const nowTime = new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
+      localBotMsgs.push({ sender: "user", text: txt, time: nowTime });
+      renderChatMessages(true);
+      const reply = await getSmartBotReply(txt);
+      localBotMsgs.push({ sender: "bot", text: reply, time: nowTime });
+      renderChatMessages(true);
     }
 
     async function sendChatMessage(e) {
@@ -1121,15 +1232,15 @@
       const inp = document.getElementById("chatInput");
       const text = inp.value.trim();
       if (!text) return;
-      inp.value = "";
       const nowTime = new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
 
       if (!liveChatActive) {
+        inp.value = "";
         localBotMsgs.push({ sender: "user", text, time: nowTime });
-        renderChatMessages();
+        renderChatMessages(true);
         const reply = await getSmartBotReply(text);
         localBotMsgs.push({ sender: "bot", text: reply, time: nowTime });
-        renderChatMessages();
+        renderChatMessages(true);
         return;
       }
 
@@ -1139,9 +1250,10 @@
       if (!uName) {
         document.getElementById("chatLiveInfoForm").style.display = "flex";
         alert("कृपया पहले ऊपर बॉक्स में अपना नाम लिखें!");
-        inp.value = text;
+        document.getElementById("chatUserName").focus();
         return;
       }
+      inp.value = "";
       localStorage.setItem("shiva_chat_user_name", uName);
       if (uMob) localStorage.setItem("shiva_chat_user_mob", uMob);
       document.getElementById("chatLiveInfoForm").style.display = "none";
@@ -1153,7 +1265,8 @@
 
       const msgObj = { sender: "user", text: text.slice(0, 390), time: nowTime, ts: Date.now() };
       liveMsgs.push(msgObj);
-      renderChatMessages();
+      lastLiveChatSig = `${liveMsgs.length}:${msgObj.ts}`;
+      renderChatMessages(true);
 
       try {
         await fetch(`${FIREBASE_URL}/live_chats/${chatId}.json`, {
@@ -1175,25 +1288,30 @@
         startChatPolling();
       } catch (err) {
         localBotMsgs.push({ sender: "bot", text: "⚠️ संदेश भेजने में इंटरनेट समस्या आई। कृपया नीचे WhatsApp से संपर्क करें।", time: nowTime });
-        renderChatMessages();
+        renderChatMessages(true);
       }
     }
 
-    async function fetchLiveChatMessages() {
+    async function fetchLiveChatMessages(forceScroll) {
       if (!chatId) return;
       try {
         const r = await fetch(`${FIREBASE_URL}/live_chats/${chatId}/messages.json?t=${Date.now()}`);
         const d = await r.json();
         if (d && !d.error) {
-          liveMsgs = Object.values(d).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-          renderChatMessages();
+          const sorted = Object.values(d).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+          const sig = `${sorted.length}:${sorted[sorted.length - 1]?.ts || 0}`;
+          if (forceScroll || sig !== lastLiveChatSig) {
+            liveMsgs = sorted;
+            lastLiveChatSig = sig;
+            renderChatMessages(true);
+          }
         }
       } catch (e) {}
     }
 
     function startChatPolling() {
       clearInterval(chatPollTimer);
-      chatPollTimer = setInterval(fetchLiveChatMessages, 4500);
+      chatPollTimer = setInterval(() => fetchLiveChatMessages(false), 4500);
     }
 
     async function getSmartBotReply(qRaw) {
@@ -1250,7 +1368,7 @@
       if (q.includes("टोकन") || q.includes("स्थिति") || q.includes("token") || q.includes("status")) {
         return "🎫 अपना 6-अंकों का टोकन नंबर यहीं चैट में लिखें (जैसे: 482913) या पेज के सबसे ऊपर वाले बॉक्स में डालकर रसीद डाउनलोड करें!";
       }
-      if (q.includes("नमस्ते") || q.includes("hello") || q.includes("hi") || q.includes("राम")) {
+      if (q.includes("नमस्ते") || q.includes("राम") || /\b(hi|hello|hii|hey)\b/i.test(qRaw)) {
         return "नमस्ते! 🙏 बताइए, आज मैं आपकी क्या सहायता कर सकता हूँ? आप टोकन नंबर, रेट लिस्ट, कागजात या कोचिंग के बारे में पूछ सकते हैं।";
       }
 
