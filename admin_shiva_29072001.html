@@ -58,6 +58,7 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 700;
+      cursor: pointer;
     }
     .cp-on { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .cp-off { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
@@ -299,6 +300,7 @@
         </div>
         <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:8px;">
           <button type="button" class="btn btn-sm btn-success" onclick="doCloudLogin()">🔑 लॉगिन</button>
+          <button type="button" class="btn btn-sm btn-warning" onclick="sendResetEmail()">📧 पासवर्ड रीसेट भेजें</button>
           <button type="button" class="btn btn-sm btn-primary" onclick="manualCloudBackup()">🛡️ क्लाउड सेव</button>
           <button type="button" class="btn btn-sm btn-outline" onclick="manualCloudRestore()">📥 क्लाउड लोड</button>
         </div>
@@ -362,7 +364,7 @@
       <div class="header-left">
         <img src="admin_logo.png" alt="Admin" onerror="this.style.display='none'" />
         <h1>🔒 एडमिन हिसाब - <span id="hdrShortName">शिवा CSC</span></h1>
-        <span id="cloudPill" class="cloud-pill cp-off">🔴 ऑफ़लाइन (सेटिंग्स से लॉगिन करें)</span>
+        <span id="cloudPill" class="cloud-pill cp-off" onclick="openSettings()">🔴 ऑफ़लाइन (लॉगिन करने के लिए क्लिक करें)</span>
       </div>
       <div class="header-right">
         <a href="index.html" class="h-btn h-btn-dark">← मुख्य वेबसाइट</a>
@@ -450,7 +452,6 @@
         <div id="adminTkList"><div class="empty">अभी कोई टोकन जारी नहीं किया गया है।</div></div>
       </div>
 
-      <!-- Admin Rate Card Manager -->
       <div class="card" style="border-top: 3px solid var(--success);">
         <div class="card-title">💰 सेवा शुल्क रेट लिस्ट मैनेजर (पब्लिक वेबसाइट व 1-क्लिक प्रीसेट में दिखेगा)</div>
         <form onsubmit="addRateItem(event)" class="form-grid" style="background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
@@ -679,7 +680,9 @@
     };
 
     let fbSession = null;
-    try { fbSession = JSON.parse(sessionStorage.getItem("shiva_fb_session") || "null"); } catch (e) {}
+    try {
+      fbSession = JSON.parse(localStorage.getItem("shiva_fb_session") || sessionStorage.getItem("shiva_fb_session") || "null");
+    } catch (e) {}
 
     function esc(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -737,10 +740,14 @@
 
     function fbSaveSession(d) {
       fbSession = { idToken: d.idToken, refreshToken: d.refreshToken, exp: Date.now() + (parseInt(d.expiresIn, 10) || 3600) * 1000 };
-      sessionStorage.setItem("shiva_fb_session", JSON.stringify(fbSession));
+      localStorage.setItem("shiva_fb_session", JSON.stringify(fbSession));
     }
     function fbLoggedIn() { return !!fbSession; }
-    function fbLogout() { fbSession = null; sessionStorage.removeItem("shiva_fb_session"); }
+    function fbLogout() {
+      fbSession = null;
+      localStorage.removeItem("shiva_fb_session");
+      sessionStorage.removeItem("shiva_fb_session");
+    }
 
     async function fbLogin(email, password) {
       const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + FIREBASE_API_KEY, {
@@ -783,7 +790,7 @@
         if (mStatus) { mStatus.textContent = "🟢 क्लाउड से जुड़े हैं — हिसाब अपने-आप सेव होगा।"; mStatus.style.color = "var(--success)"; }
       } else {
         pill.className = "cloud-pill cp-off";
-        pill.textContent = "🔴 ऑफ़लाइन (सेटिंग्स से लॉगिन करें)";
+        pill.textContent = "🔴 ऑफ़लाइन (लॉगिन करने के लिए क्लिक करें)";
         if (mStatus) { mStatus.textContent = "🔴 क्लाउड लॉगिन नहीं है — हिसाब सिर्फ़ इसी फ़ोन में है।"; mStatus.style.color = "var(--danger)"; }
       }
     }
@@ -914,13 +921,39 @@
         else await pushAllToCloud(false);
         toast("☁️ क्लाउड लॉगिन सफल!");
       } catch (e) {
-        alert("❌ लॉगिन असफल: ईमेल/पासवर्ड जांचें।");
+        const msg = e.message || "LOGIN_FAILED";
+        let hint = "";
+        if (msg.includes("INVALID_LOGIN_CREDENTIALS") || msg.includes("INVALID_PASSWORD") || msg.includes("EMAIL_NOT_FOUND")) {
+          hint = "\n👉 ईमेल या पासवर्ड गलत है। नीचे 'पासवर्ड रीसेट भेजें' बटन दबाकर नया पासवर्ड बना सकते हैं।";
+        } else if (msg.includes("referer") || msg.includes("REFERER") || msg.includes("BLOCKED")) {
+          hint = "\n👉 यह API Key केवल लाइव GitHub वेबसाइट (shivajansevakendra.github.io) पर काम करेगी, लोकल फाइल पर नहीं।";
+        } else if (msg.includes("TOO_MANY_ATTEMPTS")) {
+          hint = "\n👉 कई बार गलत कोशिश के कारण कुछ देर के लिए ब्लॉक है, थोड़ी देर बाद प्रयास करें।";
+        }
+        alert("❌ लॉगिन एरर: " + msg + hint);
       }
     }
+
+    async function sendResetEmail() {
+      const email = document.getElementById("cloudEmail").value.trim();
+      if (!email) return alert("पहले ऊपर बॉक्स में अपना Admin Email लिखें!");
+      try {
+        const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=" + FIREBASE_API_KEY, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ requestType: "PASSWORD_RESET", email })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error((d.error && d.error.message) || "RESET_FAILED");
+        alert("📧 पासवर्ड रीसेट लिंक आपके ईमेल (" + email + ") पर भेज दिया गया है! Inbox/Spam चेक करें।");
+      } catch (e) {
+        alert("❌ रीसेट एरर: " + (e.message || "असफल"));
+      }
+    }
+
     function manualCloudBackup() { pushAllToCloud(true); }
     function manualCloudRestore() { if (confirm("क्लाउड से डेटा लोड करें? अभी का लोकल डेटा बदल जाएगा।")) pullVault(true); }
 
-    // 1-Click JSON Backup & Restore
     function downloadJsonBackup() {
       const backup = {
         ledger, txHistory, udhaarList, tokens, students, notices,
@@ -967,7 +1000,6 @@
       e.target.value = "";
     }
 
-    // PIN Security
     function unlockAdmin() {
       const now = Date.now();
       const lockUntil = parseInt(localStorage.getItem("shiva_lock_until") || "0", 10);
@@ -1095,7 +1127,6 @@
       }
     }
 
-    // Admin Rate Card & Dynamic 1-Click Presets
     function renderRateCardManager() {
       document.getElementById("dynamicPresets").innerHTML = rateCard.map((r, i) => `
         <button type="button" class="preset-chip" onclick="applyPresetByIdx(${i})">${esc(r.name)} ₹${Number(r.fee || 0)}</button>
@@ -1605,7 +1636,6 @@
       }).join("");
     }
 
-    // 10-Second Bulk Attendance
     function markBatchPresent() {
       const selBatch = document.getElementById("coachBatchFilter").value;
       const label = selBatch === "ALL" ? "सभी छात्रों" : `"${selBatch}" बैच के सभी छात्रों`;
