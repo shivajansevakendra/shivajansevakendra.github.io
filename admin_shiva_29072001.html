@@ -117,9 +117,21 @@
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .tab-btn.coach-tab.active { background: var(--coaching); border-color: var(--coaching); }
+    .badge-cnt {
+      background: var(--danger);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: none;
+    }
 
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
@@ -193,6 +205,16 @@
     .btn-dark { background: #1e293b; color: #fff; }
     .btn-outline { background: #f8fafc; color: var(--text); border: 1px solid #cbd5e1; }
 
+    .status-select {
+      width: auto;
+      min-height: 32px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 7px;
+      background: #fff;
+    }
+
     .item-row {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -218,6 +240,85 @@
 
     .note-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
     .note-box { background: #f8fafc; border: 1px solid var(--border); padding: 8px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 14px;
+      min-height: 460px;
+    }
+    .chat-threads {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      overflow-y: auto;
+      max-height: 520px;
+      padding: 8px;
+    }
+    .thread-item {
+      padding: 10px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      margin-bottom: 7px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .thread-item:hover { border-color: var(--primary); }
+    .thread-item.active { border-color: var(--primary); background: #eff6ff; }
+    .thread-item.unread { border-left: 4px solid var(--danger); background: #fef2f2; }
+    .chat-window {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      height: 520px;
+      overflow: hidden;
+    }
+    .chat-win-head {
+      padding: 11px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-win-msgs {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      background: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .c-msg {
+      max-width: 78%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .c-user { align-self: flex-start; background: #fff; border: 1px solid var(--border); border-bottom-left-radius: 3px; }
+    .c-admin { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 3px; }
+    .c-time { display: block; font-size: 0.68rem; opacity: 0.72; margin-top: 3px; }
+    .chat-reply-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    @media (max-width: 780px) {
+      .chat-layout { grid-template-columns: 1fr; }
+      .chat-threads { max-height: 210px; }
+      .chat-window { height: 420px; }
+    }
 
     .overlay {
       position: fixed;
@@ -335,6 +436,7 @@
         <div><label>WhatsApp व कॉल नंबर</label><input type="tel" id="cfgPhone" maxlength="10" /></div>
       </div>
       <div style="margin-bottom:8px;"><label>पूरा पता</label><input type="text" id="cfgAddress" /></div>
+      <div style="margin-bottom:8px;"><label>Google Map लिंक (वैकल्पिक)</label><input type="url" id="cfgMapUrl" placeholder="https://maps.google.com/..." /></div>
       <div style="margin-bottom:8px;"><label>सूचना पट्टी (Ticker Notice)</label><input type="text" id="cfgNotice" /></div>
       <div style="margin-bottom:12px;"><label>नया 4-अंकों का Admin PIN (बदलने हेतु)</label><input type="password" id="newPinInput" maxlength="4" inputmode="numeric" placeholder="नया 4-अंकों का पिन" /></div>
 
@@ -356,6 +458,20 @@
         <div><label>पूर्णांक</label><input type="number" id="testTotalInput" min="1" value="50" /></div>
       </div>
       <button type="button" class="btn btn-coaching" style="width:100%;" onclick="saveTestMarks()">✅ सेव करें व WhatsApp रिजल्ट भेजें</button>
+    </div>
+  </div>
+
+  <div id="rateModal" class="overlay">
+    <div class="modal-box" style="max-width:400px;">
+      <div class="modal-head">
+        <h3>✏️ सेवा शुल्क बदलें</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('rateModal')">✖</button>
+      </div>
+      <input type="hidden" id="editRateIdx" />
+      <div style="margin-bottom:8px;"><label>सेवा का नाम *</label><input type="text" id="editRateName" /></div>
+      <div style="margin-bottom:8px;"><label>शुल्क ₹ *</label><input type="number" id="editRateFee" min="0" /></div>
+      <div style="margin-bottom:12px;"><label>विवरण (वैकल्पिक)</label><input type="text" id="editRateNote" /></div>
+      <button type="button" class="btn btn-success" style="width:100%;" onclick="saveRateEdit()">💾 अपडेट करें</button>
     </div>
   </div>
 
@@ -397,6 +513,7 @@
 
     <nav class="tabs-bar">
       <button type="button" class="tab-btn active" onclick="switchTab('tabDesk', this)">🎫 कस्टमर डेस्क</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tabChat', this)">💬 लाइव चैट <span id="chatUnreadBadge" class="badge-cnt">0</span></button>
       <button type="button" class="tab-btn" onclick="switchTab('tabBank', this)">💳 कैश व बैंक</button>
       <button type="button" class="tab-btn" onclick="switchTab('tabUdhar', this)">📒 उधार खाता</button>
       <button type="button" class="tab-btn coach-tab" onclick="switchTab('tabCoaching', this)">🎓 कोचिंग क्लासेस</button>
@@ -461,6 +578,33 @@
           <button type="submit" class="btn btn-success">+ रेट जोड़ें</button>
         </form>
         <div id="adminRateList"></div>
+      </div>
+    </section>
+
+    <section id="tabChat" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>💬 ग्राहक लाइव चैट इनबॉक्स (वेबसाइट से सीधे बात करें)</span>
+          <button type="button" class="btn btn-sm btn-outline" onclick="fetchLiveChats(true)">🔄 रिफ्रेश करें</button>
+        </div>
+        <div id="chatCloudNotice"></div>
+        <div class="chat-layout">
+          <div id="chatThreadsList" class="chat-threads">
+            <div class="empty">अभी कोई लाइव चैट नहीं है।</div>
+          </div>
+          <div class="chat-window">
+            <div id="chatWinHead" class="chat-win-head">
+              <strong>👈 बाईं ओर से कोई चैट चुनें</strong>
+            </div>
+            <div id="chatWinMsgs" class="chat-win-msgs">
+              <div class="empty" style="margin:auto;">ग्राहक के संदेश देखने और जवाब देने के लिए किसी चैट पर क्लिक करें।</div>
+            </div>
+            <form id="adminChatReplyForm" class="chat-reply-bar" onsubmit="sendAdminChatReply(event)" style="display:none;">
+              <input type="text" id="adminChatReplyInput" placeholder="ग्राहक को जवाब लिखें..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary">भेजें ➤</button>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -601,12 +745,12 @@
         <div class="card">
           <div class="card-title">💵 नोट गिनती कैलकुलेटर (<span id="noteTotal">₹ 0</span>)</div>
           <div class="note-grid">
-            <div class="note-box">₹500 × <input type="number" class="note-in" data-val="500" placeholder="0" oninput="calcNotes()" /></div>
-            <div class="note-box">₹200 × <input type="number" class="note-in" data-val="200" placeholder="0" oninput="calcNotes()" /></div>
-            <div class="note-box">₹100 × <input type="number" class="note-in" data-val="100" placeholder="0" oninput="calcNotes()" /></div>
-            <div class="note-box">₹50 × <input type="number" class="note-in" data-val="50" placeholder="0" oninput="calcNotes()" /></div>
-            <div class="note-box">₹20 × <input type="number" class="note-in" data-val="20" placeholder="0" oninput="calcNotes()" /></div>
-            <div class="note-box">₹10 × <input type="number" class="note-in" data-val="10" placeholder="0" oninput="calcNotes()" /></div>
+            <div class="note-box">₹500 × <input type="number" min="0" class="note-in" data-val="500" placeholder="0" oninput="calcNotes()" /></div>
+            <div class="note-box">₹200 × <input type="number" min="0" class="note-in" data-val="200" placeholder="0" oninput="calcNotes()" /></div>
+            <div class="note-box">₹100 × <input type="number" min="0" class="note-in" data-val="100" placeholder="0" oninput="calcNotes()" /></div>
+            <div class="note-box">₹50 × <input type="number" min="0" class="note-in" data-val="50" placeholder="0" oninput="calcNotes()" /></div>
+            <div class="note-box">₹20 × <input type="number" min="0" class="note-in" data-val="20" placeholder="0" oninput="calcNotes()" /></div>
+            <div class="note-box">₹10 × <input type="number" min="0" class="note-in" data-val="10" placeholder="0" oninput="calcNotes()" /></div>
           </div>
           <div id="noteMatchMsg" style="margin-top:10px; font-size:0.84rem; font-weight:700;"></div>
         </div>
@@ -630,6 +774,7 @@
           <div class="card-title">📊 दैनिक क्लोजिंग व बैकअप</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
             <button type="button" class="btn btn-dark" onclick="copyClosingReport()">📋 रिपोर्ट कॉपी करें</button>
+            <button type="button" class="btn btn-success" onclick="sendClosingWhatsApp()">📲 WhatsApp रिपोर्ट</button>
             <button type="button" class="btn btn-primary" onclick="downloadJsonBackup()">💾 बैकअप (.json)</button>
             <button type="button" id="clrBtn" class="btn btn-danger" onclick="startNewDay()">🗑 नया दिन शुरू करें</button>
           </div>
@@ -647,6 +792,13 @@
     const FIREBASE_URL = "https://shiva-csc-default-rtdb.asia-southeast1.firebasedatabase.app";
     const FIREBASE_API_KEY = "AIzaSyBlgTQ7UAo5YjTAyCVB52TdgybvG89V3u4";
     const UPI_RE = /^[\w.\-]{2,}@[A-Za-z]{2,}$/;
+
+    const TOKEN_STATUS_OPTIONS = [
+      "आवेदन दर्ज ✅",
+      "⏳ प्रक्रिया में है (Processing)",
+      "✅ बनकर तैयार है, दुकान से ले जाएं",
+      "📄 कागजात अधूरे हैं, केंद्र पर मिलें"
+    ];
 
     const DEFAULT_RATES = [
       { name: "जाति प्रमाण पत्र", fee: 50, note: "लोक सेवा केंद्र" },
@@ -676,6 +828,7 @@
       cityTitle: "दौलतपुर",
       address: "ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा, छत्तीसगढ़",
       phone: "9301034208",
+      mapUrl: "",
       notice: "📢 सूचना: पीएम किसान e-KYC, नया आयुष्मान कार्ड, पैन कार्ड, जाति-आय-निवास प्रमाण पत्र, आधार निकासी एवं शिवा कोचिंग क्लासेस की सुविधा उपलब्ध है।"
     };
 
@@ -690,6 +843,19 @@
     function todayStr() {
       const d = new Date();
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    function currentMonthLabel() {
+      try {
+        return new Date().toLocaleDateString("hi-IN", { month: "long", year: "numeric" });
+      } catch (e) {
+        return todayStr().slice(0, 7);
+      }
+    }
+    function getTrackBaseUrl() {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        return window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
+      }
+      return "https://shivajansevakendra.github.io/";
     }
     function getAgeDays(dateStr) {
       if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return 0;
@@ -719,7 +885,30 @@
       const clean = String(phone || "").replace(/\D/g, "");
       if (clean.length < 10) return toast("सही मोबाइल नंबर उपलब्ध नहीं");
       const num = clean.length === 10 ? "91" + clean : clean;
-      window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, "_blank");
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+    function isPanelUnlocked() {
+      return !document.getElementById("pinScreen").classList.contains("show");
+    }
+    function triggerPrintWithImages() {
+      const area = document.getElementById("printArea");
+      const imgs = [...area.querySelectorAll("img")];
+      if (imgs.length === 0) { window.print(); return; }
+      let done = false;
+      const go = () => { if (!done) { done = true; window.print(); } };
+      let loaded = 0;
+      imgs.forEach(img => {
+        if (img.complete) {
+          loaded++;
+          if (loaded >= imgs.length) setTimeout(go, 100);
+        } else {
+          img.onload = img.onerror = () => {
+            loaded++;
+            if (loaded >= imgs.length) setTimeout(go, 100);
+          };
+        }
+      });
+      setTimeout(go, 1800);
     }
 
     function saveAllLocal() {
@@ -841,9 +1030,12 @@
             batch: s.sClass,
             monthlyFee: s.fee,
             feeStatus: s.paid ? "paid" : "due",
+            feeMonth: s.feeMonth || "",
             lastFeePaidDate: s.lastFeePaidDate || "",
             attendanceDate: s.attendanceDate || "",
             attendanceToday: s.attendanceToday || "",
+            presentDays: Number(s.presentDays || 0),
+            totalAttDays: Number(s.totalAttDays || 0),
             latestTest: s.latestTest || null
           });
         });
@@ -917,8 +1109,24 @@
         await fbLogin(email, pass);
         updateCloudBadge();
         fetchLiveRequests();
-        if (!localStorage.getItem("shiva_ledger")) await pullVault(false);
-        else await pushAllToCloud(false);
+        fetchLiveChats(true);
+
+        const hasMeaningfulLocal = tokens.length > 0 || students.length > 0 || txHistory.length > 0 || udhaarList.length > 0 || ledger.cash !== 0 || ledger.portal !== 0 || ledger.kamai !== 0;
+        if (!hasMeaningfulLocal) {
+          await pullVault(false);
+        } else {
+          const vr = await fbFetch("/admin_vault.json?shallow=true&t=" + Date.now());
+          const vd = await vr.json();
+          if (vd && !vd.error) {
+            if (confirm("☁️ क्लाउड पर पहले से डेटा मौजूद है!\n\n• क्लाउड का डेटा इस फोन में लोड करने के लिए [OK] दबाएं।\n• इस फोन के मौजूदा डेटा को क्लाउड पर सेव करने के लिए [Cancel] दबाएं।")) {
+              await pullVault(false);
+            } else {
+              await pushAllToCloud(false);
+            }
+          } else {
+            await pushAllToCloud(false);
+          }
+        }
         toast("☁️ क्लाउड लॉगिन सफल!");
       } catch (e) {
         const msg = e.message || "LOGIN_FAILED";
@@ -926,7 +1134,7 @@
         if (msg.includes("INVALID_LOGIN_CREDENTIALS") || msg.includes("INVALID_PASSWORD") || msg.includes("EMAIL_NOT_FOUND")) {
           hint = "\n👉 ईमेल या पासवर्ड गलत है। नीचे 'पासवर्ड रीसेट भेजें' बटन दबाकर नया पासवर्ड बना सकते हैं।";
         } else if (msg.includes("referer") || msg.includes("REFERER") || msg.includes("BLOCKED")) {
-          hint = "\n👉 यह API Key केवल लाइव GitHub वेबसाइट (shivajansevakendra.github.io) पर काम करेगी, लोकल फाइल पर नहीं।";
+          hint = "\n👉 यह API Key केवल लाइव वेबसाइट पर काम करेगी, लोकल फाइल पर नहीं।";
         } else if (msg.includes("TOO_MANY_ATTEMPTS")) {
           hint = "\n👉 कई बार गलत कोशिश के कारण कुछ देर के लिए ब्लॉक है, थोड़ी देर बाद प्रयास करें।";
         }
@@ -1009,7 +1217,11 @@
       const entered = document.getElementById("adminPinInput").value.trim();
       document.getElementById("adminPinInput").value = "";
 
-      if (!currentPin && /^\d{4}$/.test(entered)) {
+      if (!currentPin) {
+        if (!/^\d{4}$/.test(entered)) {
+          document.getElementById("pinError").textContent = "पहली बार 4-अंकों का नया पिन डालें (जैसे: 1234)।";
+          return;
+        }
         currentPin = entered;
         localStorage.setItem("shiva_admin_pin", entered);
         alert("✅ आपका नया 4-अंकों का पिन सेट हो गया है। इसे याद रखें।");
@@ -1021,6 +1233,7 @@
         sessionStorage.setItem("shiva_unlocked_ok", "1");
         resetIdleTimer();
         fetchLiveRequests();
+        fetchLiveChats(true);
       } else {
         const fails = parseInt(localStorage.getItem("shiva_pin_fails") || "0", 10) + 1;
         localStorage.setItem("shiva_pin_fails", String(fails));
@@ -1043,7 +1256,7 @@
     let idleTimer = null;
     function resetIdleTimer() {
       clearTimeout(idleTimer);
-      if (!document.getElementById("pinScreen").classList.contains("show")) {
+      if (isPanelUnlocked()) {
         idleTimer = setTimeout(lockAdmin, 5 * 60 * 1000);
       }
     }
@@ -1054,6 +1267,7 @@
       document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
       document.getElementById(id).classList.add("active");
       btn.classList.add("active");
+      if (id === "tabChat") fetchLiveChats(true);
     }
     function openSettings() {
       updateCloudBadge();
@@ -1064,6 +1278,7 @@
       document.getElementById("cfgCity").value = whiteCfg.cityTitle || "";
       document.getElementById("cfgPhone").value = whiteCfg.phone || "";
       document.getElementById("cfgAddress").value = whiteCfg.address || "";
+      document.getElementById("cfgMapUrl").value = whiteCfg.mapUrl || "";
       document.getElementById("cfgNotice").value = whiteCfg.notice || "";
       document.getElementById("newPinInput").value = "";
       document.getElementById("settingsModal").classList.add("show");
@@ -1089,6 +1304,7 @@
         cityTitle: document.getElementById("cfgCity").value.trim() || whiteCfg.cityTitle,
         phone: document.getElementById("cfgPhone").value.trim().replace(/\D/g, "") || whiteCfg.phone,
         address: document.getElementById("cfgAddress").value.trim() || whiteCfg.address,
+        mapUrl: document.getElementById("cfgMapUrl").value.trim(),
         notice: document.getElementById("cfgNotice").value.trim() || whiteCfg.notice
       };
       saveAllLocal();
@@ -1176,14 +1392,26 @@
 
     function editRateItem(i) {
       const r = rateCard[i];
-      const newFee = prompt(`"${r.name}" का नया शुल्क (₹) लिखें:`, r.fee);
-      if (newFee === null) return;
-      const num = parseFloat(newFee);
-      if (isNaN(num) || num < 0) return alert("सही राशि लिखें।");
-      rateCard[i].fee = num;
+      if (!r) return;
+      document.getElementById("editRateIdx").value = i;
+      document.getElementById("editRateName").value = r.name || "";
+      document.getElementById("editRateFee").value = Number(r.fee || 0);
+      document.getElementById("editRateNote").value = r.note || "";
+      document.getElementById("rateModal").classList.add("show");
+    }
+
+    function saveRateEdit() {
+      const i = parseInt(document.getElementById("editRateIdx").value, 10);
+      if (isNaN(i) || !rateCard[i]) return;
+      const name = document.getElementById("editRateName").value.trim();
+      const fee = parseFloat(document.getElementById("editRateFee").value);
+      const note = document.getElementById("editRateNote").value.trim();
+      if (!name || isNaN(fee) || fee < 0) return alert("सेवा का नाम और सही शुल्क लिखें!");
+      rateCard[i] = { name, fee, note };
       saveAllLocal();
       renderRateCardManager();
-      toast("✅ शुल्क अपडेट हुआ");
+      closeModal("rateModal");
+      toast("✅ रेट लिस्ट अपडेट हो गई");
     }
 
     function delRateItem(i) {
@@ -1241,7 +1469,8 @@
       document.getElementById("tkDue").value = 0;
 
       toast(`🎫 टोकन #${nextNum} बन गया!`);
-      const msg = `नमस्ते ${name} जी,\n${whiteCfg.shopName} में आपका आवेदन दर्ज हो गया है।\n\n🎫 टोकन नंबर: #${nextNum}\n🛠 सेवा: ${work}\n💰 जमा: ₹${paidAmount} | बकाया: ₹${dueAmount}\n\nलाइव स्थिति देखें:\nhttps://shivajansevakendra.github.io/?token=${nextNum}`;
+      const trackUrl = `${getTrackBaseUrl()}?token=${nextNum}`;
+      const msg = `नमस्ते ${name} जी,\n${whiteCfg.shopName} में आपका आवेदन दर्ज हो गया है।\n\n🎫 टोकन नंबर: #${nextNum}\n🛠 सेवा: ${work}\n💰 जमा: ₹${paidAmount} | बकाया: ₹${dueAmount}\n\nलाइव स्थिति देखें:\n${trackUrl}`;
       openWA(mobile, msg);
     }
 
@@ -1272,6 +1501,11 @@
           ? `<span class="pill p-red">🔴 ${t.age} दिन पुराने</span>`
           : (t.age >= 5 ? `<span class="pill p-amber">⚠️ ${t.age} दिन पुराने</span>` : "");
 
+        const opts = TOKEN_STATUS_OPTIONS.includes(st) ? TOKEN_STATUS_OPTIONS : [st, ...TOKEN_STATUS_OPTIONS];
+        const selectHtml = `<select class="status-select" onchange="updateTokenStatus(${t.idx}, this.value)">` +
+          opts.map(opt => `<option value="${esc(opt)}" ${opt === st ? "selected" : ""}>${esc(opt)}</option>`).join("") +
+          `</select>`;
+
         return `
           <div class="item-row">
             <div>
@@ -1280,6 +1514,7 @@
               ${t.remark ? `<div class="item-meta" style="color:var(--primary);">💬 रिमार्क: ${esc(t.remark)}</div>` : ""}
             </div>
             <div class="item-actions">
+              ${selectHtml}
               <button type="button" class="btn btn-sm btn-warning" onclick="editTokenRemark(${t.idx})">✏️ रिमार्क</button>
               <button type="button" class="btn btn-sm btn-success" onclick="markTokenReady(${t.idx})">✅ पूर्ण व WhatsApp</button>
               <button type="button" class="btn btn-sm btn-outline" onclick="printTokenAdmin(${t.idx})">🖨️ प्रिंट</button>
@@ -1288,6 +1523,14 @@
           </div>
         `;
       }).join("");
+    }
+
+    function updateTokenStatus(idx, newStatus) {
+      if (!tokens[idx]) return;
+      tokens[idx].status = newStatus;
+      saveAllLocal();
+      renderTokens();
+      toast("🔄 टोकन #" + tokens[idx].token + " की स्थिति अपडेट हुई");
     }
 
     function editTokenRemark(idx) {
@@ -1304,13 +1547,14 @@
       renderTokens();
       if (t.mobile) {
         const dueTxt = Number(t.dueAmount || 0) > 0 ? `\nबकाया ₹${t.dueAmount} केंद्र पर या UPI (${shopUpiId}) द्वारा जमा करें।` : "";
-        openWA(t.mobile, `नमस्ते ${t.name} जी 🎉\nआपका काम (${t.work}, टोकन #${t.token}) तैयार हो गया है। कृपया ${whiteCfg.shopName} से प्राप्त करें।${dueTxt}\nलिंक: https://shivajansevakendra.github.io/?token=${t.token}`);
+        const trackUrl = `${getTrackBaseUrl()}?token=${t.token}`;
+        openWA(t.mobile, `नमस्ते ${t.name} जी 🎉\nआपका काम (${t.work}, टोकन #${t.token}) तैयार हो गया है। कृपया ${whiteCfg.shopName} से प्राप्त करें।${dueTxt}\nलिंक: ${trackUrl}`);
       }
     }
     function printTokenAdmin(idx) {
       const t = tokens[idx];
       if (!t) return;
-      const trackUrl = `https://shivajansevakendra.github.io/?token=${t.token}`;
+      const trackUrl = `${getTrackBaseUrl()}?token=${t.token}`;
       const trackQr = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(trackUrl)}`;
       const due = Number(t.dueAmount || 0);
       const upiUrl = `upi://pay?pa=${encodeURIComponent(shopUpiId)}&pn=${encodeURIComponent(whiteCfg.shopName)}&am=${due}&cu=INR`;
@@ -1337,22 +1581,27 @@
             <div class="print-qr-box"><img src="${trackQr}" width="100" height="100" /><br><strong>लाइव स्टेटस स्कैन करें</strong></div>
             ${payQr}
           </div>
-          <div class="print-foot">लाइव स्टेटस: ${trackUrl}</div>
+          <div class="print-foot">लाइव स्टेटस: ${esc(trackUrl)}</div>
         </div>
       `;
-      setTimeout(() => window.print(), 350);
+      triggerPrintWithImages();
     }
     function delToken(idx) {
-      if (!confirm("क्या आप यह टोकन हटाना चाहते हैं?")) return;
+      const removed = tokens[idx];
+      if (!removed || !confirm("क्या आप यह टोकन हटाना चाहते हैं?")) return;
       tokens.splice(idx, 1);
+      const uIdx = udhaarList.findIndex(u => String(u.token || "") === String(removed.token));
+      if (uIdx !== -1 && confirm("इस टोकन से जुड़ा बकाया उधार भी उधार खाते से हटा दें?")) {
+        udhaarList.splice(uIdx, 1);
+      }
       saveAllLocal();
-      renderTokens();
+      renderAll();
     }
 
     async function fetchLiveRequests() {
       const reqDiv = document.getElementById("adminReqList");
       const reqCount = document.getElementById("reqCount");
-      if (!fbLoggedIn()) {
+      if (!isPanelUnlocked() || !fbLoggedIn()) {
         reqCount.textContent = "0";
         reqDiv.innerHTML = `<div class="empty">🔐 ऑनलाइन रिक्वेस्ट देखने के लिए ऊपर <strong>⚙️ सेटिंग्स</strong> में जाकर <strong>क्लाउड लॉगिन</strong> करें।</div>`;
         return;
@@ -1375,8 +1624,8 @@
               <div class="item-meta">${req.mobile ? `📞 ${esc(req.mobile)} | ` : ""}${esc(req.note || "कोई संदेश नहीं")} | 🕒 ${esc(req.time || "")}</div>
             </div>
             <div class="item-actions">
-              <button type="button" class="btn btn-sm btn-primary" onclick="useLiveReq('${esc(key)}')">🎫 टोकन बनाएं</button>
-              <button type="button" class="btn btn-sm btn-success" onclick="deleteFirebaseReq('${esc(key)}')">✔ पूरा हुआ</button>
+              <button type="button" class="btn btn-sm btn-primary" data-key="${esc(key)}" onclick="useLiveReq(this.dataset.key)">🎫 टोकन बनाएं</button>
+              <button type="button" class="btn btn-sm btn-success" data-key="${esc(key)}" onclick="deleteFirebaseReq(this.dataset.key)">✔ पूरा हुआ</button>
             </div>
           </div>
         `).join("");
@@ -1408,6 +1657,194 @@
       } catch (e) { alert("हटाने में समस्या आई, लॉगिन/इंटरनेट जांचें।"); }
     }
 
+    let liveChatsCache = {};
+    let selectedChatId = "";
+    let prevUnreadChatCount = 0;
+    let lastSelectedChatSig = "";
+    let isSendingChatReply = false;
+
+    async function fetchLiveChats(forceRenderWindow) {
+      const noticeEl = document.getElementById("chatCloudNotice");
+      const badgeEl = document.getElementById("chatUnreadBadge");
+      if (!isPanelUnlocked() || !fbLoggedIn()) {
+        badgeEl.style.display = "none";
+        noticeEl.innerHTML = `<div class="empty" style="margin-bottom:10px;">🔐 लाइव चैट देखने व जवाब देने के लिए ऊपर <strong>⚙️ सेटिंग्स</strong> में जाकर <strong>क्लाउड लॉगिन</strong> करें।</div>`;
+        return;
+      }
+      if (isSendingChatReply && !forceRenderWindow) return;
+      noticeEl.innerHTML = "";
+      try {
+        const r = await fbFetch("/live_chats.json?t=" + Date.now());
+        const d = await r.json();
+        liveChatsCache = (d && !d.error) ? d : {};
+        renderChatInbox(forceRenderWindow);
+      } catch (e) {}
+    }
+
+    function renderChatInbox(forceScroll) {
+      const threadsEl = document.getElementById("chatThreadsList");
+      const badgeEl = document.getElementById("chatUnreadBadge");
+      const entries = Object.entries(liveChatsCache)
+        .filter(([, c]) => c && typeof c === "object")
+        .sort((a, b) => (b[1].updatedTs || 0) - (a[1].updatedTs || 0));
+
+      const unreadCount = entries.filter(([, c]) => c.unreadAdmin).length;
+      if (unreadCount > 0) {
+        badgeEl.textContent = unreadCount;
+        badgeEl.style.display = "inline-block";
+        if (unreadCount > prevUnreadChatCount) {
+          toast(`💬 ग्राहक का नया लाइव चैट संदेश आया है! (${unreadCount})`);
+        }
+      } else {
+        badgeEl.style.display = "none";
+      }
+      prevUnreadChatCount = unreadCount;
+
+      if (entries.length === 0) {
+        threadsEl.innerHTML = `<div class="empty">अभी कोई लाइव चैट नहीं है।</div>`;
+        if (!selectedChatId || !liveChatsCache[selectedChatId]) {
+          selectedChatId = "";
+          lastSelectedChatSig = "";
+          document.getElementById("chatWinHead").innerHTML = `<strong>👈 बाईं ओर से कोई चैट चुनें</strong>`;
+          document.getElementById("chatWinMsgs").innerHTML = `<div class="empty" style="margin:auto;">ग्राहक के संदेश देखने और जवाब देने के लिए किसी चैट पर क्लिक करें।</div>`;
+          document.getElementById("adminChatReplyForm").style.display = "none";
+        }
+        return;
+      }
+
+      threadsEl.innerHTML = entries.map(([cid, chat]) => {
+        const msgs = chat.messages ? Object.values(chat.messages).sort((a, b) => (a.ts || 0) - (b.ts || 0)) : [];
+        const lastMsg = msgs.length ? msgs[msgs.length - 1].text : "कोई संदेश नहीं";
+        const cls = ["thread-item", cid === selectedChatId ? "active" : "", chat.unreadAdmin ? "unread" : ""].filter(Boolean).join(" ");
+        return `
+          <div class="${cls}" data-cid="${esc(cid)}" onclick="selectChatThread(this.dataset.cid)">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong>👤 ${esc(chat.name || "ग्राहक")}</strong>
+              ${chat.unreadAdmin ? `<span class="pill p-red">नया</span>` : ""}
+            </div>
+            <div class="item-meta">${chat.mobile ? `📞 ${esc(chat.mobile)} | ` : ""}${esc(chat.updatedAt || "")}</div>
+            <div class="item-meta" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#334155;">${esc(lastMsg)}</div>
+          </div>
+        `;
+      }).join("");
+
+      if (selectedChatId && liveChatsCache[selectedChatId]) {
+        renderSelectedChatWindow(forceScroll);
+      }
+    }
+
+    async function selectChatThread(cid) {
+      selectedChatId = cid;
+      lastSelectedChatSig = "";
+      const chat = liveChatsCache[cid];
+      if (!chat) return;
+      renderChatInbox(true);
+      if (chat.unreadAdmin) {
+        chat.unreadAdmin = false;
+        renderChatInbox(true);
+        try {
+          await fbFetch(`/live_chats/${encodeURIComponent(cid)}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ unreadAdmin: false })
+          });
+        } catch (e) {}
+      }
+    }
+
+    function renderSelectedChatWindow(forceScroll) {
+      const chat = liveChatsCache[selectedChatId];
+      if (!chat) return;
+      const msgs = chat.messages ? Object.values(chat.messages).sort((a, b) => (a.ts || 0) - (b.ts || 0)) : [];
+      const sig = `${selectedChatId}:${msgs.length}:${msgs[msgs.length - 1]?.ts || 0}`;
+      if (!forceScroll && sig === lastSelectedChatSig) return;
+      lastSelectedChatSig = sig;
+
+      const head = document.getElementById("chatWinHead");
+      const msgsEl = document.getElementById("chatWinMsgs");
+      const form = document.getElementById("adminChatReplyForm");
+      const nearBottom = msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 60;
+
+      head.innerHTML = `
+        <div>
+          <strong>👤 ${esc(chat.name || "ग्राहक")}</strong>
+          ${chat.mobile ? `<span class="pill p-blue" style="margin-left:6px;">📞 ${esc(chat.mobile)}</span>` : ""}
+        </div>
+        <div style="display:flex; gap:6px;">
+          ${chat.mobile ? `<button type="button" class="btn btn-sm btn-success" data-mob="${esc(chat.mobile)}" data-cname="${esc(chat.name || "")}" onclick="openWA(this.dataset.mob, 'नमस्ते ' + this.dataset.cname + ' जी, शिवा जन सेवा केंद्र से आपका संदेश प्राप्त हुआ। बताइए क्या सहायता करें?')">💬 WhatsApp</button>` : ""}
+          <button type="button" class="btn btn-sm btn-danger" data-cid="${esc(selectedChatId)}" onclick="deleteChatThread(this.dataset.cid)">🗑️ चैट हटाएं</button>
+        </div>
+      `;
+
+      msgsEl.innerHTML = msgs.length === 0
+        ? `<div class="empty" style="margin:auto;">इस चैट में कोई संदेश नहीं है।</div>`
+        : msgs.map(m => `
+          <div class="c-msg ${m.sender === "admin" ? "c-admin" : "c-user"}">
+            ${esc(m.text)}
+            ${m.time ? `<span class="c-time">${m.sender === "admin" ? "आप" : esc(chat.name || "ग्राहक")} • ${esc(m.time)}</span>` : ""}
+          </div>
+        `).join("");
+
+      form.style.display = "flex";
+      if (forceScroll || nearBottom) msgsEl.scrollTop = msgsEl.scrollHeight;
+    }
+
+    async function sendAdminChatReply(e) {
+      e.preventDefault();
+      if (!selectedChatId || !fbLoggedIn()) return;
+      const inp = document.getElementById("adminChatReplyInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = "";
+
+      const nowTime = new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
+      const msgObj = { sender: "admin", text, time: nowTime, ts: Date.now() };
+      const cid = selectedChatId;
+
+      if (!liveChatsCache[cid].messages) liveChatsCache[cid].messages = {};
+      liveChatsCache[cid].messages["tmp_" + Date.now()] = msgObj;
+      liveChatsCache[cid].unreadAdmin = false;
+      liveChatsCache[cid].updatedAt = new Date().toLocaleString("hi-IN");
+      liveChatsCache[cid].updatedTs = Date.now();
+      isSendingChatReply = true;
+      renderChatInbox(true);
+
+      try {
+        await fbFetch(`/live_chats/${encodeURIComponent(cid)}/messages.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(msgObj)
+        });
+        await fbFetch(`/live_chats/${encodeURIComponent(cid)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            unreadAdmin: false,
+            updatedAt: new Date().toLocaleString("hi-IN"),
+            updatedTs: Date.now()
+          })
+        });
+        isSendingChatReply = false;
+        fetchLiveChats(true);
+      } catch (err) {
+        isSendingChatReply = false;
+        alert("❌ जवाब भेजने में त्रुटि: इंटरनेट या लॉगिन जांचें।");
+      }
+    }
+
+    async function deleteChatThread(cid) {
+      if (!confirm("क्या इस ग्राहक की पूरी चैट हिस्ट्री हटाएं?")) return;
+      try {
+        await fbFetch(`/live_chats/${encodeURIComponent(cid)}.json`, { method: "DELETE" });
+        if (selectedChatId === cid) { selectedChatId = ""; lastSelectedChatSig = ""; }
+        delete liveChatsCache[cid];
+        renderChatInbox(true);
+        toast("🗑️ चैट हटाई गई");
+      } catch (e) {
+        alert("❌ चैट हटाने में त्रुटि।");
+      }
+    }
+
     function saveBankEntry(e) {
       e.preventDefault();
       const sel = document.getElementById("txType");
@@ -1428,6 +1865,9 @@
 
       txHistory.push({
         type: typeLabel,
+        txTypeCode: type,
+        baseAmt: amt,
+        commAmt: comm,
         amt,
         comm: type === "csc" ? (amt + comm) : comm,
         note,
@@ -1442,6 +1882,32 @@
       toast("✅ एंट्री सेव हो गई!");
     }
 
+    function delBankTx(idx) {
+      const tx = txHistory[idx];
+      if (!tx) return;
+      if (!confirm(`क्या "${tx.type}" (₹${tx.amt}) एंट्री हटाएं और कैश/पोर्टल बैलेंस वापस ठीक करें?`)) return;
+      if (tx.txTypeCode === "aeps") {
+        ledger.cash += Number(tx.baseAmt || 0) - Number(tx.commAmt || 0);
+        ledger.portal -= Number(tx.baseAmt || 0);
+        ledger.kamai -= Number(tx.commAmt || 0);
+      } else if (tx.txTypeCode === "deposit" || tx.txTypeCode === "dmt") {
+        ledger.cash -= Number(tx.baseAmt || 0) + Number(tx.commAmt || 0);
+        ledger.portal += Number(tx.baseAmt || 0);
+        ledger.kamai -= Number(tx.commAmt || 0);
+      } else if (tx.txTypeCode === "csc") {
+        const tot = Number(tx.baseAmt || 0) + Number(tx.commAmt || 0);
+        ledger.cash -= tot;
+        ledger.kamai -= tot;
+      } else {
+        ledger.cash -= Number(tx.amt || 0);
+        ledger.kamai -= Number(tx.comm || 0);
+      }
+      txHistory.splice(idx, 1);
+      saveAllLocal();
+      renderAll();
+      toast("🗑️ एंट्री हटाई गई और बैलेंस अपडेट हुआ");
+    }
+
     function renderTxHistory() {
       const el = document.getElementById("txHistoryList");
       if (txHistory.length === 0) { el.innerHTML = `<div class="empty">अभी तक कोई लेन-देन दर्ज नहीं है।</div>`; return; }
@@ -1454,6 +1920,7 @@
           <div class="item-actions">
             ${tx.mobile ? `<button type="button" class="btn btn-sm btn-success" onclick="sendTxWA(${tx.idx})">📲 रसीद</button>` : ""}
             <button type="button" class="btn btn-sm btn-outline" onclick="printTxAdmin(${tx.idx})">🖨️</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="delBankTx(${tx.idx})">🗑️</button>
           </div>
         </div>
       `).join("");
@@ -1563,9 +2030,12 @@
         sClass: document.getElementById("stClass").value.trim(),
         fee: parseFloat(document.getElementById("stFee").value) || 0,
         paid: false,
+        feeMonth: "",
         lastFeePaidDate: "",
         attendanceDate: "",
         attendanceToday: "",
+        presentDays: 0,
+        totalAttDays: 0,
         latestTest: null
       });
       saveAllLocal();
@@ -1573,6 +2043,19 @@
       e.target.reset();
       document.getElementById("stFee").value = 500;
       toast("🎓 छात्र का एडमिशन दर्ज हुआ");
+    }
+
+    function applyStudentAttendanceCount(s, st, today) {
+      const prevSameDay = s.attendanceDate === today ? s.attendanceToday : "";
+      if (!prevSameDay) {
+        s.totalAttDays = Number(s.totalAttDays || 0) + 1;
+        if (st === "present") s.presentDays = Number(s.presentDays || 0) + 1;
+      } else if (prevSameDay !== st) {
+        if (st === "present") s.presentDays = Number(s.presentDays || 0) + 1;
+        else s.presentDays = Math.max(0, Number(s.presentDays || 0) - 1);
+      }
+      s.attendanceDate = today;
+      s.attendanceToday = st;
     }
 
     function renderCoaching() {
@@ -1614,12 +2097,16 @@
         const isP = s.attendanceDate === today && s.attendanceToday === "present";
         const isA = s.attendanceDate === today && s.attendanceToday === "absent";
         const attPill = isP ? `<span class="pill p-green">Present ✅</span>` : (isA ? `<span class="pill p-red">Absent ❌</span>` : `<span class="pill p-amber">हाजिरी बाकी</span>`);
-        const feePill = s.paid ? `<span class="pill p-green">फीस जमा ₹${s.fee}</span>` : `<span class="pill p-red">फीस बाकी ₹${s.fee}</span>`;
+        const feeMonthTxt = s.feeMonth ? ` (${esc(s.feeMonth)})` : "";
+        const feePill = s.paid ? `<span class="pill p-green">फीस जमा ₹${s.fee}${feeMonthTxt}</span>` : `<span class="pill p-red">फीस बाकी ₹${s.fee}</span>`;
+        const totD = Number(s.totalAttDays || 0);
+        const presD = Number(s.presentDays || 0);
+        const attPct = totD > 0 ? `<span class="pill p-blue">उपस्थिति ${Math.round((presD / totD) * 100)}% (${presD}/${totD})</span>` : "";
         const testTxt = s.latestTest?.testName ? ` | 📊 ${esc(s.latestTest.testName)}: ${s.latestTest.marks}/${s.latestTest.total}` : "";
         return `
           <div class="item-row">
             <div>
-              <div><strong>${esc(s.name)}</strong> (${esc(s.sClass)}) ${attPill} ${feePill}</div>
+              <div><strong>${esc(s.name)}</strong> (${esc(s.sClass)}) ${attPill} ${feePill} ${attPct}</div>
               <div class="item-meta">अभिभावक: ${esc(s.parentName || "-")} | 📞 ${esc(s.phone || "-")}${testTxt}</div>
             </div>
             <div class="item-actions">
@@ -1644,8 +2131,7 @@
       let count = 0;
       students.forEach(s => {
         if (selBatch === "ALL" || s.sClass === selBatch) {
-          s.attendanceDate = today;
-          s.attendanceToday = "present";
+          applyStudentAttendanceCount(s, "present", today);
           count++;
         }
       });
@@ -1657,8 +2143,7 @@
     function markStudentAtt(idx, st) {
       const s = students[idx];
       const today = todayStr();
-      s.attendanceDate = today;
-      s.attendanceToday = st;
+      applyStudentAttendanceCount(s, st, today);
       saveAllLocal();
       renderCoaching();
       toast(`${s.name}: ${st === "present" ? "Present ✅" : "Absent ❌"}`);
@@ -1668,14 +2153,16 @@
     }
     function payStudentFee(idx) {
       const s = students[idx];
-      if (!confirm(`${s.name} की मासिक फीस ₹${s.fee} जमा दर्ज करें?`)) return;
+      const monthName = prompt(`${s.name} की मासिक फीस ₹${s.fee} किस महीने के लिए जमा कर रहे हैं?`, currentMonthLabel());
+      if (monthName === null) return;
       s.paid = true;
+      s.feeMonth = monthName.trim() || currentMonthLabel();
       s.lastFeePaidDate = todayStr();
       saveAllLocal();
       renderCoaching();
       toast("💰 कोचिंग फीस जमा हुई");
       if (s.phone) {
-        openWA(s.phone, `नमस्ते ${s.parentName || ""} जी,\n${whiteCfg.coachingName || "शिवा कोचिंग क्लासेस"} में छात्र ${s.name} (${s.sClass}) की मासिक फीस ₹${s.fee} आज (${s.lastFeePaidDate}) जमा हो गई है। ✅ धन्यवाद!`);
+        openWA(s.phone, `नमस्ते ${s.parentName || ""} जी,\n${whiteCfg.coachingName || "शिवा कोचिंग क्लासेस"} में छात्र ${s.name} (${s.sClass}) की ${s.feeMonth} की मासिक फीस ₹${s.fee} आज (${s.lastFeePaidDate}) जमा हो गई है। ✅ धन्यवाद!`);
       }
     }
     function remindStudentFee(idx) {
@@ -1713,6 +2200,9 @@
       const s = students[idx];
       const today = todayStr();
       const att = s.attendanceDate === today ? (s.attendanceToday === "present" ? "Present ✅" : "Absent ❌") : "दर्ज नहीं";
+      const totD = Number(s.totalAttDays || 0);
+      const presD = Number(s.presentDays || 0);
+      const attSummary = totD > 0 ? `${att} (कुल: ${presD}/${totD} दिन — ${Math.round((presD / totD) * 100)}%)` : att;
       const test = s.latestTest?.testName ? `${s.latestTest.testName}: ${s.latestTest.marks}/${s.latestTest.total}` : "-";
       const upiUrl = `upi://pay?pa=${encodeURIComponent(shopUpiId)}&pn=${encodeURIComponent(whiteCfg.coachingName || whiteCfg.shopName)}&am=${s.fee}&cu=INR`;
       const payQr = !s.paid ? `<div class="print-qrs"><div class="print-qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(upiUrl)}" width="100" height="100" /><br><strong>फीस ₹${s.fee} UPI से भरें</strong></div></div>` : "";
@@ -1723,15 +2213,15 @@
           <table class="print-table">
             <tr><th>छात्र</th><td><strong>${esc(s.name)}</strong> (${esc(s.sClass)})</td></tr>
             <tr><th>अभिभावक</th><td>${esc(s.parentName || "-")} (${esc(s.phone)})</td></tr>
-            <tr><th>मासिक फीस</th><td>₹${s.fee} — <strong>${s.paid ? "जमा ✅" : "बकाया ⏳"}</strong> (${esc(s.lastFeePaidDate || "-")})</td></tr>
-            <tr><th>आज की हाजिरी</th><td>${att}</td></tr>
+            <tr><th>मासिक फीस</th><td>₹${s.fee} — <strong>${s.paid ? "जमा ✅" : "बकाया ⏳"}</strong> ${s.feeMonth ? `(${esc(s.feeMonth)})` : ""} | ${esc(s.lastFeePaidDate || "-")}</td></tr>
+            <tr><th>उपस्थिति</th><td>${esc(attSummary)}</td></tr>
             <tr><th>ताज़ा टेस्ट</th><td>${esc(test)}</td></tr>
           </table>
           ${payQr}
           <div class="print-foot">UPI: ${esc(shopUpiId)} | दिनांक: ${today}</div>
         </div>
       `;
-      setTimeout(() => window.print(), 350);
+      triggerPrintWithImages();
     }
     function delStudent(idx) {
       if (!confirm(`छात्र "${students[idx].name}" को हटाएं?`)) return;
@@ -1741,18 +2231,21 @@
     }
     function resetAllMonthlyFees() {
       if (!confirm("नए महीने के लिए सभी छात्रों की फीस स्थिति 'बकाया' करें?")) return;
-      students.forEach(s => { s.paid = false; });
+      students.forEach(s => { s.paid = false; s.feeMonth = ""; });
       saveAllLocal();
       renderCoaching();
       toast("🔄 सभी छात्रों की फीस रीसेट हो गई");
     }
     function exportCoachingCSV() {
       const today = todayStr();
-      const rows = [["नाम", "अभिभावक", "मोबाइल", "बैच", "मासिक फीस ₹", "फीस स्थिति", "जमा दिनांक", "आज हाजिरी", "ताज़ा टेस्ट"]];
+      const rows = [["नाम", "अभिभावक", "मोबाइल", "बैच", "मासिक फीस ₹", "फीस स्थिति", "माह", "जमा दिनांक", "आज हाजिरी", "कुल उपस्थिति", "ताज़ा टेस्ट"]];
       students.forEach(s => {
         const att = s.attendanceDate === today ? s.attendanceToday : "-";
+        const totD = Number(s.totalAttDays || 0);
+        const presD = Number(s.presentDays || 0);
+        const attSum = totD > 0 ? `${presD}/${totD} (${Math.round((presD / totD) * 100)}%)` : "-";
         const test = s.latestTest?.testName ? `${s.latestTest.testName} (${s.latestTest.marks}/${s.latestTest.total})` : "-";
-        rows.push([s.name, s.parentName || "", s.phone, s.sClass, s.fee, s.paid ? "जमा" : "बकाया", s.lastFeePaidDate || "-", att, test]);
+        rows.push([s.name, s.parentName || "", s.phone, s.sClass, s.fee, s.paid ? "जमा" : "बकाया", s.feeMonth || "-", s.lastFeePaidDate || "-", att, attSum, test]);
       });
       downloadCSV(`Shiva_Coaching_Report_${today}.csv`, rows);
     }
@@ -1803,7 +2296,7 @@
     function calcNotes() {
       let total = 0;
       document.querySelectorAll(".note-in").forEach(i => {
-        total += (parseInt(i.value, 10) || 0) * parseInt(i.dataset.val, 10);
+        total += Math.max(0, parseInt(i.value, 10) || 0) * parseInt(i.dataset.val, 10);
       });
       document.getElementById("noteTotal").textContent = "₹ " + total;
       const diff = total - Number(ledger.cash || 0);
@@ -1855,15 +2348,21 @@
       saveAllLocal();
       renderAll();
     }
-    function copyClosingReport() {
+    function buildClosingReportText() {
       const totalExp = expenses.reduce((s, x) => s + Number(x.amt || 0), 0);
       const net = Number(ledger.kamai || 0) - totalExp;
-      const rep = `🕉 ${whiteCfg.shopName} (${whiteCfg.cityTitle})\n📅 दिनांक: ${new Date().toLocaleDateString("hi-IN")}\n💵 कैश: ₹${ledger.cash}\n🌐 पोर्टल: ₹${ledger.portal}\n🧮 नोट गिनती: ₹${window._noteGrandTotal || 0}\n📈 कमाई: ₹${ledger.kamai}\n🧾 खर्च: ₹${totalExp}\n✅ शुद्ध बचत: ₹${net}\n⏳ उधार: ₹${ledger.udhaar}`;
+      return `🕉 ${whiteCfg.shopName} (${whiteCfg.cityTitle})\n📅 दिनांक: ${new Date().toLocaleDateString("hi-IN")}\n💵 कैश: ₹${ledger.cash}\n🌐 पोर्टल: ₹${ledger.portal}\n🧮 नोट गिनती: ₹${window._noteGrandTotal || 0}\n📈 कमाई: ₹${ledger.kamai}\n🧾 खर्च: ₹${totalExp}\n✅ शुद्ध बचत: ₹${net}\n⏳ उधार: ₹${ledger.udhaar}`;
+    }
+    function copyClosingReport() {
+      const rep = buildClosingReportText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(rep).then(() => alert("📋 दैनिक रिपोर्ट कॉपी हो गई!")).catch(() => prompt("रिपोर्ट कॉपी करें:", rep));
       } else {
         prompt("रिपोर्ट कॉपी करें:", rep);
       }
+    }
+    function sendClosingWhatsApp() {
+      openWA(whiteCfg.phone, buildClosingReportText());
     }
     function startNewDay() {
       if (!confirm("क्या आप सच में नया दिन शुरू करना चाहते हैं? आज की कमाई व खर्च मासिक रिकॉर्ड में सेव होकर बैलेंस 0 हो जाएंगे (टोकन, उधार और कोचिंग डेटा सुरक्षित रहेंगे)।")) return;
@@ -1910,7 +2409,13 @@
     }
     renderAll();
     fetchLiveRequests();
-    setInterval(fetchLiveRequests, 15000);
+    fetchLiveChats(true);
+    setInterval(() => {
+      if (isPanelUnlocked() && fbLoggedIn()) {
+        fetchLiveRequests();
+        fetchLiveChats(false);
+      }
+    }, 10000);
   </script>
 </body>
 </html>
