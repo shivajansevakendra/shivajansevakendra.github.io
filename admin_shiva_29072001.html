@@ -1,117 +1,1886 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>एडमिन पैनल - शिवा जन सेवा केंद्र</title>
-    <link rel="icon" type="image/png" href="admin_logo.png">
-    <link rel="apple-touch-icon" href="admin_logo.png">
-    <link rel="stylesheet" href="design.css">
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>एडमिन हिसाब - शिवा CSC</title>
+  <link rel="icon" type="image/png" href="admin_logo.png" />
+  <link rel="apple-touch-icon" href="admin_logo.png" />
+  <link rel="manifest" href="admin_manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --coaching: #0f766e;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Devanagari', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+
+    .admin-header {
+      background: #ffffff;
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .header-left img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid #d97706; }
+    .header-left h1 { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+    .cloud-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .cp-on { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .cp-off { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .header-right { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .h-btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .h-btn-dark { background: #1e293b; color: #fff; border-color: #1e293b; }
+    .h-btn-amber { background: #f59e0b; color: #fff; border-color: #d97706; }
+    .h-btn-red { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 14px 16px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .stat-val { font-size: 1.45rem; font-weight: 800; margin-top: 2px; color: var(--text); }
+
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.coach-tab.active { background: var(--coaching); border-color: var(--coaching); }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 9px; margin-bottom: 9px; }
+
+    label { display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 3px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      min-height: 40px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .preset-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 14px;
+      min-height: 40px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm { padding: 5px 9px; min-height: 32px; font-size: 0.78rem; border-radius: 7px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-coaching { background: var(--coaching); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-outline { background: #f8fafc; color: var(--text); border: 1px solid #cbd5e1; }
+
+    .item-row {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .item-meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .p-blue { background: #dbeafe; color: #1e40af; }
+    .p-green { background: #dcfce7; color: #166534; }
+    .p-red { background: #fee2e2; color: #991b1b; }
+    .p-amber { background: #fef3c7; color: #92400e; }
+
+    .empty { text-align: center; padding: 14px; color: var(--muted); background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 9px; font-size: 0.86rem; }
+
+    .note-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+    .note-box { background: #f8fafc; border: 1px solid var(--border); padding: 8px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .overlay.show { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 300;
+      display: none;
+    }
+
+    #printArea { display: none; }
+    @media print {
+      body > *:not(#printArea) { display: none !important; }
+      #printArea { display: block !important; padding: 16px; color: #000; }
+      .print-box { max-width: 600px; margin: 0 auto; border: 2px solid #000; padding: 16px; border-radius: 8px; }
+      .print-head { text-align: center; border-bottom: 2px dashed #000; padding-bottom: 10px; margin-bottom: 12px; }
+      .print-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+      .print-table td, .print-table th { border: 1px solid #444; padding: 6px 9px; text-align: left; font-size: 13.5px; }
+      .print-qrs { display: flex; justify-content: space-around; align-items: center; gap: 12px; margin: 12px 0; text-align: center; }
+      .print-qr-box { border: 1px solid #999; padding: 6px 10px; border-radius: 6px; font-size: 11px; }
+      .print-foot { text-align: center; font-size: 12px; border-top: 1px dashed #000; padding-top: 8px; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="logo">🔒 एडमिन हिसाब - शिवा CSC</div>
-        <nav>
-            <a href="index.html" class="btn-sm" style="background:#334155; text-decoration:none; padding:6px 12px; font-size:0.84rem;">← मुख्य वेबसाइट</a>
-        </nav>
-    </header>
 
-    <main class="container" style="max-width: 750px;">
-        <div id="pinScreen" class="admin-box" style="text-align: center; padding: 30px;">
-            <p style="margin-bottom: 10px; font-weight: 600; font-size:1.1rem;">🔒 सुरक्षा पिन दर्ज करें</p>
-            <p style="margin-bottom: 10px; font-size: 0.82rem; color: #475569;">पहली बार: जो 4-अंकों का पिन डालेंगे, वही आपका पिन बन जाएगा।</p>
-            <input type="password" id="adminPinInput" aria-label="एडमिन पिन" maxlength="4" placeholder="4-अंकों का पिन" style="padding: 10px; font-size: 1.2rem; text-align: center; border: 1px solid #cbd5e1; border-radius: 8px; width: 170px; margin-bottom: 12px;"><br>
-            <button id="unlockBtn" class="btn-sm" style="background: var(--primary); padding:10px 24px;">🔓 अनलॉक करें</button>
-            <p id="pinError" style="color: #dc2626; margin-top: 10px; display: none; font-weight: 600;">गलत पिन! कृपया पुनः प्रयास करें।</p>
+  <div id="pinScreen" class="overlay show">
+    <div class="modal-box" style="max-width:380px; text-align:center;">
+      <img src="admin_logo.png" alt="Admin" style="width:68px; height:68px; border-radius:50%; margin-bottom:8px;" onerror="this.style.display='none'" />
+      <h2 style="font-size:1.2rem; margin-bottom:4px;">🔒 सुरक्षा पिन दर्ज करें</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">पहली बार: जो 4-अंकों का पिन डालेंगे, वही आपका पिन बन जाएगा।</p>
+      <input type="password" id="adminPinInput" maxlength="4" inputmode="numeric" placeholder="••••" style="text-align:center; font-size:1.4rem; letter-spacing:8px; margin-bottom:12px;" />
+      <button type="button" id="unlockBtn" class="btn btn-primary" style="width:100%;" onclick="unlockAdmin()">🔓 अनलॉक करें</button>
+      <p id="pinError" style="color:var(--danger); font-size:0.84rem; margin-top:8px; font-weight:700;"></p>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="overlay">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>⚙️ सेटिंग्स (PIN, दुकान, बैकअप व क्लाउड)</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('settingsModal')">✖ बंद करें</button>
+      </div>
+
+      <div class="card" style="padding:12px; background:#f8fafc; margin-bottom:12px;">
+        <h4 style="font-size:0.92rem; margin-bottom:6px;">☁️ क्लाउड लॉगिन व सुरक्षित वॉल्ट</h4>
+        <p id="cloudModalStatus" style="font-size:0.8rem; font-weight:700; margin-bottom:8px;"></p>
+        <div class="form-grid">
+          <input type="email" id="cloudEmail" placeholder="Admin email" autocomplete="username" />
+          <input type="password" id="cloudPass" placeholder="Password" autocomplete="current-password" />
+        </div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:8px;">
+          <button type="button" class="btn btn-sm btn-success" onclick="doCloudLogin()">🔑 लॉगिन</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="manualCloudBackup()">🛡️ क्लाउड सेव</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="manualCloudRestore()">📥 क्लाउड लोड</button>
+        </div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap; border-top:1px dashed var(--border); padding-top:8px;">
+          <button type="button" class="btn btn-sm btn-dark" onclick="downloadJsonBackup()">💾 बैकअप फाइल डाउनलोड (.json)</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('restoreJsonInput').click()">📤 बैकअप रीस्टोर (.json)</button>
+          <input type="file" id="restoreJsonInput" accept=".json" style="display:none;" onchange="restoreJsonBackup(event)" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label>दुकान स्थिति (पब्लिक वेबसाइट)</label>
+          <select id="cfgShopStatus">
+            <option value="auto">⏰ समय अनुसार (Auto 9AM-8PM)</option>
+            <option value="open">🟢 अभी खुला है (Open)</option>
+            <option value="closed">🔴 अभी बंद है (Closed)</option>
+          </select>
+        </div>
+        <div>
+          <label>UPI ID</label>
+          <input type="text" id="cfgUpi" placeholder="9301034208@ybl" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div><label>केंद्र का नाम</label><input type="text" id="cfgShopName" /></div>
+        <div><label>कोचिंग का नाम</label><input type="text" id="cfgCoachName" /></div>
+      </div>
+      <div class="form-grid">
+        <div><label>गाँव / शहर</label><input type="text" id="cfgCity" /></div>
+        <div><label>WhatsApp व कॉल नंबर</label><input type="tel" id="cfgPhone" maxlength="10" /></div>
+      </div>
+      <div style="margin-bottom:8px;"><label>पूरा पता</label><input type="text" id="cfgAddress" /></div>
+      <div style="margin-bottom:8px;"><label>सूचना पट्टी (Ticker Notice)</label><input type="text" id="cfgNotice" /></div>
+      <div style="margin-bottom:12px;"><label>नया 4-अंकों का Admin PIN (बदलने हेतु)</label><input type="password" id="newPinInput" maxlength="4" inputmode="numeric" placeholder="नया 4-अंकों का पिन" /></div>
+
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="saveAllSettings()">💾 सभी सेटिंग्स सेव व लाइव करें</button>
+    </div>
+  </div>
+
+  <div id="testModal" class="overlay">
+    <div class="modal-box" style="max-width:390px;">
+      <div class="modal-head">
+        <h3>📊 टेस्ट अंक दर्ज करें</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('testModal')">✖</button>
+      </div>
+      <input type="hidden" id="testStudentIdx" />
+      <p id="testStudentLabel" style="font-weight:700; color:var(--coaching); margin-bottom:10px;"></p>
+      <div style="margin-bottom:8px;"><label>टेस्ट / विषय</label><input type="text" id="testNameInput" placeholder="जैसे: गणित साप्ताहिक टेस्ट" /></div>
+      <div class="form-grid">
+        <div><label>प्राप्तांक</label><input type="number" id="testMarksInput" min="0" /></div>
+        <div><label>पूर्णांक</label><input type="number" id="testTotalInput" min="1" value="50" /></div>
+      </div>
+      <button type="button" class="btn btn-coaching" style="width:100%;" onclick="saveTestMarks()">✅ सेव करें व WhatsApp रिजल्ट भेजें</button>
+    </div>
+  </div>
+
+  <header class="admin-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <img src="admin_logo.png" alt="Admin" onerror="this.style.display='none'" />
+        <h1>🔒 एडमिन हिसाब - <span id="hdrShortName">शिवा CSC</span></h1>
+        <span id="cloudPill" class="cloud-pill cp-off">🔴 ऑफ़लाइन (सेटिंग्स से लॉगिन करें)</span>
+      </div>
+      <div class="header-right">
+        <a href="index.html" class="h-btn h-btn-dark">← मुख्य वेबसाइट</a>
+        <button type="button" id="adminInstallBtn" class="h-btn h-btn-amber">📲 एडमिन ऐप</button>
+        <button type="button" class="h-btn" onclick="openSettings()">⚙️ सेटिंग्स (PIN व दुकान)</button>
+        <button type="button" id="lockBtn" class="h-btn h-btn-red" onclick="lockAdmin()">🔒 लॉक</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">💵 कैश (Cash)</div>
+        <div class="stat-val" id="dispCash">₹ 0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">🌐 पोर्टल (Portal)</div>
+        <div class="stat-val" id="dispPortal" style="color:#0284c7;">₹ 0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">📈 कमाई</div>
+        <div class="stat-val" id="dispKamai" style="color:var(--success);">₹ 0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">⏳ उधार</div>
+        <div class="stat-val" id="dispUdhaar" style="color:var(--danger);">₹ 0</div>
+      </div>
+    </section>
+
+    <nav class="tabs-bar">
+      <button type="button" class="tab-btn active" onclick="switchTab('tabDesk', this)">🎫 कस्टमर डेस्क</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tabBank', this)">💳 कैश व बैंक</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tabUdhar', this)">📒 उधार खाता</button>
+      <button type="button" class="tab-btn coach-tab" onclick="switchTab('tabCoaching', this)">🎓 कोचिंग क्लासेस</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tabClosing', this)">📊 गल्ला व क्लोजिंग</button>
+    </nav>
+
+    <section id="tabDesk" class="tab-pane active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🎫 ग्राहक आवेदन टोकन व रिमार्क्स मैनेजर</div>
+          <div id="dynamicPresets" class="presets"></div>
+          <form onsubmit="createToken(event)">
+            <div class="form-grid">
+              <div><label>ग्राहक का नाम *</label><input type="text" id="tkCustName" list="dlNames" required placeholder="ग्राहक का नाम" /></div>
+              <div><label>मोबाइल (10 अंक) *</label><input type="tel" id="tkMobile" list="dlMobiles" maxlength="10" inputmode="numeric" required placeholder="मोबाइल नंबर" oninput="autoFillByMobile()" /></div>
+            </div>
+            <datalist id="dlNames"></datalist>
+            <datalist id="dlMobiles"></datalist>
+
+            <div class="form-grid">
+              <div><label>काम / सेवा *</label><input type="text" id="tkWork" required placeholder="जैसे: पैन कार्ड, जाति प्रमाण" /></div>
+              <div>
+                <label>स्थिति</label>
+                <select id="tkStatus">
+                  <option value="आवेदन दर्ज ✅">1. आवेदन दर्ज ✅</option>
+                  <option value="⏳ प्रक्रिया में है (Processing)">2. प्रक्रिया में है ⏳</option>
+                  <option value="✅ बनकर तैयार है, दुकान से ले जाएं">3. बनकर तैयार है 🎉</option>
+                  <option value="📄 कागजात अधूरे हैं, केंद्र पर मिलें">📄 कागजात अधूरे हैं</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div><label>कुल शुल्क ₹</label><input type="number" id="tkTotal" min="0" value="50" oninput="calcTokenDue()" /></div>
+              <div><label>नकद जमा ₹</label><input type="number" id="tkPaid" min="0" value="50" oninput="calcTokenDue()" /></div>
+              <div><label>बकाया (उधार) ₹</label><input type="number" id="tkDue" min="0" value="0" /></div>
+            </div>
+            <div style="margin-bottom:10px;"><label>रिमार्क / संदेश</label><input type="text" id="tkRemark" placeholder="जैसे: रसीद नं. या जरूरी कागज" /></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">➕ नया टोकन बनाएं और WhatsApp भेजें</button>
+          </form>
         </div>
 
-        <div id="adminDashboard" style="display: none;">
-            <div class="stat-grid">
-                <div class="stat-card"><span>💵 कैश (Cash)</span><br><strong id="dispCash" style="font-size:1.15rem;">₹ 0</strong></div>
-                <div class="stat-card" style="border-left-color: #0284c7;"><span>🌐 पोर्टल (Portal)</span><br><strong id="dispPortal" style="font-size:1.15rem;">₹ 0</strong></div>
-                <div class="stat-card" style="border-left-color: #059669;"><span>📈 कमाई</span><br><strong id="dispKamai" style="font-size:1.15rem; color:#059669;">₹ 0</strong></div>
-                <div class="stat-card" style="border-left-color: #d97706;"><span>⏳ उधार</span><br><strong id="dispUdhaar" style="font-size:1.15rem; color:#dc2626;">₹ 0</strong></div>
-            </div>
-
-            <div class="admin-box">
-                <h4>💳 नई एंट्री करें</h4>
-                <div class="row">
-                    <select id="txType" aria-label="एंट्री का प्रकार">
-                        <option value="aeps">AEPS निकासी (कैश -, पोर्टल +)</option>
-                        <option value="deposit">कैश जमा (कैश +, पोर्टल -)</option>
-                        <option value="dmt">मनी ट्रांसफर (कैश +, पोर्टल -)</option>
-                        <option value="csc">CSC ऑनलाइन / पैन / बिल (कैश +)</option>
-                    </select>
-                </div>
-                <div class="row">
-                    <input type="number" id="txAmount" placeholder="राशि (₹)">
-                    <input type="number" id="txComm" placeholder="कमीशन / चार्ज (₹)">
-                    <input type="text" id="txNote" placeholder="ग्राहक का नाम / नोट">
-                </div>
-                <button id="saveTxBtn" class="btn-sm" style="background: #059669; width: 100%;">✅ एंट्री सेव करें</button>
-            </div>
-
-            <div class="admin-box">
-                <h4>💰 सुबह ओपनिंग बैलेंस और सेटलमेंट</h4>
-                <div class="row">
-                    <input type="number" id="openCash" placeholder="सुबह कैश (₹)">
-                    <input type="number" id="openPortal" placeholder="सुबह पोर्टल (₹)">
-                    <button id="setOpenBtn" class="btn-sm" style="background: var(--primary);">सेट करें</button>
-                </div>
-                <div class="row" style="margin-top: 10px;">
-                    <input type="number" id="settleAmt" placeholder="सेटलमेंट राशि (₹)">
-                    <button id="p2cBtn" class="btn-sm" style="background: #0284c7;">पोर्टल ➔ कैश</button>
-                    <button id="c2pBtn" class="btn-sm" style="background: #d97706;">कैश ➔ पोर्टल</button>
-                </div>
-            </div>
-
-            <div class="admin-box">
-                <h4>💵 नोट गिनती कैलकुलेटर (कुल कैश: <span id="noteTotal">₹ 0</span>)</h4>
-                <div class="note-grid">
-                    <div>₹500 x <input type="number" class="note-in" aria-label="₹500 नोट की संख्या" data-val="500" placeholder="0"></div>
-                    <div>₹200 x <input type="number" class="note-in" aria-label="₹200 नोट की संख्या" data-val="200" placeholder="0"></div>
-                    <div>₹100 x <input type="number" class="note-in" aria-label="₹100 नोट की संख्या" data-val="100" placeholder="0"></div>
-                    <div>₹50 x <input type="number" class="note-in" aria-label="₹50 नोट की संख्या" data-val="50" placeholder="0"></div>
-                    <div>₹20 x <input type="number" class="note-in" aria-label="₹20 नोट की संख्या" data-val="20" placeholder="0"></div>
-                    <div>₹10 x <input type="number" class="note-in" aria-label="₹10 नोट की संख्या" data-val="10" placeholder="0"></div>
-                </div>
-            </div>
-
-            <div class="admin-box">
-                <h4>📩 ग्राहकों की ऑनलाइन रिक्वेस्ट (<span id="reqCount">0</span>)</h4>
-                <div id="adminReqList" style="font-size: 0.92rem;">कोई नई रिक्वेस्ट नहीं है।</div>
-            </div>
-
-            <div class="admin-box">
-                <h4>🔑 एडमिन पिन बदलें</h4>
-                <div class="row">
-                    <input type="password" id="newPinInput" maxlength="4" placeholder="नया 4-अंकों का पिन">
-                    <button id="chgPinBtn" class="btn-sm" style="background: var(--primary);">पिन अपडेट करें</button>
-                </div>
-            </div>
-
-            <div class="admin-box" style="text-align: center;">
-                <h4 style="margin-bottom: 10px;">📊 दैनिक क्लोजिंग रिपोर्ट</h4>
-                <div class="row" style="justify-content: center; flex-wrap: wrap;">
-                    <button id="copyBtn" class="btn-sm" style="background: var(--primary);">📋 रिपोर्ट कॉपी करें</button>
-                    <button id="clrBtn" class="btn-sm" style="background: #dc2626;">🗑 नया दिन शुरू करें</button>
-                    <button id="lockBtn" class="btn-sm" style="background: #475569;">🔒 लॉक करें</button>
-                </div>
-            </div>
+        <div class="card">
+          <div class="card-title">📩 ग्राहकों की ऑनलाइन रिक्वेस्ट (<span id="reqCount">0</span>)</div>
+          <div id="adminReqList"><div class="empty">कोई नई रिक्वेस्ट नहीं है।</div></div>
         </div>
-    </main>
+      </div>
 
-    <script src="main_hisab.js"></script>
-    <script src="shop_config.js"></script>
-    <script src="history_report.js"></script>
-    <script src="udhaar_khata.js"></script>
-    <script src="kharch_rasid.js"></script>
-    <script src="token_autolock.js"></script>
-    <script src="suraksha_lock.js"></script>
-    <script src="upi_payment.js"></script>
-    <script src="public_sync.js"></script>
-    <script src="coaching_module.js"></script>
-    <script src="app_install.js"></script>
+      <div class="card">
+        <div class="card-title">
+          <span>📋 लाइव टोकन लिस्ट <span id="agingSummaryBadge"></span></span>
+          <input type="text" id="tokenSearch" placeholder="टोकन, नाम या मोबाइल से खोजें..." style="max-width:250px;" oninput="renderTokens()" />
+        </div>
+        <div id="adminTkList"><div class="empty">अभी कोई टोकन जारी नहीं किया गया है।</div></div>
+      </div>
+
+      <!-- Admin Rate Card Manager -->
+      <div class="card" style="border-top: 3px solid var(--success);">
+        <div class="card-title">💰 सेवा शुल्क रेट लिस्ट मैनेजर (पब्लिक वेबसाइट व 1-क्लिक प्रीसेट में दिखेगा)</div>
+        <form onsubmit="addRateItem(event)" class="form-grid" style="background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
+          <input type="text" id="rcName" required placeholder="सेवा का नाम (जैसे: पासपोर्ट फोटो) *" />
+          <input type="number" id="rcFee" min="0" required placeholder="शुल्क ₹ *" />
+          <input type="text" id="rcNote" placeholder="विवरण (जैसे: 8 कॉपी / e-District)" />
+          <button type="submit" class="btn btn-success">+ रेट जोड़ें</button>
+        </form>
+        <div id="adminRateList"></div>
+      </div>
+    </section>
+
+    <section id="tabBank" class="tab-pane">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">💳 नई एंट्री करें</div>
+          <form onsubmit="saveBankEntry(event)">
+            <div style="margin-bottom:9px;">
+              <label>एंट्री का प्रकार</label>
+              <select id="txType">
+                <option value="aeps">AEPS निकासी (कैश -, पोर्टल +)</option>
+                <option value="deposit">कैश जमा (कैश +, पोर्टल -)</option>
+                <option value="dmt">मनी ट्रांसफर (कैश +, पोर्टल -)</option>
+                <option value="csc">CSC ऑनलाइन / पैन / बिल (कैश +, कमाई +)</option>
+              </select>
+            </div>
+            <div class="form-grid">
+              <div><label>राशि ₹ *</label><input type="number" id="txAmount" min="0" required placeholder="राशि (₹)" /></div>
+              <div><label>कमीशन / चार्ज ₹</label><input type="number" id="txComm" min="0" value="0" placeholder="कमीशन / चार्ज (₹)" /></div>
+            </div>
+            <div class="form-grid">
+              <div><label>ग्राहक का नाम / नोट</label><input type="text" id="txNote" list="dlNames" placeholder="ग्राहक का नाम / नोट" /></div>
+              <div><label>मोबाइल (रसीद हेतु)</label><input type="tel" id="txMobile" list="dlMobiles" maxlength="10" inputmode="numeric" placeholder="10-अंकों का नंबर" /></div>
+            </div>
+            <button type="submit" id="saveTxBtn" class="btn btn-success" style="width:100%;">✅ एंट्री सेव करें</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>📜 आज की लेन-देन हिस्ट्री</span>
+            <button type="button" class="btn btn-sm btn-success" onclick="exportTransactionsCSV()">📊 Excel / CSV रिपोर्ट</button>
+          </div>
+          <div id="txHistoryList"><div class="empty">अभी तक कोई लेन-देन दर्ज नहीं है।</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabUdhar" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>📒 ग्राहक उधार खाता (बाकी / जमा रजिस्टर)</span>
+          <input type="text" id="udharSearch" placeholder="नाम या मोबाइल खोजें..." style="max-width:240px;" oninput="renderUdhaar()" />
+        </div>
+        <form onsubmit="addUdhaar(event)" class="form-grid" style="background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">
+          <input type="text" id="ukName" list="dlNames" required placeholder="ग्राहक का नाम व गाँव *" />
+          <input type="tel" id="ukPhone" list="dlMobiles" maxlength="10" inputmode="numeric" placeholder="मोबाइल नंबर" />
+          <input type="text" id="ukWork" placeholder="काम / कारण" />
+          <input type="number" id="ukAmt" min="1" required placeholder="उधार राशि ₹ *" />
+          <button type="submit" class="btn btn-warning">+ उधार जोड़ें</button>
+        </form>
+        <div id="ukListDiv"><div class="empty">किसी ग्राहक पर उधार बाकी नहीं है।</div></div>
+      </div>
+    </section>
+
+    <section id="tabCoaching" class="tab-pane">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">👥 कुल छात्र</div><div class="stat-val" id="cTotal">0</div></div>
+        <div class="stat-card"><div class="stat-label">💰 इस माह जमा फीस</div><div class="stat-val" id="cPaid" style="color:var(--success);">₹ 0</div></div>
+        <div class="stat-card"><div class="stat-label">⏳ बकाया फीस</div><div class="stat-val" id="cDue" style="color:var(--danger);">₹ 0</div></div>
+        <div class="stat-card"><div class="stat-label">✅ आज उपस्थित</div><div class="stat-val" id="cPresent" style="color:var(--coaching);">0</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="color:var(--coaching);">🎓 नया छात्र एडमिशन फॉर्म</div>
+          <form onsubmit="addCoachingStudent(event)">
+            <div class="form-grid">
+              <div><label>छात्र का नाम *</label><input type="text" id="stName" required placeholder="छात्र का नाम" /></div>
+              <div><label>अभिभावक का नाम *</label><input type="text" id="stParent" required placeholder="पिता / अभिभावक" /></div>
+            </div>
+            <div class="form-grid">
+              <div><label>मोबाइल (10 अंक) *</label><input type="tel" id="stPhone" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="WhatsApp नंबर" /></div>
+              <div>
+                <label>बैच / कोर्स *</label>
+                <input type="text" id="stClass" list="batchDl" required placeholder="जैसे: कक्षा 10वीं" />
+                <datalist id="batchDl">
+                  <option value="कक्षा 5वीं - 8वीं"></option>
+                  <option value="कक्षा 9वीं - 10वीं"></option>
+                  <option value="कक्षा 11वीं - 12वीं"></option>
+                  <option value="नवोदय / सैनिक स्कूल"></option>
+                  <option value="कंप्यूटर बेसिक"></option>
+                </datalist>
+              </div>
+              <div><label>मासिक फीस ₹ *</label><input type="number" id="stFee" min="0" value="500" required /></div>
+            </div>
+            <button type="submit" class="btn btn-coaching" style="width:100%;">➕ नया छात्र जोड़ें</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="color:var(--coaching);">📚 स्टडी मटेरियल / होमवर्क नोटिस बोर्ड</div>
+          <form onsubmit="addCoachingNotice(event)">
+            <div class="form-grid">
+              <select id="ntBatch"><option value="सभी बैच">सभी बैच</option></select>
+              <input type="text" id="ntTitle" required placeholder="शीर्षक (जैसे: आज का होमवर्क)" />
+            </div>
+            <textarea id="ntContent" rows="2" required placeholder="होमवर्क या सूचना विवरण लिखें..." style="margin-bottom:8px;"></textarea>
+            <button type="submit" class="btn btn-coaching" style="width:100%;">📢 नोटिस बोर्ड पर डालें</button>
+          </form>
+          <div id="adminNoticesList" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span style="color:var(--coaching);">📋 छात्र रजिस्टर</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <select id="coachBatchFilter" style="width:auto;" onchange="renderCoaching()"><option value="ALL">सभी बैच</option></select>
+            <input type="text" id="coachSearch" placeholder="छात्र या मोबाइल खोजें..." style="width:170px;" oninput="renderCoaching()" />
+            <button type="button" class="btn btn-sm btn-coaching" onclick="markBatchPresent()">✅ पूरा बैच Present करें</button>
+            <button type="button" class="btn btn-sm btn-warning" onclick="resetAllMonthlyFees()">🔄 नया महीना फीस रीसेट</button>
+            <button type="button" class="btn btn-sm btn-success" onclick="exportCoachingCSV()">📊 कोचिंग Excel</button>
+          </div>
+        </div>
+        <div id="studentListDiv"><div class="empty">अभी कोई छात्र दर्ज नहीं है।</div></div>
+      </div>
+    </section>
+
+    <section id="tabClosing" class="tab-pane">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">💰 सुबह ओपनिंग बैलेंस और सेटलमेंट</div>
+          <div class="form-grid">
+            <div><label>कैश (Cash)</label><input type="number" id="openCash" placeholder="सुबह कैश (₹)" /></div>
+            <div><label>पोर्टल (Portal)</label><input type="number" id="openPortal" placeholder="सुबह पोर्टल (₹)" /></div>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="setOpeningBalance()">सेट करें</button>
+
+          <div class="form-grid">
+            <input type="number" id="settleAmt" placeholder="सेटलमेंट राशि (₹)" />
+            <button type="button" class="btn btn-outline" onclick="doSettle('p2c')">🌐 पोर्टल ➔ 💵 कैश</button>
+            <button type="button" class="btn btn-outline" onclick="doSettle('c2p')">💵 कैश ➔ 🌐 पोर्टल</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">💵 नोट गिनती कैलकुलेटर (<span id="noteTotal">₹ 0</span>)</div>
+          <div class="note-grid">
+            <div class="note-box">₹500 × <input type="number" class="note-in" data-val="500" placeholder="0" oninput="calcNotes()" /></div>
+            <div class="note-box">₹200 × <input type="number" class="note-in" data-val="200" placeholder="0" oninput="calcNotes()" /></div>
+            <div class="note-box">₹100 × <input type="number" class="note-in" data-val="100" placeholder="0" oninput="calcNotes()" /></div>
+            <div class="note-box">₹50 × <input type="number" class="note-in" data-val="50" placeholder="0" oninput="calcNotes()" /></div>
+            <div class="note-box">₹20 × <input type="number" class="note-in" data-val="20" placeholder="0" oninput="calcNotes()" /></div>
+            <div class="note-box">₹10 × <input type="number" class="note-in" data-val="10" placeholder="0" oninput="calcNotes()" /></div>
+          </div>
+          <div id="noteMatchMsg" style="margin-top:10px; font-size:0.84rem; font-weight:700;"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🧾 दुकान खर्च (Expense) व शुद्ध बचत</div>
+          <form onsubmit="addExpense(event)" class="form-grid">
+            <input type="text" id="expNote" required placeholder="खर्च का कारण (कागज, चाय)" />
+            <input type="number" id="expAmt" min="1" required placeholder="राशि (₹)" />
+            <button type="submit" class="btn btn-danger">➖ खर्च जोड़ें</button>
+          </form>
+          <p style="font-size:0.9rem; font-weight:700; margin-bottom:8px;">
+            आज का कुल खर्च: <span id="dispExp" style="color:var(--danger);">₹ 0</span> | असली शुद्ध बचत: <span id="dispNetProfit" style="color:var(--success);">₹ 0</span>
+          </p>
+          <div id="expListDiv"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📊 दैनिक क्लोजिंग व बैकअप</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button type="button" class="btn btn-dark" onclick="copyClosingReport()">📋 रिपोर्ट कॉपी करें</button>
+            <button type="button" class="btn btn-primary" onclick="downloadJsonBackup()">💾 बैकअप (.json)</button>
+            <button type="button" id="clrBtn" class="btn btn-danger" onclick="startNewDay()">🗑 नया दिन शुरू करें</button>
+          </div>
+          <h4 style="font-size:0.88rem; margin-bottom:6px;">📅 मासिक क्लोजिंग रिकॉर्ड (<span id="monthCount">0</span> दिन)</h4>
+          <div id="monthlyLogDiv" style="max-height:150px; overflow-y:auto; font-size:0.82rem;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div id="printArea"></div>
+
+  <script>
+    const FIREBASE_URL = "https://shiva-csc-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const FIREBASE_API_KEY = "AIzaSyBlgTQ7UAo5YjTAyCVB52TdgybvG89V3u4";
+    const UPI_RE = /^[\w.\-]{2,}@[A-Za-z]{2,}$/;
+
+    const DEFAULT_RATES = [
+      { name: "जाति प्रमाण पत्र", fee: 50, note: "लोक सेवा केंद्र" },
+      { name: "निवास प्रमाण पत्र", fee: 50, note: "लोक सेवा केंद्र" },
+      { name: "आय प्रमाण पत्र", fee: 50, note: "लोक सेवा केंद्र" },
+      { name: "नया पैन कार्ड", fee: 150, note: "ई-पैन व डाक कार्ड" },
+      { name: "आयुष्मान कार्ड", fee: 30, note: "e-KYC व प्रिंट" },
+      { name: "PM-Kisan e-KYC", fee: 30, note: "फिंगरप्रिंट / OTP" }
+    ];
+
+    let currentPin = localStorage.getItem("shiva_admin_pin") || "";
+    let ledger = JSON.parse(localStorage.getItem("shiva_ledger") || "null") || { cash: 0, portal: 0, kamai: 0, udhaar: 0 };
+    let txHistory = JSON.parse(localStorage.getItem("shiva_tx_history") || "[]");
+    let udhaarList = JSON.parse(localStorage.getItem("shiva_udhaar_khata") || "[]");
+    let tokens = JSON.parse(localStorage.getItem("shiva_app_tokens") || "[]");
+    let students = JSON.parse(localStorage.getItem("shiva_coaching_students") || "[]");
+    let notices = JSON.parse(localStorage.getItem("shiva_coaching_notices") || "[]");
+    let expenses = JSON.parse(localStorage.getItem("shiva_expenses") || "[]");
+    let monthlyLog = JSON.parse(localStorage.getItem("shiva_monthly_log") || "[]");
+    let rateCard = JSON.parse(localStorage.getItem("shiva_rate_card") || "null") || DEFAULT_RATES;
+    let shopStatus = localStorage.getItem("shiva_shop_status") || "auto";
+    let shopUpiId = localStorage.getItem("shiva_shop_upi_id") || "9301034208@ybl";
+    let whiteCfg = JSON.parse(localStorage.getItem("csc_white_label_cfg") || "null") || {
+      shopName: "शिवा जन सेवा केंद्र",
+      coachingName: "शिवा कोचिंग क्लासेस",
+      shortName: "शिवा CSC",
+      cityTitle: "दौलतपुर",
+      address: "ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा, छत्तीसगढ़",
+      phone: "9301034208",
+      notice: "📢 सूचना: पीएम किसान e-KYC, नया आयुष्मान कार्ड, पैन कार्ड, जाति-आय-निवास प्रमाण पत्र, आधार निकासी एवं शिवा कोचिंग क्लासेस की सुविधा उपलब्ध है।"
+    };
+
+    let fbSession = null;
+    try { fbSession = JSON.parse(sessionStorage.getItem("shiva_fb_session") || "null"); } catch (e) {}
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function todayStr() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    function getAgeDays(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return 0;
+      const [y1, m1, d1] = dateStr.split("-").map(Number);
+      const [y2, m2, d2] = todayStr().split("-").map(Number);
+      return Math.floor((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+    }
+    function hashMob(m) {
+      const str = "shiva_csc_" + String(m || "").trim();
+      let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+      for (let i = 0; i < str.length; i++) {
+        h1 ^= str.charCodeAt(i);
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= str.charCodeAt(i);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return "m_" + (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+    }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+    function openWA(phone, msg) {
+      const clean = String(phone || "").replace(/\D/g, "");
+      if (clean.length < 10) return toast("सही मोबाइल नंबर उपलब्ध नहीं");
+      const num = clean.length === 10 ? "91" + clean : clean;
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function saveAllLocal() {
+      localStorage.setItem("shiva_ledger", JSON.stringify(ledger));
+      localStorage.setItem("shiva_tx_history", JSON.stringify(txHistory));
+      localStorage.setItem("shiva_udhaar_khata", JSON.stringify(udhaarList));
+      localStorage.setItem("shiva_app_tokens", JSON.stringify(tokens));
+      localStorage.setItem("shiva_coaching_students", JSON.stringify(students));
+      localStorage.setItem("shiva_coaching_notices", JSON.stringify(notices));
+      localStorage.setItem("shiva_expenses", JSON.stringify(expenses));
+      localStorage.setItem("shiva_monthly_log", JSON.stringify(monthlyLog));
+      localStorage.setItem("shiva_rate_card", JSON.stringify(rateCard));
+      localStorage.setItem("shiva_shop_status", shopStatus);
+      localStorage.setItem("shiva_shop_upi_id", shopUpiId);
+      localStorage.setItem("csc_white_label_cfg", JSON.stringify(whiteCfg));
+      scheduleCloudSync();
+    }
+
+    function fbSaveSession(d) {
+      fbSession = { idToken: d.idToken, refreshToken: d.refreshToken, exp: Date.now() + (parseInt(d.expiresIn, 10) || 3600) * 1000 };
+      sessionStorage.setItem("shiva_fb_session", JSON.stringify(fbSession));
+    }
+    function fbLoggedIn() { return !!fbSession; }
+    function fbLogout() { fbSession = null; sessionStorage.removeItem("shiva_fb_session"); }
+
+    async function fbLogin(email, password) {
+      const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + FIREBASE_API_KEY, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password, returnSecureToken: true })
+      });
+      const d = await r.json();
+      if (!r.ok || !d.idToken) throw new Error((d.error && d.error.message) || "LOGIN_FAILED");
+      fbSaveSession(d);
+      return true;
+    }
+
+    async function fbToken() {
+      if (!fbSession) return null;
+      if (Date.now() < fbSession.exp - 60000) return fbSession.idToken;
+      try {
+        const r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + FIREBASE_API_KEY, {
+          method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(fbSession.refreshToken)
+        });
+        const d = await r.json();
+        if (!r.ok || !d.id_token) throw new Error("refresh");
+        fbSaveSession({ idToken: d.id_token, refreshToken: d.refresh_token, expiresIn: d.expires_in });
+        return fbSession.idToken;
+      } catch (e) { fbLogout(); updateCloudBadge(); return null; }
+    }
+
+    async function fbFetch(path, opts) {
+      const t = await fbToken();
+      if (!t) throw new Error("NOT_LOGGED_IN");
+      return fetch(FIREBASE_URL + path + (path.includes("?") ? "&" : "?") + "auth=" + encodeURIComponent(t), opts || {});
+    }
+
+    function updateCloudBadge() {
+      const pill = document.getElementById("cloudPill");
+      const mStatus = document.getElementById("cloudModalStatus");
+      if (fbLoggedIn()) {
+        pill.className = "cloud-pill cp-on";
+        pill.textContent = "🟢 क्लाउड सिंक चालू";
+        if (mStatus) { mStatus.textContent = "🟢 क्लाउड से जुड़े हैं — हिसाब अपने-आप सेव होगा।"; mStatus.style.color = "var(--success)"; }
+      } else {
+        pill.className = "cloud-pill cp-off";
+        pill.textContent = "🔴 ऑफ़लाइन (सेटिंग्स से लॉगिन करें)";
+        if (mStatus) { mStatus.textContent = "🔴 क्लाउड लॉगिन नहीं है — हिसाब सिर्फ़ इसी फ़ोन में है।"; mStatus.style.color = "var(--danger)"; }
+      }
+    }
+
+    let syncTimer = null;
+    function scheduleCloudSync() {
+      if (!fbLoggedIn()) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => { pushAllToCloud(false); }, 1200);
+    }
+
+    async function pushAllToCloud(showAlert) {
+      try {
+        const tokenMap = {};
+        const tokenIndex = {};
+        tokens.forEach(t => {
+          const stStr = String(t.status || "");
+          const stage = stStr.includes("तैयार") ? "ready" : (stStr.includes("प्रक्रिया") ? "processing" : "registered");
+          tokenMap[String(t.token)] = {
+            token: String(t.token),
+            name: String(t.name || "").slice(0, 2) + "***",
+            fullName: t.name || "",
+            work: t.work || "",
+            status: stStr,
+            stage,
+            totalFee: Number(t.totalFee || 0),
+            paidAmount: Number(t.paidAmount || 0),
+            dueAmount: Number(t.dueAmount || 0),
+            remark: t.remark || "",
+            dateStr: t.dateStr || ""
+          };
+          if (t.mobile) {
+            const hKey = hashMob(t.mobile);
+            if (!tokenIndex[hKey]) tokenIndex[hKey] = [];
+            tokenIndex[hKey].push(String(t.token));
+          }
+        });
+
+        const coachingByMobile = {};
+        students.forEach((s, idx) => {
+          if (!s.phone) return;
+          const hKey = hashMob(s.phone);
+          if (!coachingByMobile[hKey]) coachingByMobile[hKey] = [];
+          coachingByMobile[hKey].push({
+            id: idx,
+            name: s.name,
+            parentName: s.parentName || "",
+            batch: s.sClass,
+            monthlyFee: s.fee,
+            feeStatus: s.paid ? "paid" : "due",
+            lastFeePaidDate: s.lastFeePaidDate || "",
+            attendanceDate: s.attendanceDate || "",
+            attendanceToday: s.attendanceToday || "",
+            latestTest: s.latestTest || null
+          });
+        });
+
+        const pubData = {
+          whiteLabelCfg: whiteCfg,
+          shopUpiId: UPI_RE.test(shopUpiId) ? shopUpiId : "",
+          shopStatus,
+          rateCard,
+          tokenIndex,
+          coachingByMobile,
+          coachingNotices: notices.slice(0, 15),
+          updatedAt: new Date().toLocaleString("hi-IN")
+        };
+
+        const vaultData = {
+          ledger, history: txHistory, udhaarKhata: udhaarList,
+          coachingStudents: students, coachingNotices: notices,
+          expenses, monthlyLog, appTokens: tokens, rateCard,
+          whiteLabelCfg: whiteCfg, shopUpiId, shopStatus,
+          savedAt: new Date().toLocaleString("hi-IN")
+        };
+
+        const h = { "Content-Type": "application/json" };
+        const [r1, r2, r3] = await Promise.all([
+          fbFetch("/public_tokens.json", { method: "PUT", headers: h, body: JSON.stringify(tokenMap) }),
+          fbFetch("/public_data.json", { method: "PUT", headers: h, body: JSON.stringify(pubData) }),
+          fbFetch("/admin_vault.json", { method: "PUT", headers: h, body: JSON.stringify(vaultData) })
+        ]);
+        if (!r1.ok || !r2.ok || !r3.ok) throw new Error("DENIED");
+        if (showAlert) alert("✅ सारा हिसाब, टोकन, रेट लिस्ट, कोचिंग और सेटिंग्स सुरक्षित क्लाउड पर सेव हो गए!");
+      } catch (e) {
+        if (showAlert) alert(e.message === "NOT_LOGGED_IN" ? "⚠️ पहले क्लाउड लॉगिन करें।" : "❌ इंटरनेट या Firebase Rules जांचें।");
+      }
+    }
+
+    async function pullVault(isManual) {
+      try {
+        const r = await fbFetch("/admin_vault.json?t=" + Date.now());
+        const d = await r.json();
+        if (!r.ok || !d || d.error || !d.ledger) {
+          if (isManual) alert("⚠️ क्लाउड पर कोई बैकअप नहीं मिला।");
+          return;
+        }
+        ledger = d.ledger || ledger;
+        txHistory = d.history || [];
+        udhaarList = d.udhaarKhata || [];
+        students = d.coachingStudents || [];
+        notices = d.coachingNotices || [];
+        expenses = d.expenses || [];
+        monthlyLog = d.monthlyLog || [];
+        tokens = d.appTokens || [];
+        if (Array.isArray(d.rateCard) && d.rateCard.length) rateCard = d.rateCard;
+        if (d.whiteLabelCfg) whiteCfg = { ...whiteCfg, ...d.whiteLabelCfg };
+        if (d.shopUpiId) shopUpiId = d.shopUpiId;
+        if (d.shopStatus) shopStatus = d.shopStatus;
+        saveAllLocal();
+        renderAll();
+        if (isManual) alert("✅ क्लाउड से पूरा डेटा वापस लोड हो गया (" + (d.savedAt || "") + ")");
+      } catch (e) {
+        if (isManual) alert("❌ डेटा लोड करने में समस्या आई।");
+      }
+    }
+
+    async function doCloudLogin() {
+      const email = document.getElementById("cloudEmail").value.trim();
+      const pass = document.getElementById("cloudPass").value;
+      document.getElementById("cloudPass").value = "";
+      if (!email || !pass) return alert("ईमेल और पासवर्ड डालें!");
+      try {
+        await fbLogin(email, pass);
+        updateCloudBadge();
+        fetchLiveRequests();
+        if (!localStorage.getItem("shiva_ledger")) await pullVault(false);
+        else await pushAllToCloud(false);
+        toast("☁️ क्लाउड लॉगिन सफल!");
+      } catch (e) {
+        alert("❌ लॉगिन असफल: ईमेल/पासवर्ड जांचें।");
+      }
+    }
+    function manualCloudBackup() { pushAllToCloud(true); }
+    function manualCloudRestore() { if (confirm("क्लाउड से डेटा लोड करें? अभी का लोकल डेटा बदल जाएगा।")) pullVault(true); }
+
+    // 1-Click JSON Backup & Restore
+    function downloadJsonBackup() {
+      const backup = {
+        ledger, txHistory, udhaarList, tokens, students, notices,
+        expenses, monthlyLog, rateCard, whiteCfg, shopUpiId, shopStatus,
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Shiva_CSC_Backup_${todayStr()}.json`;
+      a.click();
+      toast("💾 बैकअप फाइल डाउनलोड हो गई!");
+    }
+
+    function restoreJsonBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (!d || typeof d !== "object" || !d.ledger) return alert("❌ यह सही बैकअप फाइल नहीं है।");
+          if (!confirm("क्या इस बैकअप फाइल से पूरा डेटा रीस्टोर करना है? (मौजूदा डेटा बदल जाएगा)")) return;
+          ledger = d.ledger || ledger;
+          txHistory = d.txHistory || [];
+          udhaarList = d.udhaarList || [];
+          tokens = d.tokens || [];
+          students = d.students || [];
+          notices = d.notices || [];
+          expenses = d.expenses || [];
+          monthlyLog = d.monthlyLog || [];
+          if (Array.isArray(d.rateCard)) rateCard = d.rateCard;
+          if (d.whiteCfg) whiteCfg = { ...whiteCfg, ...d.whiteCfg };
+          if (d.shopUpiId) shopUpiId = d.shopUpiId;
+          if (d.shopStatus) shopStatus = d.shopStatus;
+          saveAllLocal();
+          renderAll();
+          toast("✅ बैकअप से सारा डेटा रीस्टोर हो गया!");
+        } catch (err) {
+          alert("❌ फाइल पढ़ने में त्रुटि: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    // PIN Security
+    function unlockAdmin() {
+      const now = Date.now();
+      const lockUntil = parseInt(localStorage.getItem("shiva_lock_until") || "0", 10);
+      if (now < lockUntil) {
+        return alert("⚠️ सुरक्षा कारणों से पैनल " + Math.ceil((lockUntil - now) / 60000) + " मिनट के लिए लॉक है!");
+      }
+      const entered = document.getElementById("adminPinInput").value.trim();
+      document.getElementById("adminPinInput").value = "";
+
+      if (!currentPin && /^\d{4}$/.test(entered)) {
+        currentPin = entered;
+        localStorage.setItem("shiva_admin_pin", entered);
+        alert("✅ आपका नया 4-अंकों का पिन सेट हो गया है। इसे याद रखें।");
+      }
+      if (currentPin && entered === currentPin) {
+        localStorage.setItem("shiva_pin_fails", "0");
+        document.getElementById("pinScreen").classList.remove("show");
+        document.getElementById("pinError").textContent = "";
+        sessionStorage.setItem("shiva_unlocked_ok", "1");
+        resetIdleTimer();
+        fetchLiveRequests();
+      } else {
+        const fails = parseInt(localStorage.getItem("shiva_pin_fails") || "0", 10) + 1;
+        localStorage.setItem("shiva_pin_fails", String(fails));
+        document.getElementById("pinError").textContent = "गलत पिन! कृपया पुनः प्रयास करें।";
+        if (fails >= 3) {
+          localStorage.setItem("shiva_lock_until", String(Date.now() + 5 * 60 * 1000));
+          alert("🚫 3 बार गलत पिन! पैनल 5 मिनट के लिए लॉक हो गया है।");
+        }
+      }
+    }
+    function lockAdmin() {
+      sessionStorage.removeItem("shiva_unlocked_ok");
+      fbLogout();
+      updateCloudBadge();
+      document.getElementById("pinScreen").classList.add("show");
+      document.getElementById("adminPinInput").value = "";
+    }
+    document.getElementById("adminPinInput").addEventListener("keydown", e => { if (e.key === "Enter") unlockAdmin(); });
+
+    let idleTimer = null;
+    function resetIdleTimer() {
+      clearTimeout(idleTimer);
+      if (!document.getElementById("pinScreen").classList.contains("show")) {
+        idleTimer = setTimeout(lockAdmin, 5 * 60 * 1000);
+      }
+    }
+    ["click", "touchstart", "keypress", "scroll"].forEach(ev => document.addEventListener(ev, resetIdleTimer, true));
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".tab-pane").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+    function openSettings() {
+      updateCloudBadge();
+      document.getElementById("cfgShopStatus").value = shopStatus;
+      document.getElementById("cfgUpi").value = shopUpiId;
+      document.getElementById("cfgShopName").value = whiteCfg.shopName || "";
+      document.getElementById("cfgCoachName").value = whiteCfg.coachingName || "शिवा कोचिंग क्लासेस";
+      document.getElementById("cfgCity").value = whiteCfg.cityTitle || "";
+      document.getElementById("cfgPhone").value = whiteCfg.phone || "";
+      document.getElementById("cfgAddress").value = whiteCfg.address || "";
+      document.getElementById("cfgNotice").value = whiteCfg.notice || "";
+      document.getElementById("newPinInput").value = "";
+      document.getElementById("settingsModal").classList.add("show");
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove("show"); }
+
+    function saveAllSettings() {
+      const newPin = document.getElementById("newPinInput").value.trim();
+      if (newPin) {
+        if (!/^\d{4}$/.test(newPin)) return alert("नया पिन केवल 4-अंकों का नंबर होना चाहिए!");
+        currentPin = newPin;
+        localStorage.setItem("shiva_admin_pin", newPin);
+      }
+      const newUpi = document.getElementById("cfgUpi").value.trim();
+      if (newUpi && !UPI_RE.test(newUpi)) return alert("सही UPI ID लिखें (जैसे 9301034208@ybl)");
+      if (newUpi) shopUpiId = newUpi;
+
+      shopStatus = document.getElementById("cfgShopStatus").value;
+      whiteCfg = {
+        ...whiteCfg,
+        shopName: document.getElementById("cfgShopName").value.trim() || whiteCfg.shopName,
+        coachingName: document.getElementById("cfgCoachName").value.trim() || "शिवा कोचिंग क्लासेस",
+        cityTitle: document.getElementById("cfgCity").value.trim() || whiteCfg.cityTitle,
+        phone: document.getElementById("cfgPhone").value.trim().replace(/\D/g, "") || whiteCfg.phone,
+        address: document.getElementById("cfgAddress").value.trim() || whiteCfg.address,
+        notice: document.getElementById("cfgNotice").value.trim() || whiteCfg.notice
+      };
+      saveAllLocal();
+      renderHeader();
+      closeModal("settingsModal");
+      toast("✅ सेटिंग्स सेव व लाइव हो गईं");
+    }
+
+    function renderHeader() {
+      document.getElementById("hdrShortName").textContent = whiteCfg.shortName || "शिवा CSC";
+    }
+
+    function renderKPIs() {
+      const totalUdhaar = udhaarList.reduce((s, u) => s + Number(u.amt || 0), 0);
+      ledger.udhaar = totalUdhaar;
+      document.getElementById("dispCash").textContent = "₹ " + Number(ledger.cash || 0);
+      document.getElementById("dispPortal").textContent = "₹ " + Number(ledger.portal || 0);
+      document.getElementById("dispKamai").textContent = "₹ " + Number(ledger.kamai || 0);
+      document.getElementById("dispUdhaar").textContent = "₹ " + totalUdhaar;
+    }
+
+    function refreshDatalists() {
+      const map = {};
+      tokens.forEach(t => { if (t.mobile) map[t.mobile] = t.name; });
+      udhaarList.forEach(u => { if (u.phone) map[u.phone] = u.name; });
+      txHistory.forEach(tx => { if (tx.mobile) map[tx.mobile] = tx.note; });
+      window._custByMob = map;
+      const names = [...new Set(Object.values(map).filter(Boolean))];
+      document.getElementById("dlNames").innerHTML = names.map(n => `<option value="${esc(n)}"></option>`).join("");
+      document.getElementById("dlMobiles").innerHTML = Object.keys(map).map(m => `<option value="${esc(m)}">${esc(map[m] || "")}</option>`).join("");
+    }
+    function autoFillByMobile() {
+      const m = document.getElementById("tkMobile").value.trim();
+      if (window._custByMob && window._custByMob[m] && !document.getElementById("tkCustName").value.trim()) {
+        document.getElementById("tkCustName").value = window._custByMob[m];
+      }
+    }
+
+    // Admin Rate Card & Dynamic 1-Click Presets
+    function renderRateCardManager() {
+      document.getElementById("dynamicPresets").innerHTML = rateCard.map((r, i) => `
+        <button type="button" class="preset-chip" onclick="applyPresetByIdx(${i})">${esc(r.name)} ₹${Number(r.fee || 0)}</button>
+      `).join("");
+
+      const el = document.getElementById("adminRateList");
+      if (rateCard.length === 0) {
+        el.innerHTML = `<div class="empty">रेट लिस्ट खाली है। ऊपर से सेवा व शुल्क जोड़ें।</div>`;
+        return;
+      }
+      el.innerHTML = rateCard.map((r, i) => `
+        <div class="item-row" style="padding:8px 12px;">
+          <div>
+            <strong>${esc(r.name)}</strong> — <span class="pill p-green">₹${Number(r.fee || 0)}</span>
+            ${r.note ? `<span class="item-meta" style="margin-left:6px;">(${esc(r.note)})</span>` : ""}
+          </div>
+          <div class="item-actions">
+            <button type="button" class="btn btn-sm btn-warning" onclick="editRateItem(${i})">✏️ बदलें</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="delRateItem(${i})">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function applyPresetByIdx(i) {
+      const r = rateCard[i];
+      if (!r) return;
+      document.getElementById("tkWork").value = r.name;
+      document.getElementById("tkTotal").value = Number(r.fee || 0);
+      document.getElementById("tkPaid").value = Number(r.fee || 0);
+      document.getElementById("tkDue").value = 0;
+      document.getElementById("tkCustName").focus();
+    }
+
+    function addRateItem(e) {
+      e.preventDefault();
+      rateCard.push({
+        name: document.getElementById("rcName").value.trim(),
+        fee: Number(document.getElementById("rcFee").value || 0),
+        note: document.getElementById("rcNote").value.trim()
+      });
+      saveAllLocal();
+      renderRateCardManager();
+      e.target.reset();
+      toast("💰 रेट लिस्ट अपडेट हुई (वेबसाइट पर लाइव होगी)");
+    }
+
+    function editRateItem(i) {
+      const r = rateCard[i];
+      const newFee = prompt(`"${r.name}" का नया शुल्क (₹) लिखें:`, r.fee);
+      if (newFee === null) return;
+      const num = parseFloat(newFee);
+      if (isNaN(num) || num < 0) return alert("सही राशि लिखें।");
+      rateCard[i].fee = num;
+      saveAllLocal();
+      renderRateCardManager();
+      toast("✅ शुल्क अपडेट हुआ");
+    }
+
+    function delRateItem(i) {
+      if (!confirm(`"${rateCard[i].name}" को रेट लिस्ट से हटाएं?`)) return;
+      rateCard.splice(i, 1);
+      saveAllLocal();
+      renderRateCardManager();
+    }
+
+    function calcTokenDue() {
+      const tot = Number(document.getElementById("tkTotal").value || 0);
+      const paid = Number(document.getElementById("tkPaid").value || 0);
+      document.getElementById("tkDue").value = Math.max(0, tot - paid);
+    }
+
+    function createToken(e) {
+      e.preventDefault();
+      const name = document.getElementById("tkCustName").value.trim();
+      const mobile = document.getElementById("tkMobile").value.trim();
+      const work = document.getElementById("tkWork").value.trim();
+      const status = document.getElementById("tkStatus").value;
+      const totalFee = Number(document.getElementById("tkTotal").value || 0);
+      const paidAmount = Number(document.getElementById("tkPaid").value || 0);
+      const dueAmount = Number(document.getElementById("tkDue").value || 0);
+      const remark = document.getElementById("tkRemark").value.trim();
+
+      let nextNum;
+      do { nextNum = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); }
+      while (tokens.some(t => String(t.token) === nextNum));
+
+      const dateStr = todayStr();
+      tokens.push({ token: nextNum, name, mobile, work, status, totalFee, paidAmount, dueAmount, remark, dateStr });
+
+      if (paidAmount > 0) {
+        ledger.cash += paidAmount;
+        ledger.kamai += paidAmount;
+        txHistory.push({
+          type: "टोकन #" + nextNum,
+          amt: paidAmount,
+          comm: paidAmount,
+          note: `${name} (${work})`,
+          mobile,
+          time: new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" })
+        });
+      }
+      if (dueAmount > 0) {
+        udhaarList.push({ name, phone: mobile, work: `${work} (#${nextNum})`, amt: dueAmount, date: new Date().toLocaleDateString("hi-IN"), token: nextNum });
+      }
+
+      saveAllLocal();
+      renderAll();
+      e.target.reset();
+      document.getElementById("tkTotal").value = 50;
+      document.getElementById("tkPaid").value = 50;
+      document.getElementById("tkDue").value = 0;
+
+      toast(`🎫 टोकन #${nextNum} बन गया!`);
+      const msg = `नमस्ते ${name} जी,\n${whiteCfg.shopName} में आपका आवेदन दर्ज हो गया है।\n\n🎫 टोकन नंबर: #${nextNum}\n🛠 सेवा: ${work}\n💰 जमा: ₹${paidAmount} | बकाया: ₹${dueAmount}\n\nलाइव स्थिति देखें:\nhttps://shivajansevakendra.github.io/?token=${nextNum}`;
+      openWA(mobile, msg);
+    }
+
+    function renderTokens() {
+      const q = (document.getElementById("tokenSearch").value || "").trim().toLowerCase();
+      let agingCount = 0;
+      const allMapped = tokens.map((t, idx) => {
+        const st = String(t.status || "");
+        const age = !st.includes("तैयार") ? getAgeDays(t.dateStr) : 0;
+        if (age >= 5) agingCount++;
+        return { ...t, idx, age };
+      });
+
+      const sumEl = document.getElementById("agingSummaryBadge");
+      sumEl.innerHTML = agingCount > 0 ? `<span class="pill p-red">⚠️ ${agingCount} पुराने लंबित टोकन</span>` : "";
+
+      const list = allMapped
+        .filter(t => !q || String(t.token).includes(q) || (t.name || "").toLowerCase().includes(q) || String(t.mobile || "").includes(q) || (t.work || "").toLowerCase().includes(q))
+        .reverse();
+
+      const el = document.getElementById("adminTkList");
+      if (list.length === 0) { el.innerHTML = `<div class="empty">कोई टोकन नहीं मिला।</div>`; return; }
+
+      el.innerHTML = list.map(t => {
+        const st = String(t.status || "");
+        const badge = st.includes("तैयार") ? "p-green" : (st.includes("अधूरे") ? "p-red" : "p-amber");
+        const agePill = t.age >= 7
+          ? `<span class="pill p-red">🔴 ${t.age} दिन पुराने</span>`
+          : (t.age >= 5 ? `<span class="pill p-amber">⚠️ ${t.age} दिन पुराने</span>` : "");
+
+        return `
+          <div class="item-row">
+            <div>
+              <div><strong>#${esc(t.token)}</strong> — ${esc(t.name)} ${t.mobile ? `(${esc(t.mobile)})` : ""} <span class="pill ${badge}">${esc(st)}</span> ${agePill}</div>
+              <div class="item-meta">सेवा: <strong>${esc(t.work)}</strong> | कुल ₹${t.totalFee||0} / जमा ₹${t.paidAmount||0} / बकाया ₹${t.dueAmount||0} | ${esc(t.dateStr || "")}</div>
+              ${t.remark ? `<div class="item-meta" style="color:var(--primary);">💬 रिमार्क: ${esc(t.remark)}</div>` : ""}
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-sm btn-warning" onclick="editTokenRemark(${t.idx})">✏️ रिमार्क</button>
+              <button type="button" class="btn btn-sm btn-success" onclick="markTokenReady(${t.idx})">✅ पूर्ण व WhatsApp</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="printTokenAdmin(${t.idx})">🖨️ प्रिंट</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="delToken(${t.idx})">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function editTokenRemark(idx) {
+      const val = prompt(`टोकन #${tokens[idx].token} के लिए नया रिमार्क:`, tokens[idx].remark || "");
+      if (val === null) return;
+      tokens[idx].remark = val.trim();
+      saveAllLocal();
+      renderTokens();
+    }
+    function markTokenReady(idx) {
+      const t = tokens[idx];
+      t.status = "✅ बनकर तैयार है, दुकान से ले जाएं";
+      saveAllLocal();
+      renderTokens();
+      if (t.mobile) {
+        const dueTxt = Number(t.dueAmount || 0) > 0 ? `\nबकाया ₹${t.dueAmount} केंद्र पर या UPI (${shopUpiId}) द्वारा जमा करें।` : "";
+        openWA(t.mobile, `नमस्ते ${t.name} जी 🎉\nआपका काम (${t.work}, टोकन #${t.token}) तैयार हो गया है। कृपया ${whiteCfg.shopName} से प्राप्त करें।${dueTxt}\nलिंक: https://shivajansevakendra.github.io/?token=${t.token}`);
+      }
+    }
+    function printTokenAdmin(idx) {
+      const t = tokens[idx];
+      if (!t) return;
+      const trackUrl = `https://shivajansevakendra.github.io/?token=${t.token}`;
+      const trackQr = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(trackUrl)}`;
+      const due = Number(t.dueAmount || 0);
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(shopUpiId)}&pn=${encodeURIComponent(whiteCfg.shopName)}&am=${due}&cu=INR`;
+      const payQr = due > 0 ? `<div class="print-qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(upiUrl)}" width="100" height="100" /><br><strong>बकाया ₹${due} UPI से भरें</strong></div>` : "";
+
+      document.getElementById("printArea").innerHTML = `
+        <div class="print-box">
+          <div class="print-head">
+            <h2>${esc(whiteCfg.shopName)}, ${esc(whiteCfg.cityTitle)}</h2>
+            <p>${esc(whiteCfg.address)} | मो. ${esc(whiteCfg.phone)}</p>
+            <p>UPI: ${esc(shopUpiId)}</p>
+            <h3 style="margin-top:6px;">टोकन रसीद</h3>
+          </div>
+          <table class="print-table">
+            <tr><th>टोकन नंबर</th><td><strong>#${esc(t.token)}</strong></td></tr>
+            <tr><th>दिनांक</th><td>${esc(t.dateStr || todayStr())}</td></tr>
+            <tr><th>आवेदक</th><td>${esc(t.name)} (${esc(t.mobile || "-")})</td></tr>
+            <tr><th>सेवा</th><td>${esc(t.work)}</td></tr>
+            <tr><th>स्थिति</th><td>${esc(t.status)}</td></tr>
+            <tr><th>कुल / जमा / बकाया</th><td>₹${t.totalFee||0} / ₹${t.paidAmount||0} / <strong>₹${due}</strong></td></tr>
+            ${t.remark ? `<tr><th>रिमार्क</th><td>${esc(t.remark)}</td></tr>` : ""}
+          </table>
+          <div class="print-qrs">
+            <div class="print-qr-box"><img src="${trackQr}" width="100" height="100" /><br><strong>लाइव स्टेटस स्कैन करें</strong></div>
+            ${payQr}
+          </div>
+          <div class="print-foot">लाइव स्टेटस: ${trackUrl}</div>
+        </div>
+      `;
+      setTimeout(() => window.print(), 350);
+    }
+    function delToken(idx) {
+      if (!confirm("क्या आप यह टोकन हटाना चाहते हैं?")) return;
+      tokens.splice(idx, 1);
+      saveAllLocal();
+      renderTokens();
+    }
+
+    async function fetchLiveRequests() {
+      const reqDiv = document.getElementById("adminReqList");
+      const reqCount = document.getElementById("reqCount");
+      if (!fbLoggedIn()) {
+        reqCount.textContent = "0";
+        reqDiv.innerHTML = `<div class="empty">🔐 ऑनलाइन रिक्वेस्ट देखने के लिए ऊपर <strong>⚙️ सेटिंग्स</strong> में जाकर <strong>क्लाउड लॉगिन</strong> करें।</div>`;
+        return;
+      }
+      try {
+        const r = await fbFetch("/online_requests.json?t=" + Date.now());
+        const data = await r.json();
+        if (!data || data.error) {
+          reqCount.textContent = "0";
+          reqDiv.innerHTML = `<div class="empty">कोई नई ऑनलाइन रिक्वेस्ट नहीं है।</div>`;
+          return;
+        }
+        const entries = Object.entries(data).reverse();
+        reqCount.textContent = entries.length;
+        window._liveReqCache = data;
+        reqDiv.innerHTML = entries.map(([key, req], idx) => `
+          <div class="item-row">
+            <div>
+              <div><strong>${idx + 1}. ${esc(req.name)} (${esc(req.village || "")})</strong> <span class="pill p-blue">${esc(req.service)}</span></div>
+              <div class="item-meta">${req.mobile ? `📞 ${esc(req.mobile)} | ` : ""}${esc(req.note || "कोई संदेश नहीं")} | 🕒 ${esc(req.time || "")}</div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-sm btn-primary" onclick="useLiveReq('${esc(key)}')">🎫 टोकन बनाएं</button>
+              <button type="button" class="btn btn-sm btn-success" onclick="deleteFirebaseReq('${esc(key)}')">✔ पूरा हुआ</button>
+            </div>
+          </div>
+        `).join("");
+      } catch (e) {}
+    }
+    function useLiveReq(key) {
+      const req = (window._liveReqCache || {})[key];
+      if (!req) return;
+      document.getElementById("tkCustName").value = req.name || "";
+      document.getElementById("tkMobile").value = req.mobile || "";
+      document.getElementById("tkWork").value = req.service || "";
+      document.getElementById("tkRemark").value = req.note || "";
+      const matchedRate = rateCard.find(r => r.name === req.service);
+      if (matchedRate) {
+        document.getElementById("tkTotal").value = matchedRate.fee;
+        document.getElementById("tkPaid").value = matchedRate.fee;
+        document.getElementById("tkDue").value = 0;
+      }
+      document.getElementById("tkTotal").focus();
+      if (confirm("रिक्वेस्ट टोकन फॉर्म में भर दी गई है। क्या इसे ऑनलाइन रिक्वेस्ट लिस्ट से हटा दें?")) {
+        deleteFirebaseReq(key, true);
+      }
+    }
+    async function deleteFirebaseReq(key, skipConfirm) {
+      if (!skipConfirm && !confirm("क्या यह काम पूरा हो गया है? लिस्ट से हटाएं?")) return;
+      try {
+        await fbFetch("/online_requests/" + encodeURIComponent(key) + ".json", { method: "DELETE" });
+        fetchLiveRequests();
+      } catch (e) { alert("हटाने में समस्या आई, लॉगिन/इंटरनेट जांचें।"); }
+    }
+
+    function saveBankEntry(e) {
+      e.preventDefault();
+      const sel = document.getElementById("txType");
+      const type = sel.value;
+      const typeLabel = sel.options[sel.selectedIndex].text.split("(")[0].trim();
+      const amt = parseFloat(document.getElementById("txAmount").value) || 0;
+      const comm = parseFloat(document.getElementById("txComm").value) || 0;
+      const note = document.getElementById("txNote").value.trim() || "सामान्य";
+      const mobile = document.getElementById("txMobile").value.trim();
+
+      if (amt <= 0 && comm <= 0) return alert("सही राशि डालें!");
+      if (type === "aeps") { ledger.cash -= amt; ledger.portal += amt; }
+      else if (type === "deposit" || type === "dmt") { ledger.cash += amt; ledger.portal -= amt; }
+      else if (type === "csc") { ledger.cash += amt; ledger.kamai += amt; }
+
+      ledger.cash += comm;
+      ledger.kamai += comm;
+
+      txHistory.push({
+        type: typeLabel,
+        amt,
+        comm: type === "csc" ? (amt + comm) : comm,
+        note,
+        mobile,
+        time: new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" })
+      });
+
+      saveAllLocal();
+      renderAll();
+      e.target.reset();
+      document.getElementById("txComm").value = 0;
+      toast("✅ एंट्री सेव हो गई!");
+    }
+
+    function renderTxHistory() {
+      const el = document.getElementById("txHistoryList");
+      if (txHistory.length === 0) { el.innerHTML = `<div class="empty">अभी तक कोई लेन-देन दर्ज नहीं है।</div>`; return; }
+      el.innerHTML = txHistory.map((tx, idx) => ({ ...tx, idx })).reverse().map(tx => `
+        <div class="item-row">
+          <div>
+            <div><strong>${esc(tx.type)}</strong> — ₹${tx.amt} <span class="pill p-green">कमाई ₹${tx.comm}</span></div>
+            <div class="item-meta">${esc(tx.note)} ${tx.mobile ? `(${esc(tx.mobile)})` : ""} | ${esc(tx.time)}</div>
+          </div>
+          <div class="item-actions">
+            ${tx.mobile ? `<button type="button" class="btn btn-sm btn-success" onclick="sendTxWA(${tx.idx})">📲 रसीद</button>` : ""}
+            <button type="button" class="btn btn-sm btn-outline" onclick="printTxAdmin(${tx.idx})">🖨️</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    function sendTxWA(idx) {
+      const tx = txHistory[idx];
+      if (!tx) return;
+      openWA(tx.mobile, `🕉 *${whiteCfg.shopName}*\n🧾 डिजिटल रसीद\n📌 सेवा: ${tx.type}\n💰 राशि: ₹${tx.amt}\n👤 ग्राहक: ${tx.note}\n🕒 समय: ${tx.time}\nधन्यवाद!`);
+    }
+    function printTxAdmin(idx) {
+      const tx = txHistory[idx];
+      if (!tx) return;
+      document.getElementById("printArea").innerHTML = `
+        <div class="print-box">
+          <div class="print-head"><h2>${esc(whiteCfg.shopName)}</h2><p>${esc(whiteCfg.address)} | मो. ${esc(whiteCfg.phone)}</p><h3>लेन-देन रसीद</h3></div>
+          <table class="print-table">
+            <tr><th>प्रकार</th><td>${esc(tx.type)}</td></tr>
+            <tr><th>विवरण</th><td>${esc(tx.note)}</td></tr>
+            <tr><th>राशि</th><td><strong>₹${tx.amt}</strong></td></tr>
+            <tr><th>समय</th><td>${esc(tx.time)} (${todayStr()})</td></tr>
+          </table>
+        </div>
+      `;
+      window.print();
+    }
+    function downloadCSV(filename, rows) {
+      const csv = "\uFEFF" + rows.map(r => r.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = filename;
+      a.click();
+    }
+    function exportTransactionsCSV() {
+      const rows = [["समय", "प्रकार", "विवरण", "मोबाइल", "राशि ₹", "कमीशन/कमाई ₹"]];
+      txHistory.forEach(t => rows.push([t.time, t.type, t.note, t.mobile || "", t.amt, t.comm]));
+      downloadCSV(`Shiva_CSC_Report_${todayStr()}.csv`, rows);
+    }
+
+    function addUdhaar(e) {
+      e.preventDefault();
+      const name = document.getElementById("ukName").value.trim();
+      const phone = document.getElementById("ukPhone").value.trim();
+      const work = document.getElementById("ukWork").value.trim() || "CSC सेवा";
+      const amt = parseFloat(document.getElementById("ukAmt").value) || 0;
+      if (!name || amt <= 0) return;
+      udhaarList.push({ name, phone, work, amt, date: new Date().toLocaleDateString("hi-IN") });
+      saveAllLocal();
+      renderAll();
+      e.target.reset();
+      toast("📒 उधार खाते में जोड़ा गया");
+    }
+    function renderUdhaar() {
+      const q = (document.getElementById("udharSearch").value || "").trim().toLowerCase();
+      const list = udhaarList.map((u, idx) => ({ ...u, idx }))
+        .filter(u => !q || (u.name || "").toLowerCase().includes(q) || String(u.phone || "").includes(q))
+        .reverse();
+      const el = document.getElementById("ukListDiv");
+      if (list.length === 0) { el.innerHTML = `<div class="empty">किसी ग्राहक पर उधार बाकी नहीं है।</div>`; return; }
+      el.innerHTML = list.map(u => `
+        <div class="item-row">
+          <div>
+            <div><strong>${esc(u.name)}</strong> ${u.phone ? `(${esc(u.phone)})` : ""} <span class="pill p-red">बाकी ₹${u.amt}</span></div>
+            <div class="item-meta">${esc(u.work || "CSC सेवा")} | दिनांक: ${esc(u.date || "")}</div>
+          </div>
+          <div class="item-actions">
+            ${u.phone ? `<button type="button" class="btn btn-sm btn-warning" onclick="remindUdhaar(${u.idx})">🔔 रिमाइंडर</button>` : ""}
+            <button type="button" class="btn btn-sm btn-success" onclick="jamaUdhaar(${u.idx})">✔ जमा हो गया</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    function remindUdhaar(idx) {
+      const u = udhaarList[idx];
+      openWA(u.phone, `नमस्ते ${u.name} जी,\n${whiteCfg.shopName} में आपका ₹${u.amt} (${u.work || "सेवा"}) उधार बाकी है।\nकृपया केंद्र पर या UPI (${shopUpiId}) द्वारा जमा करें। धन्यवाद!`);
+    }
+    function jamaUdhaar(idx) {
+      const item = udhaarList[idx];
+      const paid = parseFloat(prompt(`${item.name} का कुल बाकी ₹${item.amt} है। कितना जमा हुआ?`, item.amt));
+      if (!paid || paid <= 0) return;
+      ledger.cash += paid;
+      ledger.kamai += paid;
+      txHistory.push({
+        type: "उधार वसूली",
+        amt: paid,
+        comm: paid,
+        note: item.name,
+        mobile: item.phone || "",
+        time: new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" })
+      });
+      if (item.token) {
+        const tk = tokens.find(t => String(t.token) === String(item.token));
+        if (tk) { tk.paidAmount = Number(tk.paidAmount || 0) + paid; tk.dueAmount = Math.max(0, Number(tk.dueAmount || 0) - paid); }
+      }
+      if (paid >= item.amt) udhaarList.splice(idx, 1);
+      else udhaarList[idx].amt -= paid;
+      saveAllLocal();
+      renderAll();
+      toast("✅ उधार जमा कर कैश में जोड़ा गया");
+    }
+
+    function addCoachingStudent(e) {
+      e.preventDefault();
+      students.push({
+        name: document.getElementById("stName").value.trim(),
+        parentName: document.getElementById("stParent").value.trim(),
+        phone: document.getElementById("stPhone").value.trim(),
+        sClass: document.getElementById("stClass").value.trim(),
+        fee: parseFloat(document.getElementById("stFee").value) || 0,
+        paid: false,
+        lastFeePaidDate: "",
+        attendanceDate: "",
+        attendanceToday: "",
+        latestTest: null
+      });
+      saveAllLocal();
+      renderCoaching();
+      e.target.reset();
+      document.getElementById("stFee").value = 500;
+      toast("🎓 छात्र का एडमिशन दर्ज हुआ");
+    }
+
+    function renderCoaching() {
+      const today = todayStr();
+      let paidSum = 0, dueSum = 0, presentCnt = 0;
+      const batches = new Set();
+      students.forEach(s => {
+        if (s.sClass) batches.add(s.sClass);
+        if (s.paid) paidSum += Number(s.fee || 0);
+        else dueSum += Number(s.fee || 0);
+        if (s.attendanceDate === today && s.attendanceToday === "present") presentCnt++;
+      });
+
+      document.getElementById("cTotal").textContent = students.length;
+      document.getElementById("cPaid").textContent = "₹ " + paidSum;
+      document.getElementById("cDue").textContent = "₹ " + dueSum;
+      document.getElementById("cPresent").textContent = presentCnt;
+
+      const bf = document.getElementById("coachBatchFilter");
+      const prevBf = bf.value;
+      bf.innerHTML = `<option value="ALL">सभी बैच</option>` + [...batches].map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+      if ([...batches].includes(prevBf)) bf.value = prevBf;
+
+      const ntb = document.getElementById("ntBatch");
+      const prevNt = ntb.value;
+      ntb.innerHTML = `<option value="सभी बैच">सभी बैच</option>` + [...batches].map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+      if ([...batches].includes(prevNt)) ntb.value = prevNt;
+
+      const selBatch = bf.value;
+      const q = (document.getElementById("coachSearch").value || "").trim().toLowerCase();
+      const list = students.map((s, idx) => ({ ...s, idx }))
+        .filter(s => selBatch === "ALL" || s.sClass === selBatch)
+        .filter(s => !q || (s.name || "").toLowerCase().includes(q) || String(s.phone || "").includes(q));
+
+      const el = document.getElementById("studentListDiv");
+      if (list.length === 0) { el.innerHTML = `<div class="empty">कोई छात्र नहीं मिला।</div>`; return; }
+
+      el.innerHTML = list.map(s => {
+        const isP = s.attendanceDate === today && s.attendanceToday === "present";
+        const isA = s.attendanceDate === today && s.attendanceToday === "absent";
+        const attPill = isP ? `<span class="pill p-green">Present ✅</span>` : (isA ? `<span class="pill p-red">Absent ❌</span>` : `<span class="pill p-amber">हाजिरी बाकी</span>`);
+        const feePill = s.paid ? `<span class="pill p-green">फीस जमा ₹${s.fee}</span>` : `<span class="pill p-red">फीस बाकी ₹${s.fee}</span>`;
+        const testTxt = s.latestTest?.testName ? ` | 📊 ${esc(s.latestTest.testName)}: ${s.latestTest.marks}/${s.latestTest.total}` : "";
+        return `
+          <div class="item-row">
+            <div>
+              <div><strong>${esc(s.name)}</strong> (${esc(s.sClass)}) ${attPill} ${feePill}</div>
+              <div class="item-meta">अभिभावक: ${esc(s.parentName || "-")} | 📞 ${esc(s.phone || "-")}${testTxt}</div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-sm btn-success" onclick="markStudentAtt(${s.idx}, 'present')">✅ Present</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="markStudentAtt(${s.idx}, 'absent')">❌ Absent</button>
+              <button type="button" class="btn btn-sm btn-coaching" onclick="payStudentFee(${s.idx})">💰 फीस जमा</button>
+              <button type="button" class="btn btn-sm btn-warning" onclick="remindStudentFee(${s.idx})">🔔 रिमाइंडर</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="openTestModal(${s.idx})">📊 टेस्ट अंक</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="printStudentAdmin(${s.idx})">🖨️</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="delStudent(${s.idx})">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 10-Second Bulk Attendance
+    function markBatchPresent() {
+      const selBatch = document.getElementById("coachBatchFilter").value;
+      const label = selBatch === "ALL" ? "सभी छात्रों" : `"${selBatch}" बैच के सभी छात्रों`;
+      if (!confirm(`क्या ${label} को आज Present ✅ मार्क करें? (अनुपस्थित छात्रों पर बाद में ❌ Absent दबाएं)`)) return;
+      const today = todayStr();
+      let count = 0;
+      students.forEach(s => {
+        if (selBatch === "ALL" || s.sClass === selBatch) {
+          s.attendanceDate = today;
+          s.attendanceToday = "present";
+          count++;
+        }
+      });
+      saveAllLocal();
+      renderCoaching();
+      toast(`✅ ${count} छात्रों की Present हाजिरी लग गई!`);
+    }
+
+    function markStudentAtt(idx, st) {
+      const s = students[idx];
+      const today = todayStr();
+      s.attendanceDate = today;
+      s.attendanceToday = st;
+      saveAllLocal();
+      renderCoaching();
+      toast(`${s.name}: ${st === "present" ? "Present ✅" : "Absent ❌"}`);
+      if (st === "absent" && s.phone) {
+        openWA(s.phone, `नमस्ते ${s.parentName || ""} जी,\nसूचित किया जाता है कि आपका बच्चा ${s.name} (${s.sClass}) आज दिनांक ${today} को ${whiteCfg.coachingName || "शिवा कोचिंग क्लासेस"} में अनुपस्थित (Absent) है।`);
+      }
+    }
+    function payStudentFee(idx) {
+      const s = students[idx];
+      if (!confirm(`${s.name} की मासिक फीस ₹${s.fee} जमा दर्ज करें?`)) return;
+      s.paid = true;
+      s.lastFeePaidDate = todayStr();
+      saveAllLocal();
+      renderCoaching();
+      toast("💰 कोचिंग फीस जमा हुई");
+      if (s.phone) {
+        openWA(s.phone, `नमस्ते ${s.parentName || ""} जी,\n${whiteCfg.coachingName || "शिवा कोचिंग क्लासेस"} में छात्र ${s.name} (${s.sClass}) की मासिक फीस ₹${s.fee} आज (${s.lastFeePaidDate}) जमा हो गई है। ✅ धन्यवाद!`);
+      }
+    }
+    function remindStudentFee(idx) {
+      const s = students[idx];
+      openWA(s.phone, `नमस्ते ${s.parentName || ""} जी,\n${whiteCfg.coachingName || "शिवा कोचिंग क्लासेस"} में छात्र ${s.name} (${s.sClass}) की मासिक फीस ₹${s.fee} बकाया है। कृपया शीघ्र जमा करें।\n📲 UPI ID: ${shopUpiId}`);
+    }
+    function openTestModal(idx) {
+      const s = students[idx];
+      document.getElementById("testStudentIdx").value = idx;
+      document.getElementById("testStudentLabel").textContent = `${s.name} (${s.sClass})`;
+      document.getElementById("testNameInput").value = s.latestTest?.testName || "";
+      document.getElementById("testMarksInput").value = s.latestTest?.marks ?? "";
+      document.getElementById("testTotalInput").value = s.latestTest?.total || 50;
+      document.getElementById("testModal").classList.add("show");
+    }
+    function saveTestMarks() {
+      const idx = parseInt(document.getElementById("testStudentIdx").value, 10);
+      const s = students[idx];
+      const testName = document.getElementById("testNameInput").value.trim();
+      const marks = Number(document.getElementById("testMarksInput").value || 0);
+      const total = Number(document.getElementById("testTotalInput").value || 100);
+      if (!testName) return alert("टेस्ट का नाम लिखें!");
+      const date = todayStr();
+      s.latestTest = { testName, marks, total, date };
+      saveAllLocal();
+      closeModal("testModal");
+      renderCoaching();
+      toast("📊 टेस्ट अंक सेव हुए");
+      if (s.phone) {
+        const pct = Math.round((marks / total) * 100);
+        openWA(s.phone, `नमस्ते ${s.parentName || ""} जी,\n${whiteCfg.coachingName || "शिवा कोचिंग क्लासेस"} टेस्ट परिणाम 📊:\n🎓 छात्र: ${s.name} (${s.sClass})\n📝 टेस्ट: ${testName}\n🏆 अंक: ${marks}/${total} (${pct}%)\n📅 दिनांक: ${date}`);
+      }
+    }
+    function printStudentAdmin(idx) {
+      const s = students[idx];
+      const today = todayStr();
+      const att = s.attendanceDate === today ? (s.attendanceToday === "present" ? "Present ✅" : "Absent ❌") : "दर्ज नहीं";
+      const test = s.latestTest?.testName ? `${s.latestTest.testName}: ${s.latestTest.marks}/${s.latestTest.total}` : "-";
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(shopUpiId)}&pn=${encodeURIComponent(whiteCfg.coachingName || whiteCfg.shopName)}&am=${s.fee}&cu=INR`;
+      const payQr = !s.paid ? `<div class="print-qrs"><div class="print-qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(upiUrl)}" width="100" height="100" /><br><strong>फीस ₹${s.fee} UPI से भरें</strong></div></div>` : "";
+
+      document.getElementById("printArea").innerHTML = `
+        <div class="print-box">
+          <div class="print-head"><h2>${esc(whiteCfg.coachingName || "शिवा कोचिंग क्लासेस")}, ${esc(whiteCfg.cityTitle)}</h2><p>${esc(whiteCfg.address)} | मो. ${esc(whiteCfg.phone)}</p><h3>छात्र रिपोर्ट व फीस रसीद</h3></div>
+          <table class="print-table">
+            <tr><th>छात्र</th><td><strong>${esc(s.name)}</strong> (${esc(s.sClass)})</td></tr>
+            <tr><th>अभिभावक</th><td>${esc(s.parentName || "-")} (${esc(s.phone)})</td></tr>
+            <tr><th>मासिक फीस</th><td>₹${s.fee} — <strong>${s.paid ? "जमा ✅" : "बकाया ⏳"}</strong> (${esc(s.lastFeePaidDate || "-")})</td></tr>
+            <tr><th>आज की हाजिरी</th><td>${att}</td></tr>
+            <tr><th>ताज़ा टेस्ट</th><td>${esc(test)}</td></tr>
+          </table>
+          ${payQr}
+          <div class="print-foot">UPI: ${esc(shopUpiId)} | दिनांक: ${today}</div>
+        </div>
+      `;
+      setTimeout(() => window.print(), 350);
+    }
+    function delStudent(idx) {
+      if (!confirm(`छात्र "${students[idx].name}" को हटाएं?`)) return;
+      students.splice(idx, 1);
+      saveAllLocal();
+      renderCoaching();
+    }
+    function resetAllMonthlyFees() {
+      if (!confirm("नए महीने के लिए सभी छात्रों की फीस स्थिति 'बकाया' करें?")) return;
+      students.forEach(s => { s.paid = false; });
+      saveAllLocal();
+      renderCoaching();
+      toast("🔄 सभी छात्रों की फीस रीसेट हो गई");
+    }
+    function exportCoachingCSV() {
+      const today = todayStr();
+      const rows = [["नाम", "अभिभावक", "मोबाइल", "बैच", "मासिक फीस ₹", "फीस स्थिति", "जमा दिनांक", "आज हाजिरी", "ताज़ा टेस्ट"]];
+      students.forEach(s => {
+        const att = s.attendanceDate === today ? s.attendanceToday : "-";
+        const test = s.latestTest?.testName ? `${s.latestTest.testName} (${s.latestTest.marks}/${s.latestTest.total})` : "-";
+        rows.push([s.name, s.parentName || "", s.phone, s.sClass, s.fee, s.paid ? "जमा" : "बकाया", s.lastFeePaidDate || "-", att, test]);
+      });
+      downloadCSV(`Shiva_Coaching_Report_${today}.csv`, rows);
+    }
+
+    function addCoachingNotice(e) {
+      e.preventDefault();
+      notices.unshift({
+        batch: document.getElementById("ntBatch").value,
+        title: document.getElementById("ntTitle").value.trim(),
+        content: document.getElementById("ntContent").value.trim(),
+        dateStr: todayStr()
+      });
+      saveAllLocal();
+      renderAdminNotices();
+      e.target.reset();
+      toast("📢 होमवर्क नोटिस प्रकाशित हुआ");
+    }
+    function renderAdminNotices() {
+      const el = document.getElementById("adminNoticesList");
+      if (notices.length === 0) { el.innerHTML = `<div class="empty">कोई नोटिस नहीं है।</div>`; return; }
+      el.innerHTML = notices.map((n, i) => `
+        <div class="item-row" style="padding:8px 10px;">
+          <div><strong>${esc(n.title)}</strong> <span class="pill p-blue">${esc(n.batch)}</span><div class="item-meta">${esc(n.content)}</div></div>
+          <button type="button" class="btn btn-sm btn-danger" onclick="notices.splice(${i},1); saveAllLocal(); renderAdminNotices();">🗑️</button>
+        </div>
+      `).join("");
+    }
+
+    function setOpeningBalance() {
+      const c = parseFloat(document.getElementById("openCash").value);
+      const p = parseFloat(document.getElementById("openPortal").value);
+      if (!isNaN(c)) ledger.cash = c;
+      if (!isNaN(p)) ledger.portal = p;
+      saveAllLocal();
+      renderAll();
+      toast("💰 ओपनिंग बैलेंस सेट हो गया");
+    }
+    function doSettle(mode) {
+      const amt = parseFloat(document.getElementById("settleAmt").value) || 0;
+      if (amt <= 0) return alert("सही राशि डालें!");
+      if (mode === "p2c") { ledger.portal -= amt; ledger.cash += amt; }
+      else { ledger.cash -= amt; ledger.portal += amt; }
+      document.getElementById("settleAmt").value = "";
+      saveAllLocal();
+      renderAll();
+      toast("🔁 सेटलमेंट हो गया");
+    }
+    function calcNotes() {
+      let total = 0;
+      document.querySelectorAll(".note-in").forEach(i => {
+        total += (parseInt(i.value, 10) || 0) * parseInt(i.dataset.val, 10);
+      });
+      document.getElementById("noteTotal").textContent = "₹ " + total;
+      const diff = total - Number(ledger.cash || 0);
+      const el = document.getElementById("noteMatchMsg");
+      if (diff === 0) el.innerHTML = `<span class="pill p-green">✅ गल्ला मिलान सही (₹${ledger.cash})</span>`;
+      else if (diff > 0) el.innerHTML = `<span class="pill p-amber">⚠️ गल्ले में ₹${diff} ज़्यादा हैं</span>`;
+      else el.innerHTML = `<span class="pill p-red">⚠️ गल्ले में ₹${Math.abs(diff)} कम हैं</span>`;
+      window._noteGrandTotal = total;
+    }
+    function addExpense(e) {
+      e.preventDefault();
+      const note = document.getElementById("expNote").value.trim() || "दुकान खर्च";
+      const amt = parseFloat(document.getElementById("expAmt").value) || 0;
+      if (amt <= 0) return;
+      expenses.push({ note, amt });
+      ledger.cash -= amt;
+      saveAllLocal();
+      renderAll();
+      e.target.reset();
+      toast("🧾 खर्च जोड़ा गया");
+    }
+    function renderExpensesAndMonthly() {
+      const totalExp = expenses.reduce((s, x) => s + Number(x.amt || 0), 0);
+      const net = Number(ledger.kamai || 0) - totalExp;
+      document.getElementById("dispExp").textContent = "₹ " + totalExp;
+      document.getElementById("dispNetProfit").textContent = "₹ " + net;
+
+      document.getElementById("expListDiv").innerHTML = expenses.length === 0
+        ? `<div class="empty">आज कोई खर्च दर्ज नहीं है।</div>`
+        : expenses.map((ex, i) => `
+          <div class="item-row" style="padding:7px 10px;">
+            <span><strong>${esc(ex.note)}</strong> — ₹${ex.amt}</span>
+            <button type="button" class="btn btn-sm btn-danger" onclick="delExpense(${i})">🗑️</button>
+          </div>
+        `).join("");
+
+      document.getElementById("monthCount").textContent = monthlyLog.length;
+      document.getElementById("monthlyLogDiv").innerHTML = monthlyLog.length === 0
+        ? `<div class="empty">कोई पुराना दिन सेव नहीं है।</div>`
+        : monthlyLog.slice().reverse().map(m => `
+          <div style="padding:5px 0; border-bottom:1px solid var(--border);">
+            <strong>📅 ${esc(m.date)}</strong> — कमाई: ₹${m.kamai} | खर्च: ₹${m.exp} | शुद्ध बचत: <strong style="color:var(--success);">₹${m.net}</strong>
+          </div>
+        `).join("");
+    }
+    function delExpense(i) {
+      ledger.cash += Number(expenses[i].amt || 0);
+      expenses.splice(i, 1);
+      saveAllLocal();
+      renderAll();
+    }
+    function copyClosingReport() {
+      const totalExp = expenses.reduce((s, x) => s + Number(x.amt || 0), 0);
+      const net = Number(ledger.kamai || 0) - totalExp;
+      const rep = `🕉 ${whiteCfg.shopName} (${whiteCfg.cityTitle})\n📅 दिनांक: ${new Date().toLocaleDateString("hi-IN")}\n💵 कैश: ₹${ledger.cash}\n🌐 पोर्टल: ₹${ledger.portal}\n🧮 नोट गिनती: ₹${window._noteGrandTotal || 0}\n📈 कमाई: ₹${ledger.kamai}\n🧾 खर्च: ₹${totalExp}\n✅ शुद्ध बचत: ₹${net}\n⏳ उधार: ₹${ledger.udhaar}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rep).then(() => alert("📋 दैनिक रिपोर्ट कॉपी हो गई!")).catch(() => prompt("रिपोर्ट कॉपी करें:", rep));
+      } else {
+        prompt("रिपोर्ट कॉपी करें:", rep);
+      }
+    }
+    function startNewDay() {
+      if (!confirm("क्या आप सच में नया दिन शुरू करना चाहते हैं? आज की कमाई व खर्च मासिक रिकॉर्ड में सेव होकर बैलेंस 0 हो जाएंगे (टोकन, उधार और कोचिंग डेटा सुरक्षित रहेंगे)।")) return;
+      const totalExp = expenses.reduce((s, x) => s + Number(x.amt || 0), 0);
+      if (ledger.kamai > 0 || totalExp > 0) {
+        monthlyLog.push({ date: new Date().toLocaleDateString("hi-IN"), kamai: ledger.kamai, exp: totalExp, net: ledger.kamai - totalExp });
+      }
+      ledger.cash = 0;
+      ledger.portal = 0;
+      ledger.kamai = 0;
+      txHistory = [];
+      expenses = [];
+      saveAllLocal();
+      renderAll();
+      toast("🌅 नया दिन सफलतापूर्वक शुरू हुआ!");
+    }
+
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
+    document.getElementById("adminInstallBtn").addEventListener("click", async () => {
+      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+      else alert("📲 ऐप इंस्टॉल करने के लिए ब्राउज़र मेनू (⋮) से 'Install app' चुनें।");
+    });
+
+    function renderAll() {
+      renderHeader();
+      renderKPIs();
+      refreshDatalists();
+      renderRateCardManager();
+      renderTokens();
+      renderTxHistory();
+      renderUdhaar();
+      renderCoaching();
+      renderAdminNotices();
+      renderExpensesAndMonthly();
+      calcNotes();
+      updateCloudBadge();
+    }
+
+    if (sessionStorage.getItem("shiva_unlocked_ok") === "1") {
+      document.getElementById("pinScreen").classList.remove("show");
+      resetIdleTimer();
+    }
+    renderAll();
+    fetchLiveRequests();
+    setInterval(fetchLiveRequests, 15000);
+  </script>
 </body>
 </html>

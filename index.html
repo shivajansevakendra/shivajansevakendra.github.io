@@ -1,189 +1,934 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta name="google-site-verification" content="TT8E7ueaDf0vXoUs8EmyFJCwx8kF0mSCel9Mer2Gotw" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>शिवा जन सेवा केंद्र - दौलतपुर, उदयपुर (सरगुजा) | CSC & लोक सेवा केंद्र</title>
-    <meta name="description" content="शिवा जन सेवा केंद्र (Shiva Jan Seva Kendra), ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा (छत्तीसगढ़)। यहाँ आय, जाति, निवास प्रमाण पत्र, पैन कार्ड, आयुष्मान कार्ड और आधार बैंकिंग (AEPS) की सुविधा उपलब्ध है।">
-    <meta name="keywords" content="Shiva Jan Seva Kendra, Shiva Jan Seva Kendra Daulatpur, Jan Seva Kendra Dandgaon, CSC Center Udaipur Surguja, Online Center Daulatpur Chhattisgarh">
-    <meta name="geo.region" content="IN-CT">
-    <meta name="geo.placename" content="Daulatpur, Dandgaon, Udaipur, Surguja, Chhattisgarh">
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
-    <link rel="stylesheet" href="design.css">
-    <style>
-        .success-banner:empty { display: none; }
-        #publicTokenResult { min-height: 0; }
-    </style>
+  <meta name="google-site-verification" content="TT8E7ueaDf0vXoUs8EmyFJCwx8kF0mSCel9Mer2Gotw" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>शिवा जन सेवा केंद्र - दौलतपुर, उदयपुर (सरगुजा) | CSC & कोचिंग क्लासेस</title>
+  <meta name="description" content="शिवा जन सेवा केंद्र एवं शिवा कोचिंग क्लासेस, ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा (छत्तीसगढ़)। आय, जाति, निवास प्रमाण पत्र, पैन कार्ड, आयुष्मान कार्ड, AEPS व कोचिंग सुविधा।" />
+  <meta name="keywords" content="Shiva Jan Seva Kendra, Shiva Jan Seva Kendra Daulatpur, Jan Seva Kendra Dandgaon, CSC Center Udaipur Surguja, Shiva Coaching Classes Daulatpur" />
+  <meta name="geo.region" content="IN-CT" />
+  <meta name="geo.placename" content="Daulatpur, Dandgaon, Udaipur, Surguja, Chhattisgarh" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --navy: #091e3a;
+      --coaching: #0f766e;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Devanagari', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 76px; }
+
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid var(--border);
+      padding: 10px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-wrap img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid #cbd5e1; }
+    .logo-title { font-size: 1.08rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+    .logo-sub { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    nav { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    nav a { text-decoration: none; color: #334155; font-weight: 700; font-size: 0.86rem; }
+    nav a:hover { color: var(--primary); }
+
+    .shop-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .shop-open { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .shop-closed { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .notice-bar {
+      background: linear-gradient(90deg, #b45309, #c2410c);
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #091e3a 0%, #1e3a8a 100%);
+      color: #fff;
+      text-align: center;
+      padding: 36px 16px 56px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      color: #fde68a;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+    .hero p { max-width: 700px; margin: 0 auto 18px; font-size: 0.92rem; color: #e2e8f0; }
+    .hero-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-overlap { margin-top: -36px; position: relative; z-index: 20; border-top: 4px solid var(--primary); }
+
+    .card-title { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 7px; }
+    .card-sub { font-size: 0.87rem; color: var(--muted); margin-bottom: 14px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      min-height: 42px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-coaching { background: var(--coaching); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-gold { background: #d97706; color: #fff; }
+    .btn-white { background: #ffffff; color: var(--navy); }
+    .btn-outline { background: #f8fafc; color: var(--text); border: 1.5px solid #cbd5e1; }
+
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .search-row input { flex: 1 1 230px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 13px;
+      min-height: 42px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 15px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+    }
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .step {
+      text-align: center;
+      padding: 9px 6px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #64748b;
+    }
+    .step.done { background: #dcfce7; color: #166534; border: 1.5px solid #22c55e; }
+    .step.curr { background: #dbeafe; color: #1e40af; border: 1.5px solid #3b82f6; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .info-cell { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; font-size: 0.86rem; }
+    .info-cell span { display: block; font-size: 0.76rem; color: var(--muted); }
+
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .p-blue { background: #dbeafe; color: #1e40af; }
+    .p-green { background: #dcfce7; color: #166534; }
+    .p-red { background: #fee2e2; color: #991b1b; }
+    .p-amber { background: #fef3c7; color: #92400e; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 12px;
+      padding: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .service-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .service-card h3 { font-size: 1rem; margin-bottom: 5px; color: var(--navy); }
+    .service-card p { font-size: 0.86rem; color: var(--muted); }
+
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .rate-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .rate-item:hover { border-color: var(--primary); background: #eff6ff; }
+    .rate-name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+    .rate-note { font-size: 0.76rem; color: var(--muted); display: block; }
+    .rate-price {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .doc-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+    .doc-item:last-child { border-bottom: none; }
+    .doc-item strong { display: block; color: var(--text); }
+
+    .fg { margin-bottom: 11px; }
+    .fg label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+
+    .hw-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 11px 13px; margin-bottom: 8px; }
+    .hw-box h4 { font-size: 0.92rem; color: #115e59; }
+    .hw-box p { font-size: 0.85rem; margin-top: 3px; white-space: pre-wrap; }
+
+    .empty-msg { padding: 12px; text-align: center; color: var(--muted); background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; font-size: 0.88rem; }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 0.84rem;
+      margin-top: 20px;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      z-index: 999;
+      box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.14);
+      border-top: 2px solid #d97706;
+    }
+    .sticky-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 13px 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: #fff;
+    }
+    .sticky-bar a:first-child { background: var(--navy); }
+    .sticky-bar a:last-child { background: var(--success); }
+
+    #printArea { display: none; }
+    @media print {
+      body > *:not(#printArea) { display: none !important; }
+      #printArea { display: block !important; padding: 16px; color: #000; }
+      .print-box { max-width: 600px; margin: 0 auto; border: 2px solid #000; padding: 16px; border-radius: 8px; }
+      .print-head { text-align: center; border-bottom: 2px dashed #000; padding-bottom: 10px; margin-bottom: 12px; }
+      .print-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+      .print-table td, .print-table th { border: 1px solid #444; padding: 6px 9px; text-align: left; font-size: 13.5px; }
+      .print-qrs { display: flex; justify-content: space-around; align-items: center; gap: 12px; margin: 12px 0; text-align: center; }
+      .print-qr-box { border: 1px solid #999; padding: 6px 10px; border-radius: 6px; font-size: 11px; }
+      .print-foot { text-align: center; font-size: 12px; border-top: 1px dashed #000; padding-top: 8px; }
+    }
+    @media (max-width: 640px) {
+      .stepper { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.45rem; }
+      nav { display: none; }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">🕉 शिवा जन सेवा केंद्र</div>
-        <nav>
-            <a href="#token-section">टोकन</a>
-            <a href="#services">सेवाएँ</a>
-            <a href="#documents">कागजात</a>
-            <a href="#contact">पता व भुगतान</a>
-        </nav>
-    </header>
-    <div id="tickerSlot" style="min-height:34px"></div>
-
-    <main>
-
-        <section class="hero">
-            <span class="badge">✅ अधिकृत सीएससी (CSC) एवं छत्तीसगढ़ लोक सेवा केंद्र</span>
-            <h1>शिवा जन सेवा केंद्र, दौलतपुर</h1>
-            <p>ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा (छत्तीसगढ़) — सभी सरकारी योजनाएँ, आधार बैंकिंग और ऑनलाइन डिजिटल सुविधाएँ एक ही छत के नीचे।</p>
-            <div class="hero-btns">
-                <a href="#request" class="btn-primary">📩 ऑनलाइन रिक्वेस्ट भेजें</a>
-                <a href="#documents" class="btn-outline">📄 जरूरी कागजात देखें</a>
-            </div>
-        </section>
-
-        <div class="container" id="token-section" style="padding-top: 0;">
-            <div class="token-box">
-                <div style="margin-bottom: 10px;">
-                    <h2 style="color: var(--navy-deep); font-size: 1.12rem; margin-bottom: 3px;">🔍 अपने आवेदन की लाइव स्थिति (Token Status) जांचें</h2>
-                    <p style="color: var(--text-sub); font-size: 0.88rem;">केंद्र से मिला 6-अंकों का टोकन नंबर डालें और अपने काम की लाइव स्थिति देखें:</p>
-                </div>
-                <div class="row" style="margin-bottom: 0;">
-                    <input type="text" id="publicTokenInput" aria-label="टोकन नंबर" placeholder="टोकन नंबर डालें (जैसे: 482913)">
-                    <button type="button" id="publicTokenBtn" class="btn-sm">स्थिति देखें</button>
-                </div>
-                <div id="publicTokenResult" class="success-banner" aria-live="polite"></div>
-            </div>
-        </div>
-
-        <div class="container" id="services">
-            <div class="section-title">
-                <h2>हमारी मुख्य सेवाएँ</h2>
-                <p>तेज़, सुरक्षित और भरोसेमंद डिजिटल सेवा</p>
-            </div>
-            <div class="grid">
-                <div class="card">
-                    <h3>🏦 आधार बैंकिंग (AEPS)</h3>
-                    <p>आधार कार्ड और अंगूठे के निशान (फिंगरप्रिंट) से किसी भी बैंक से पैसे निकालना, बैलेंस चेक करना और मिनी स्टेटमेंट।</p>
-                </div>
-                <div class="card">
-                    <h3>💸 मनी ट्रांसफर और जमा</h3>
-                    <p>भारत के किसी भी बैंक खाते में तुरंत पैसे भेजने (DMT) और जमा करने की सुविधा।</p>
-                </div>
-                <div class="card">
-                    <h3>🪪 नया पैन कार्ड और सुधार</h3>
-                    <p>नया पैन कार्ड बनवाना, नाम या जन्मतिथि सुधारना और खोया हुआ पैन कार्ड दोबारा मंगवाना।</p>
-                </div>
-                <div class="card">
-                    <h3>🏥 आयुष्मान भारत कार्ड</h3>
-                    <p>मुफ्त इलाज के लिए नया आयुष्मान कार्ड बनवाना, e-KYC करना और कार्ड प्रिंट निकालना।</p>
-                </div>
-                <div class="card">
-                    <h3>📜 छ.ग. लोक सेवा प्रमाण पत्र</h3>
-                    <p>जाति, आय, निवास प्रमाण पत्र, जन्म-मृत्यु प्रमाण पत्र और छत्तीसगढ़ सरकारी पोर्टल के सभी कार्य।</p>
-                </div>
-                <div class="card">
-                    <h3>⚡ बिल भुगतान और ऑनलाइन फॉर्म</h3>
-                    <p>बिजली बिल, मोबाइल/डीटीएच रिचार्ज, पीएम किसान e-KYC, सरकारी नौकरी फॉर्म, रंगीन प्रिंट और लेमिनेशन।</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="container" id="documents">
-            <div class="section-title">
-                <h2>केंद्र आने से पहले जरूरी कागजात (Documents)</h2>
-                <p>अपना समय बचाने के लिए ये कागजात साथ लेकर आएँ</p>
-            </div>
-            <div class="doc-box">
-                <div class="doc-item">
-                    <strong>1. नया पैन कार्ड बनवाने के लिए:</strong>
-                    आधार कार्ड (जिसमें मोबाइल नंबर लिंक हो), 2 पासपोर्ट साइज फोटो और हस्ताक्षर।
-                </div>
-                <div class="doc-item">
-                    <strong>2. आयुष्मान कार्ड के लिए:</strong>
-                    राशन कार्ड और आधार कार्ड (फिंगरप्रिंट या आधार ओटीपी के लिए)।
-                </div>
-                <div class="doc-item">
-                    <strong>3. जाति / आय / निवास प्रमाण पत्र (छ.ग.) के लिए:</strong>
-                    आधार कार्ड, फोटो, राशन कार्ड, बी-1 / पी-2 खसरा नकल या पुराना रिकॉर्ड और स्वघोषणा पत्र।
-                </div>
-                <div class="doc-item">
-                    <strong>4. बैंक से पैसे निकालने (AEPS) के लिए:</strong>
-                    आधार कार्ड नंबर और बैंक का नाम (फिंगरप्रिंट सत्यापन के साथ)।
-                </div>
-            </div>
-        </div>
-
-        <div class="container" id="request">
-            <div class="two-col">
-                <div class="doc-box">
-                    <h2 style="color: var(--primary); margin-bottom: 14px; font-size: 1.17rem;">📩 ऑनलाइन सेवा रिक्वेस्ट / अपॉइंटमेंट</h2>
-                    <form id="reqForm">
-                        <div class="form-group">
-                            <label for="custName">आपका पूरा नाम *</label>
-                            <input type="text" id="custName" required placeholder="अपना नाम लिखें">
-                        </div>
-                        <div class="form-group">
-                            <label for="custVillage">गाँव / मोहल्ला *</label>
-                            <input type="text" id="custVillage" required placeholder="जैसे: दौलतपुर, डांडगांव">
-                        </div>
-                        <div class="form-group">
-                            <label for="custService">कौन सा काम करवाना है? *</label>
-                            <select id="custService" required>
-                                <option value="आधार निकासी / मनी ट्रांसफर">आधार निकासी / मनी ट्रांसफर</option>
-                                <option value="नया पैन कार्ड / सुधार">नया पैन कार्ड / सुधार</option>
-                                <option value="आयुष्मान कार्ड">आयुष्मान कार्ड</option>
-                                <option value="जाति / आय / निवास प्रमाण पत्र">जाति / आय / निवास प्रमाण पत्र</option>
-                                <option value="पीएम किसान / ऑनलाइन फॉर्म / बिल">पीएम किसान / ऑनलाइन फॉर्म / बिल</option>
-                                <option value="अन्य डिजिटल सेवा">अन्य डिजिटल सेवा</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="custNote">विशेष जानकारी (वैकल्पिक)</label>
-                            <textarea id="custNote" rows="2" placeholder="मोबाइल नंबर या कोई संदेश..."></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">✅ रिक्वेस्ट सबमिट करें</button>
-                        <div id="reqSuccessMsg" class="success-banner" aria-live="polite">
-                            ✔ आपकी रिक्वेस्ट दर्ज कर ली गई है! कृपया ऊपर बताए गए कागजात के साथ केंद्र पर पधारें।
-                        </div>
-                    </form>
-                </div>
-
-                <div class="doc-box" id="contact">
-                    <h2 style="color: var(--primary); margin-bottom: 14px; font-size: 1.17rem;">📍 केंद्र का पता और समय</h2>
-                    <p style="margin-bottom: 12px;"><strong>🏢 केंद्र:</strong> शिवा जन सेवा केंद्र</p>
-                    <p style="margin-bottom: 12px;"><strong>📌 पता:</strong><br>ग्राम दौलतपुर, पोस्ट डांडगांव,<br>तहसील उदयपुर, जिला सरगुजा,<br>छत्तीसगढ़</p>
-                    <p style="margin-bottom: 12px;"><strong>📞 संपर्क:</strong> <a href="tel:+919301034208" style="color: var(--navy-mid); font-weight: 700; text-decoration: none;">+91 9301034208</a></p>
-                    <p style="margin-bottom: 12px;"><strong>⏰ खुलने का समय:</strong><br>सोमवार से शनिवार: सुबह 9:00 बजे से रात 8:00 बजे तक<br>रविवार: सुबह 10:00 बजे से शाम 5:00 बजे तक</p>
-                    <p style="background: #f1f5f9; padding: 10px; border-radius: 8px; font-size: 0.9rem;">
-                        💡 <strong>सुविधा:</strong> भीड़ से बचने के लिए बगल में दिए गए फॉर्म से अपनी रिक्वेस्ट पहले ही सबमिट कर दें।
-                    </p>
-                </div>
-            </div>
-        </div>
-
-    </main>
-
-    <footer>
-        <div>© 2026 शिवा जन सेवा केंद्र — ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा (छ.ग.)</div>
-        <div style="margin-top: 10px;">
-            <a href="admin_shiva_29072001.html" style="color: #fde68a; text-decoration: none; font-size: 0.82rem; border: 1px solid rgba(253,230,138,0.4); padding: 4px 10px; border-radius: 6px;">🔒 एडमिन पैनल (Shop Login)</a>
-        </div>
-    </footer>
-
-    <div class="sticky-bar">
-        <a href="tel:+919301034208">📞 कॉल करें</a>
-        <a href="https://wa.me" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+  <header>
+    <div class="brand-wrap">
+      <img src="logo.png" alt="शिवा जन सेवा केंद्र लोगो" onerror="this.style.display='none'" />
+      <div>
+        <div class="logo-title" id="hdrShopName">शिवा जन सेवा केंद्र, दौलतपुर</div>
+        <div class="logo-sub" id="hdrSub">डांडगांव, उदयपुर (सरगुजा) | मो. 9301034208</div>
+      </div>
     </div>
+    <div class="header-right">
+      <nav>
+        <a href="#token-section">टोकन</a>
+        <a href="#coaching">कोचिंग</a>
+        <a href="#rate-card">रेट लिस्ट</a>
+        <a href="#services">सेवाएँ</a>
+        <a href="#contact">पता व UPI</a>
+      </nav>
+      <span id="shopStatusBadge" class="shop-pill shop-open">🟢 केंद्र अभी खुला है</span>
+    </div>
+  </header>
 
-    <script src="main_hisab.js" defer></script>
-    <script src="shop_config.js" defer></script>
-    <script src="customer_whatsapp.js" defer></script>
-    <script src="token_autolock.js" defer></script>
-    <script src="upi_payment.js" defer></script>
-    <script src="public_sync.js" defer></script>
-    <script src="coaching_module.js" defer></script>
-    <script src="app_install.js" defer></script>
+  <div class="notice-bar">
+    <marquee id="tickerMarquee" scrollamount="5">📢 सूचना: पीएम किसान e-KYC, नया आयुष्मान कार्ड, पैन कार्ड, जाति-आय-निवास प्रमाण पत्र, आधार निकासी एवं शिवा कोचिंग क्लासेस की सुविधा उपलब्ध है।</marquee>
+  </div>
 
+  <section class="hero">
+    <span class="hero-badge">✅ अधिकृत सीएससी (CSC) एवं छत्तीसगढ़ लोक सेवा केंद्र</span>
+    <h1 id="heroTitle">शिवा जन सेवा केंद्र, दौलतपुर</h1>
+    <p id="heroDesc">ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा (छत्तीसगढ़) — सभी सरकारी योजनाएँ, आधार बैंकिंग और शिवा कोचिंग क्लासेस एक ही छत के नीचे।</p>
+    <div class="hero-btns">
+      <a href="#request" class="btn btn-gold">📩 ऑनलाइन रिक्वेस्ट भेजें</a>
+      <a href="#coaching" class="btn btn-white">🎓 कोचिंग पोर्टल देखें</a>
+      <button type="button" id="pwaInstallBtn" class="btn btn-success">📲 ऐप डाउनलोड करें</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="card hero-overlap" id="token-section">
+      <h2 class="card-title">🎫 ग्राहक लाइव आवेदन स्थिति ट्रैकर</h2>
+      <p class="card-sub">अपना 6-अंकों का टोकन नंबर या 10-अंकों का मोबाइल नंबर डालकर आवेदन की लाइव स्थिति देखें व QR वाली रसीद डाउनलोड करें।</p>
+      <div class="search-row">
+        <input type="text" id="publicTokenInput" inputmode="numeric" placeholder="टोकन नंबर (जैसे: 482913) या 10-अंकों का मोबाइल नंबर..." />
+        <button type="button" class="btn btn-primary" onclick="searchPublicToken()">🔍 स्थिति देखें</button>
+      </div>
+      <div id="publicTokenResult"></div>
+    </section>
+
+    <section class="card" id="coaching" style="border-top: 4px solid var(--coaching);">
+      <h2 class="card-title" style="color: var(--coaching);">🎓 शिवा कोचिंग क्लासेस — छात्र फीस, हाजिरी व रिजल्ट पोर्टल</h2>
+      <p class="card-sub">अभिभावक अपना पंजीकृत 10-अंकों का मोबाइल नंबर डालकर बच्चे की आज की उपस्थिति, मासिक फीस, ताज़ा टेस्ट अंक और होमवर्क देखें।</p>
+
+      <div class="search-row">
+        <input type="tel" id="coachMobileInput" maxlength="10" inputmode="numeric" placeholder="अभिभावक का 10-अंकों का मोबाइल नंबर..." />
+        <button type="button" class="btn btn-coaching" onclick="searchCoachingPortal()">🎓 छात्र रिपोर्ट देखें</button>
+      </div>
+      <div id="coachPortalResult"></div>
+
+      <div style="margin-top: 16px;">
+        <h3 style="font-size: 0.96rem; color: var(--coaching); margin-bottom: 8px;">📚 ताज़ा होमवर्क व स्टडी मटेरियल सूचना</h3>
+        <div id="publicHomeworkList"><div class="empty-msg">अभी कोई नया होमवर्क नोटिस नहीं है।</div></div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 16px;">
+        <div class="service-card" style="border-top-color: #d97706;" onclick="pickService('कोचिंग क्लास एडमिशन')">
+          <h3>📖 बोर्ड परीक्षा (कक्षा 9 से 12)</h3>
+          <p>गणित, विज्ञान व अंग्रेजी की विशेष तैयारी, नोट्स और साप्ताहिक टेस्ट (CGBSE / CBSE)।</p>
+        </div>
+        <div class="service-card" style="border-top-color: #0284c7;" onclick="pickService('कोचिंग क्लास एडमिशन')">
+          <h3>🏆 नवोदय / सैनिक / व्यापम</h3>
+          <p>नवोदय विद्यालय, सैनिक स्कूल व अन्य प्रतियोगी परीक्षाओं की विशेष तैयारी।</p>
+        </div>
+        <div class="service-card" style="border-top-color: var(--coaching);" onclick="pickService('कोचिंग क्लास एडमिशन')">
+          <h3>💻 कंप्यूटर बेसिक व टाइपिंग</h3>
+          <p>बेसिक कंप्यूटर, हिंदी-अंग्रेजी टाइपिंग व डिजिटल ज्ञान — सुबह व शाम के बैच।</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="rate-card" style="border-top: 4px solid var(--success);">
+      <h2 class="card-title">💰 सेवा शुल्क रेट लिस्ट (पारदर्शी दरें)</h2>
+      <p class="card-sub">किसी भी सेवा पर क्लिक करके सीधे ऑनलाइन रिक्वेस्ट भेज सकते हैं।</p>
+      <div id="publicRateGrid" class="rate-grid"></div>
+    </section>
+
+    <section class="card" id="services">
+      <h2 class="card-title">🛠️ हमारी मुख्य डिजिटल सेवाएँ</h2>
+      <p class="card-sub">किसी भी सेवा पर क्लिक करके सीधे घर बैठे रिक्वेस्ट भेजें।</p>
+      <div class="grid-3">
+        <div class="service-card" onclick="pickService('आधार निकासी / मनी ट्रांसफर')">
+          <h3>🏦 आधार बैंकिंग (AEPS)</h3>
+          <p>आधार और फिंगरप्रिंट से किसी भी बैंक से नकद निकासी, बैलेंस जांच व मनी ट्रांसफर।</p>
+        </div>
+        <div class="service-card" onclick="pickService('जाति / आय / निवास प्रमाण पत्र')">
+          <h3>📜 जाति / आय / निवास</h3>
+          <p>छत्तीसगढ़ लोक सेवा केंद्र (e-District) के सभी प्रमाण पत्र व जन्म-मृत्यु प्रमाण पत्र।</p>
+        </div>
+        <div class="service-card" onclick="pickService('नया पैन कार्ड / सुधार')">
+          <h3>🪪 पैन कार्ड सेवा</h3>
+          <p>नया पैन कार्ड आवेदन, नाम/जन्मतिथि सुधार एवं ई-पैन प्रिंट।</p>
+        </div>
+        <div class="service-card" onclick="pickService('आयुष्मान कार्ड')">
+          <h3>🏥 आयुष्मान भारत कार्ड</h3>
+          <p>5 लाख तक मुफ्त इलाज हेतु आयुष्मान कार्ड पंजीयन, e-KYC व कार्ड प्रिंट।</p>
+        </div>
+        <div class="service-card" onclick="pickService('पीएम किसान / ऑनलाइन फॉर्म / बिल')">
+          <h3>🌾 PM-Kisan व बिल भुगतान</h3>
+          <p>पीएम किसान e-KYC, बिजली बिल, रिचार्ज, नौकरी फॉर्म, रंगीन प्रिंट व लेमिनेशन।</p>
+        </div>
+        <div class="service-card" onclick="pickService('अन्य डिजिटल सेवा')">
+          <h3>⚡ अन्य सभी ऑनलाइन कार्य</h3>
+          <p>स्कॉलरशिप, राशन कार्ड, ड्राइविंग लाइसेंस आवेदन, पासपोर्ट व दस्तावेज़ सेवाएँ।</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="documents">
+      <h2 class="card-title">📄 केंद्र आने से पहले जरूरी कागजात (Documents)</h2>
+      <div class="doc-item"><strong>1. नया पैन कार्ड:</strong> आधार कार्ड (मोबाइल लिंक), 2 पासपोर्ट फोटो व हस्ताक्षर।</div>
+      <div class="doc-item"><strong>2. आयुष्मान कार्ड:</strong> राशन कार्ड एवं आधार कार्ड (फिंगरप्रिंट/OTP हेतु)।</div>
+      <div class="doc-item"><strong>3. जाति / आय / निवास प्रमाण पत्र:</strong> आधार कार्ड, फोटो, राशन कार्ड, बी-1/पी-2 खसरा नकल व स्वघोषणा पत्र।</div>
+      <div class="doc-item"><strong>4. आधार निकासी (AEPS):</strong> आधार नंबर और बैंक का नाम (फिंगरप्रिंट सत्यापन के साथ)।</div>
+    </section>
+
+    <div class="grid-2" id="request">
+      <section class="card">
+        <h2 class="card-title">📩 घर बैठे ऑनलाइन सेवा रिक्वेस्ट भेजें</h2>
+        <p class="card-sub">अपनी जानकारी भेजें — केंद्र से आपसे तुरंत संपर्क किया जाएगा।</p>
+        <form id="reqForm" onsubmit="submitPublicRequest(event)">
+          <div class="fg">
+            <label for="custName">आपका पूरा नाम *</label>
+            <input type="text" id="custName" required placeholder="जैसे: रामकुमार यादव" />
+          </div>
+          <div class="fg">
+            <label for="custMobile">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="custMobile" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="10-अंकों का मोबाइल नंबर" />
+          </div>
+          <div class="fg">
+            <label for="custVillage">गाँव / मोहल्ला *</label>
+            <input type="text" id="custVillage" required placeholder="जैसे: दौलतपुर, डांडगांव" />
+          </div>
+          <div class="fg">
+            <label for="custService">सेवा चुनें *</label>
+            <select id="custService" required>
+              <option value="जाति / आय / निवास प्रमाण पत्र">जाति / आय / निवास प्रमाण पत्र</option>
+              <option value="नया पैन कार्ड / सुधार">नया पैन कार्ड / सुधार</option>
+              <option value="आयुष्मान कार्ड">आयुष्मान कार्ड</option>
+              <option value="आधार निकासी / मनी ट्रांसफर">आधार निकासी / मनी ट्रांसफर</option>
+              <option value="पीएम किसान / ऑनलाइन फॉर्म / बिल">पीएम किसान / ऑनलाइन फॉर्म / बिल</option>
+              <option value="कोचिंग क्लास एडमिशन">🎓 शिवा कोचिंग क्लासेस एडमिशन</option>
+              <option value="अन्य डिजिटल सेवा">अन्य डिजिटल सेवा</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="custNote">संदेश / विवरण (वैकल्पिक)</label>
+            <textarea id="custNote" rows="2" placeholder="काम से जुड़ा कोई संदेश लिखें..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-success" style="width:100%;">✅ रिक्वेस्ट भेजें</button>
+          <div id="reqSuccessMsg" style="display:none; margin-top:10px; padding:10px; border-radius:9px; background:#dcfce7; color:#166534; font-weight:700; font-size:0.88rem;">
+            ✔ आपकी रिक्वेस्ट सफलतापूर्वक दर्ज हो गई है!
+          </div>
+        </form>
+      </section>
+
+      <section class="card" id="contact">
+        <h2 class="card-title">📍 केंद्र का पता, समय व UPI भुगतान</h2>
+        <p style="font-size:0.9rem; margin-bottom:6px;"><strong>🏢 केंद्र:</strong> <span id="cntShopName">शिवा जन सेवा केंद्र, दौलतपुर</span></p>
+        <p style="font-size:0.9rem; margin-bottom:6px;"><strong>📌 पता:</strong> <span id="cntAddress">ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा, छत्तीसगढ़</span></p>
+        <p style="font-size:0.9rem; margin-bottom:6px;"><strong>📞 संपर्क:</strong> <a id="cntPhoneLink" href="tel:+919301034208" style="color:var(--primary); font-weight:700; text-decoration:none;">+91 9301034208</a></p>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">⏰ सोम–शनि: सुबह 9:00 से रात 8:00 | रवि: सुबह 10:00 से शाम 5:00</p>
+
+        <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:14px; text-align:center;">
+          <h3 style="font-size:0.96rem; color:#166534; margin-bottom:8px;">💳 ऑनलाइन UPI भुगतान (QR स्कैन करें)</h3>
+          <div style="background:#fff; display:inline-block; padding:8px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:8px;">
+            <img id="liveUpiQrImg" width="150" height="150" alt="UPI QR" style="display:block;" />
+          </div>
+          <div style="font-size:0.86rem; font-weight:700; margin-bottom:8px;">
+            UPI ID: <span id="dispUpiText" style="color:var(--primary);">9301034208@ybl</span>
+            <button type="button" onclick="copyUpiId()" style="margin-left:6px; padding:2px 8px; border-radius:6px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-size:0.76rem; font-weight:700;">📋 कॉपी</button>
+          </div>
+          <div style="display:flex; gap:8px; max-width:340px; margin:0 auto;">
+            <input type="number" id="custPayAmt" placeholder="राशि ₹" style="flex:1;" oninput="updateUpiQr()" />
+            <button type="button" class="btn btn-success" onclick="payViaUpi()">📲 UPI से भरें</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div id="footerTxt">© 2026 शिवा जन सेवा केंद्र एवं शिवा कोचिंग क्लासेस — ग्राम दौलतपुर, पोस्ट डांडगांव, तह. उदयपुर, जिला सरगुजा (छ.ग.)</div>
+    <div style="margin-top:10px;">
+      <a href="admin_shiva_29072001.html" style="color:#fde68a; text-decoration:none; font-size:0.82rem; border:1px solid rgba(253,230,138,0.4); padding:5px 12px; border-radius:7px;">🔐 एडमिन पैनल (Shop Login)</a>
+    </div>
+  </footer>
+
+  <div class="sticky-bar">
+    <a id="stickyCall" href="tel:+919301034208">📞 कॉल करें</a>
+    <a id="stickyWa" href="https://wa.me/919301034208" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+  </div>
+
+  <div id="printArea"></div>
+
+  <script>
+    const FIREBASE_URL = "https://shiva-csc-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    let cfg = {
+      shopName: "शिवा जन सेवा केंद्र",
+      coachingName: "शिवा कोचिंग क्लासेस",
+      cityTitle: "दौलतपुर",
+      address: "ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा, छत्तीसगढ़",
+      phone: "9301034208",
+      notice: "📢 सूचना: पीएम किसान e-KYC, नया आयुष्मान कार्ड, पैन कार्ड, जाति-आय-निवास प्रमाण पत्र, आधार निकासी एवं शिवा कोचिंग क्लासेस की सुविधा उपलब्ध है।"
+    };
+    let rateCard = [
+      { name: "जाति प्रमाण पत्र", fee: 50, note: "लोक सेवा केंद्र" },
+      { name: "निवास प्रमाण पत्र", fee: 50, note: "लोक सेवा केंद्र" },
+      { name: "आय प्रमाण पत्र", fee: 50, note: "लोक सेवा केंद्र" },
+      { name: "नया पैन कार्ड", fee: 150, note: "ई-पैन व डाक कार्ड" },
+      { name: "आयुष्मान कार्ड", fee: 30, note: "e-KYC व प्रिंट" },
+      { name: "PM-Kisan e-KYC", fee: 30, note: "फिंगरप्रिंट / OTP" }
+    ];
+    let upiId = "9301034208@ybl";
+    let publicData = {};
+    let loadedTokensCache = {};
+    let loadedStudentsCache = {};
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function todayStr() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    function hashMob(m) {
+      const str = "shiva_csc_" + String(m || "").trim();
+      let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+      for (let i = 0; i < str.length; i++) {
+        h1 ^= str.charCodeAt(i);
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= str.charCodeAt(i);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return "m_" + (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+    }
+
+    function updateShopStatusBadge(mode) {
+      const hr = new Date().getHours();
+      const day = new Date().getDay();
+      const autoOpen = (day === 0) ? (hr >= 10 && hr < 17) : (hr >= 9 && hr < 20);
+      const isOpen = mode === "open" ? true : (mode === "closed" ? false : autoOpen);
+      const el = document.getElementById("shopStatusBadge");
+      if (isOpen) {
+        el.className = "shop-pill shop-open";
+        el.textContent = "🟢 केंद्र अभी खुला है";
+      } else {
+        el.className = "shop-pill shop-closed";
+        el.textContent = "🔴 केंद्र अभी बंद है";
+      }
+    }
+
+    function renderRateCard() {
+      const el = document.getElementById("publicRateGrid");
+      if (!rateCard || rateCard.length === 0) {
+        el.innerHTML = `<div class="empty-msg">रेट लिस्ट जल्द अपडेट होगी।</div>`;
+        return;
+      }
+      el.innerHTML = rateCard.map(item => `
+        <div class="rate-item" onclick="pickCustomRate('${esc(item.name)}')">
+          <div>
+            <span class="rate-name">${esc(item.name)}</span>
+            ${item.note ? `<span class="rate-note">${esc(item.note)}</span>` : ""}
+          </div>
+          <span class="rate-price">₹${Number(item.fee || 0)}</span>
+        </div>
+      `).join("");
+    }
+
+    function pickCustomRate(name) {
+      const sel = document.getElementById("custService");
+      if (sel) {
+        const exists = [...sel.options].some(o => o.value === name);
+        if (!exists) {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          sel.appendChild(opt);
+        }
+        sel.value = name;
+      }
+      document.getElementById("request").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function applyConfigUI() {
+      const rawPhone = (cfg.phone || "9301034208").replace(/\D/g, "");
+      const waPhone = rawPhone.length === 10 ? "91" + rawPhone : rawPhone;
+      document.getElementById("hdrShopName").textContent = `${cfg.shopName}, ${cfg.cityTitle}`;
+      document.getElementById("hdrSub").textContent = `${cfg.cityTitle}, उदयपुर (सरगुजा) | मो. ${rawPhone}`;
+      document.getElementById("heroTitle").textContent = `${cfg.shopName}, ${cfg.cityTitle}`;
+      document.getElementById("heroDesc").textContent = `${cfg.address} — सभी सरकारी योजनाएँ, आधार बैंकिंग और ${cfg.coachingName || "शिवा कोचिंग क्लासेस"} एक ही छत के नीचे।`;
+      document.getElementById("tickerMarquee").textContent = cfg.notice;
+      document.getElementById("cntShopName").textContent = `${cfg.shopName}, ${cfg.cityTitle}`;
+      document.getElementById("cntAddress").textContent = cfg.address;
+      document.getElementById("cntPhoneLink").textContent = "+91 " + rawPhone;
+      document.getElementById("cntPhoneLink").href = "tel:+" + waPhone;
+      document.getElementById("stickyCall").href = "tel:+" + waPhone;
+      document.getElementById("stickyWa").href = `https://wa.me/${waPhone}?text=${encodeURIComponent("नमस्ते " + cfg.shopName + ", मुझे एक जानकारी चाहिए।")}`;
+      document.getElementById("footerTxt").textContent = `© 2026 ${cfg.shopName} एवं ${cfg.coachingName || "शिवा कोचिंग क्लासेस"} — ${cfg.address}`;
+      document.getElementById("dispUpiText").textContent = upiId;
+      updateUpiQr();
+      renderRateCard();
+    }
+
+    function updateUpiQr() {
+      const amt = parseFloat(document.getElementById("custPayAmt").value) || 0;
+      const link = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(cfg.shopName)}&cu=INR` + (amt > 0 ? `&am=${amt}` : "");
+      document.getElementById("liveUpiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(link)}`;
+    }
+    function copyUpiId() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(upiId).then(() => alert("✅ UPI ID कॉपी हो गई: " + upiId)).catch(() => prompt("UPI ID कॉपी करें:", upiId));
+      } else {
+        prompt("UPI ID कॉपी करें:", upiId);
+      }
+    }
+    function payViaUpi() {
+      const amt = parseFloat(document.getElementById("custPayAmt").value) || 0;
+      window.location.href = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(cfg.shopName)}&cu=INR` + (amt > 0 ? `&am=${amt}` : "");
+    }
+
+    function pickService(svc) {
+      const sel = document.getElementById("custService");
+      if (sel) sel.value = svc;
+      document.getElementById("request").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function loadPublicData() {
+      try {
+        const r = await fetch(FIREBASE_URL + "/public_data.json?t=" + Date.now());
+        const d = await r.json();
+        if (d) {
+          publicData = d;
+          if (d.whiteLabelCfg) cfg = { ...cfg, ...d.whiteLabelCfg };
+          if (d.shopUpiId) upiId = d.shopUpiId;
+          if (Array.isArray(d.rateCard) && d.rateCard.length > 0) rateCard = d.rateCard;
+          updateShopStatusBadge(d.shopStatus || "auto");
+          renderPublicNotices(d.coachingNotices || []);
+        }
+      } catch (e) {
+        updateShopStatusBadge("auto");
+      }
+      applyConfigUI();
+
+      const urlTk = new URLSearchParams(window.location.search).get("token");
+      if (urlTk) {
+        document.getElementById("publicTokenInput").value = urlTk.trim();
+        searchPublicToken();
+      }
+    }
+
+    async function searchPublicToken() {
+      const q = document.getElementById("publicTokenInput").value.trim();
+      const box = document.getElementById("publicTokenResult");
+      if (!q) {
+        box.innerHTML = `<div class="empty-msg">कृपया 6-अंकों का टोकन नंबर या 10-अंकों का मोबाइल नंबर डालें।</div>`;
+        return;
+      }
+      box.innerHTML = `<div class="empty-msg">⏳ जानकारी खोजी जा रही है...</div>`;
+
+      let foundList = [];
+      try {
+        if (/^\d{10}$/.test(q) && publicData.tokenIndex) {
+          const tokensArr = publicData.tokenIndex[hashMob(q)] || publicData.tokenIndex[q] || [];
+          if (Array.isArray(tokensArr) && tokensArr.length > 0) {
+            const fetches = tokensArr.map(tk =>
+              fetch(`${FIREBASE_URL}/public_tokens/${encodeURIComponent(tk)}.json?t=${Date.now()}`).then(r => r.json()).then(d => d ? ({ token: tk, ...d }) : null)
+            );
+            foundList = (await Promise.all(fetches)).filter(Boolean);
+          }
+        } else {
+          const r = await fetch(`${FIREBASE_URL}/public_tokens/${encodeURIComponent(q)}.json?t=${Date.now()}`);
+          const d = await r.json();
+          if (d && d.status) foundList = [{ token: q, ...d }];
+        }
+      } catch (e) {
+        box.innerHTML = `<div class="empty-msg" style="color:var(--danger);">❌ इंटरनेट कनेक्शन जांचें और दोबारा प्रयास करें।</div>`;
+        return;
+      }
+
+      if (foundList.length === 0) {
+        box.innerHTML = `<div class="empty-msg">🔍 "${esc(q)}" से जुड़ा कोई आवेदन नहीं मिला। कृपया सही टोकन/मोबाइल नंबर जांचें।</div>`;
+        return;
+      }
+
+      box.innerHTML = foundList.map(t => {
+        loadedTokensCache[t.token] = t;
+        const stStr = String(t.status || "");
+        const stage = t.stage || (stStr.includes("तैयार") ? "ready" : (stStr.includes("प्रक्रिया") ? "processing" : "registered"));
+        const s1 = "step done";
+        const s2 = stage === "processing" ? "step curr" : (stage === "ready" ? "step done" : "step");
+        const s3 = stage === "ready" ? "step done" : "step";
+
+        const due = Number(t.dueAmount || 0);
+        const paid = Number(t.paidAmount || 0);
+        const feePill = due > 0
+          ? `<span class="pill p-red">बकाया ₹${due}</span>`
+          : (paid > 0 ? `<span class="pill p-green">शुल्क जमा ✅ (₹${paid})</span>` : `<span class="pill p-blue">${esc(stStr)}</span>`);
+
+        return `
+          <div class="result-box">
+            <div class="result-top">
+              <div><span class="pill p-blue">टोकन #${esc(t.token)}</span> <strong style="margin-left:6px;">${esc(t.work)}</strong></div>
+              <div>${feePill}</div>
+            </div>
+            <div class="stepper">
+              <div class="${s1}">1. आवेदन दर्ज ✅</div>
+              <div class="${s2}">2. प्रक्रिया में ⏳</div>
+              <div class="${s3}">3. प्रमाण पत्र तैयार 🎉</div>
+            </div>
+            <div class="info-grid">
+              <div class="info-cell"><span>आवेदक</span><strong>${esc(t.fullName || t.name)}</strong></div>
+              <div class="info-cell"><span>वर्तमान स्थिति</span><strong>${esc(stStr)}</strong></div>
+              <div class="info-cell"><span>दिनांक</span><strong>${esc(t.dateStr || "-")}</strong></div>
+              <div class="info-cell"><span>शुल्क (कुल / जमा / बकाया)</span><strong>₹${Number(t.totalFee||0)} / ₹${paid} / ₹${due}</strong></div>
+            </div>
+            ${t.remark ? `<div style="background:#fff; padding:9px 11px; border-radius:8px; border-left:3px solid var(--primary); font-size:0.86rem; margin-bottom:10px;">💬 <strong>रिमार्क:</strong> ${esc(t.remark)}</div>` : ""}
+            <button type="button" class="btn btn-outline" onclick="printPublicToken('${esc(t.token)}')">🖨️ रसीद प्रिंट / PDF सेव करें</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function printPublicToken(token) {
+      const t = loadedTokensCache[token];
+      if (!t) return;
+      const trackUrl = `https://shivajansevakendra.github.io/?token=${t.token}`;
+      const trackQr = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(trackUrl)}`;
+      const due = Number(t.dueAmount || 0);
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(cfg.shopName)}&am=${due}&cu=INR`;
+      const payQr = due > 0 ? `<div class="print-qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(upiUrl)}" width="100" height="100" /><br><strong>बकाया ₹${due} UPI से भरें</strong></div>` : "";
+
+      document.getElementById("printArea").innerHTML = `
+        <div class="print-box">
+          <div class="print-head">
+            <h2>${esc(cfg.shopName)}, ${esc(cfg.cityTitle)}</h2>
+            <p>${esc(cfg.address)}</p>
+            <p>मो. ${esc(cfg.phone)} | UPI: ${esc(upiId)}</p>
+            <h3 style="margin-top:6px;">आवेदन टोकन रसीद</h3>
+          </div>
+          <table class="print-table">
+            <tr><th>टोकन नंबर</th><td><strong>#${esc(t.token)}</strong></td></tr>
+            <tr><th>दिनांक</th><td>${esc(t.dateStr || todayStr())}</td></tr>
+            <tr><th>आवेदक</th><td>${esc(t.fullName || t.name)}</td></tr>
+            <tr><th>सेवा</th><td>${esc(t.work)}</td></tr>
+            <tr><th>स्थिति</th><td>${esc(t.status)}</td></tr>
+            <tr><th>कुल / जमा / बकाया</th><td>₹${Number(t.totalFee||0)} / ₹${Number(t.paidAmount||0)} / <strong>₹${due}</strong></td></tr>
+            ${t.remark ? `<tr><th>रिमार्क</th><td>${esc(t.remark)}</td></tr>` : ""}
+          </table>
+          <div class="print-qrs">
+            <div class="print-qr-box"><img src="${trackQr}" width="100" height="100" /><br><strong>लाइव स्टेटस स्कैन करें</strong></div>
+            ${payQr}
+          </div>
+          <div class="print-foot">लाइव स्टेटस: ${trackUrl}</div>
+        </div>
+      `;
+      setTimeout(() => window.print(), 350);
+    }
+
+    function searchCoachingPortal() {
+      const mob = document.getElementById("coachMobileInput").value.trim();
+      const box = document.getElementById("coachPortalResult");
+      if (!/^\d{10}$/.test(mob)) {
+        box.innerHTML = `<div class="empty-msg">कृपया अभिभावक का सही 10-अंकों का मोबाइल नंबर डालें।</div>`;
+        return;
+      }
+      const map = publicData.coachingByMobile || {};
+      const list = map[hashMob(mob)] || map[mob] || [];
+      if (list.length === 0) {
+        box.innerHTML = `<div class="empty-msg">इस मोबाइल नंबर (${esc(mob)}) से कोई छात्र पंजीकृत नहीं मिला।</div>`;
+        return;
+      }
+
+      const today = todayStr();
+      const notices = publicData.coachingNotices || [];
+      box.innerHTML = list.map((s, i) => {
+        const key = mob + "_" + i;
+        loadedStudentsCache[key] = { ...s, mobile: mob };
+        let attBadge = `<span class="pill p-amber">आज की हाजिरी दर्ज नहीं ⏳</span>`;
+        if (s.attendanceDate === today) {
+          if (s.attendanceToday === "present") attBadge = `<span class="pill p-green">Present ✅ (आज उपस्थित)</span>`;
+          else if (s.attendanceToday === "absent") attBadge = `<span class="pill p-red">Absent ❌ (आज अनुपस्थित)</span>`;
+        }
+        const feeBadge = s.feeStatus === "paid"
+          ? `<span class="pill p-green">फीस जमा ✅ (₹${Number(s.monthlyFee||0)})</span>`
+          : `<span class="pill p-red">फीस बकाया ⏳ (₹${Number(s.monthlyFee||0)})</span>`;
+        const testTxt = s.latestTest && s.latestTest.testName
+          ? `${esc(s.latestTest.testName)}: <strong>${esc(s.latestTest.marks)}/${esc(s.latestTest.total)}</strong> (${esc(s.latestTest.date || "")})`
+          : "अभी टेस्ट अंक दर्ज नहीं";
+        const batchHw = notices.filter(n => n.batch === "सभी बैच" || n.batch === s.batch);
+
+        return `
+          <div class="result-box" style="background:#f0fdfa; border-color:#99f6e4;">
+            <div class="result-top">
+              <div><strong style="color:var(--coaching); font-size:1.05rem;">🎓 ${esc(s.name)}</strong> (${esc(s.batch)})</div>
+              <div>${attBadge}</div>
+            </div>
+            <div class="info-grid">
+              <div class="info-cell"><span>अभिभावक</span><strong>${esc(s.parentName || "-")}</strong></div>
+              <div class="info-cell"><span>मासिक फीस</span><div>${feeBadge}</div></div>
+              <div class="info-cell"><span>ताज़ा टेस्ट परिणाम</span><div>${testTxt}</div></div>
+              <div class="info-cell"><span>अंतिम जमा दिनांक</span><strong>${esc(s.lastFeePaidDate || "-")}</strong></div>
+            </div>
+            ${batchHw.length ? `<div style="background:#fff; padding:9px 11px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.84rem; margin-bottom:10px;"><strong>📝 होमवर्क:</strong> ${esc(batchHw[0].title)} — ${esc(batchHw[0].content)}</div>` : ""}
+            <button type="button" class="btn btn-outline" onclick="printCoachingReport('${esc(key)}')">🖨️ छात्र रिपोर्ट / फीस रसीद प्रिंट करें</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function printCoachingReport(key) {
+      const s = loadedStudentsCache[key];
+      if (!s) return;
+      const today = todayStr();
+      const att = s.attendanceDate === today ? (s.attendanceToday === "present" ? "Present ✅" : "Absent ❌") : "दर्ज नहीं";
+      const test = s.latestTest?.testName ? `${s.latestTest.testName}: ${s.latestTest.marks}/${s.latestTest.total}` : "-";
+      const feeDue = s.feeStatus !== "paid";
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(cfg.coachingName || cfg.shopName)}&am=${s.monthlyFee}&cu=INR`;
+      const payQr = feeDue ? `<div class="print-qrs"><div class="print-qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(upiUrl)}" width="100" height="100" /><br><strong>फीस ₹${s.monthlyFee} UPI से जमा करें</strong></div></div>` : "";
+
+      document.getElementById("printArea").innerHTML = `
+        <div class="print-box">
+          <div class="print-head">
+            <h2>${esc(cfg.coachingName || "शिवा कोचिंग क्लासेस")}, ${esc(cfg.cityTitle)}</h2>
+            <p>${esc(cfg.address)} | मो. ${esc(cfg.phone)}</p>
+            <h3 style="margin-top:6px;">छात्र प्रगति रिपोर्ट व फीस रसीद</h3>
+          </div>
+          <table class="print-table">
+            <tr><th>छात्र का नाम</th><td><strong>${esc(s.name)}</strong></td></tr>
+            <tr><th>अभिभावक</th><td>${esc(s.parentName || "-")} (${esc(s.mobile)})</td></tr>
+            <tr><th>बैच</th><td>${esc(s.batch)}</td></tr>
+            <tr><th>मासिक फीस</th><td>₹${s.monthlyFee} — <strong>${s.feeStatus === "paid" ? "जमा ✅" : "बकाया ⏳"}</strong> (${esc(s.lastFeePaidDate || "-")})</td></tr>
+            <tr><th>आज की उपस्थिति (${today})</th><td>${att}</td></tr>
+            <tr><th>ताज़ा टेस्ट परिणाम</th><td>${esc(test)}</td></tr>
+          </table>
+          ${payQr}
+          <div class="print-foot">UPI भुगतान: ${esc(upiId)} | प्रिंट दिनांक: ${today}</div>
+        </div>
+      `;
+      setTimeout(() => window.print(), 350);
+    }
+
+    function renderPublicNotices(notices) {
+      const el = document.getElementById("publicHomeworkList");
+      if (!notices || notices.length === 0) {
+        el.innerHTML = `<div class="empty-msg">अभी कोई नया होमवर्क नोटिस नहीं है।</div>`;
+        return;
+      }
+      el.innerHTML = notices.slice(0, 5).map(n => `
+        <div class="hw-box">
+          <div style="font-size:0.76rem; color:var(--coaching); font-weight:700;">📌 बैच: ${esc(n.batch)} | ${esc(n.dateStr || "")}</div>
+          <h4>${esc(n.title)}</h4>
+          <p>${esc(n.content)}</p>
+        </div>
+      `).join("");
+    }
+
+    async function submitPublicRequest(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const mobile = document.getElementById("custMobile").value.trim();
+      const village = document.getElementById("custVillage").value.trim();
+      const service = document.getElementById("custService").value;
+      const note = document.getElementById("custNote").value.trim();
+
+      const payload = {
+        name, mobile, village, service, note,
+        time: new Date().toLocaleString("hi-IN")
+      };
+
+      try {
+        await fetch(FIREBASE_URL + "/online_requests.json", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {}
+
+      e.target.reset();
+      const msgBox = document.getElementById("reqSuccessMsg");
+      msgBox.style.display = "block";
+      setTimeout(() => { msgBox.style.display = "none"; }, 5000);
+
+      const rawPhone = (cfg.phone || "9301034208").replace(/\D/g, "");
+      const waNum = rawPhone.length === 10 ? "91" + rawPhone : rawPhone;
+      const waText = `🕉 *${cfg.shopName} - नई ऑनलाइन रिक्वेस्ट*\n\n👤 नाम: ${name}\n📞 मोबाइल: ${mobile}\n🏡 गाँव: ${village}\n📋 सेवा: ${service}\n📝 नोट: ${note || "कोई नहीं"}`;
+      setTimeout(() => window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`, "_blank"), 300);
+    }
+
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+    document.getElementById("pwaInstallBtn").addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert("📲 ऐप इंस्टॉल करने के लिए ब्राउज़र के ऊपर (⋮) मेनू में जाकर 'Install app' या 'Add to Home screen' चुनें।");
+      }
+    });
+
+    document.getElementById("publicTokenInput").addEventListener("keydown", e => { if (e.key === "Enter") searchPublicToken(); });
+    document.getElementById("coachMobileInput").addEventListener("keydown", e => { if (e.key === "Enter") searchCoachingPortal(); });
+
+    loadPublicData();
+  </script>
 </body>
 </html>
