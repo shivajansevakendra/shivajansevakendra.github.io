@@ -28,7 +28,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Admin panel and API/JSON requests always go to network
   if (url.pathname.includes("admin_shiva") || url.pathname.endsWith(".json")) {
     return;
   }
@@ -42,6 +41,13 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req))
+      .catch(async () => {
+        const cached = await caches.match(req);
+        if (cached) return cached;
+        if (req.mode === "navigate") {
+          return (await caches.match("./index.html")) || Response.error();
+        }
+        return Response.error();
+      })
   );
 });
