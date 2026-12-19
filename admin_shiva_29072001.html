@@ -196,6 +196,7 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-sm { padding: 5px 9px; min-height: 32px; font-size: 0.78rem; border-radius: 7px; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-coaching { background: var(--coaching); color: #fff; }
@@ -323,8 +324,8 @@
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(3px);
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -343,6 +344,126 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+
+    /* ===== NEW: Multi-step YONO Security Gate & Cloud Login Styles ===== */
+    .sec-step { display: none; }
+    .sec-step.active { display: block; }
+    .sec-brand-bar {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb 60%, #7c3aed);
+      color: #fff;
+      margin: -20px -20px 16px -20px;
+      padding: 18px 20px 16px;
+      border-radius: 16px 16px 0 0;
+      text-align: center;
+    }
+    .sec-brand-bar img {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255,255,255,0.85);
+      background: #fff;
+      margin-bottom: 6px;
+      object-fit: cover;
+    }
+    .sec-step-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .dev-info-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: #334155;
+      margin-bottom: 12px;
+      text-align: left;
+      line-height: 1.45;
+    }
+    .yono-pin-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .yono-digit {
+      width: 44px;
+      height: 48px;
+      min-height: 48px;
+      padding: 0;
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      transition: 0.15s;
+    }
+    .yono-digit:focus {
+      border-color: #4f46e5;
+      background: #eef2ff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    @media (max-width: 400px) {
+      .yono-digit { width: 38px; height: 44px; min-height: 44px; font-size: 1.25rem; }
+      .yono-pin-row { gap: 5px; }
+    }
+    .sec-alert {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: left;
+      display: none;
+    }
+    .cloud-lock-card {
+      max-width: 500px;
+      margin: 26px auto;
+      background: #fff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.10);
+    }
+    .cloud-lock-head {
+      background: linear-gradient(135deg, #0f172a, #1e40af);
+      color: #fff;
+      padding: 18px 20px;
+      text-align: center;
+    }
+    .cloud-lock-body { padding: 20px; }
+    .sessions-card {
+      border: 1.5px solid #bfdbfe;
+      background: #f8fbff;
+    }
+    .session-row {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 7px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .session-row.is-this-pc {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
 
     .sec-box {
       background: #f8fafc;
@@ -392,22 +513,93 @@
 </head>
 <body>
 
+  <!-- ===== STEP 1 & STEP 2: Multi-Step Security Gate (PC Register -> YONO 6-Digit PIN) ===== -->
   <div id="pinScreen" class="overlay show">
-    <div class="modal-box" style="max-width:380px; text-align:center;">
-      <img src="admin_logo.png" alt="Admin" style="width:68px; height:68px; border-radius:50%; margin-bottom:8px;" onerror="this.style.display='none'" />
-      <h2 style="font-size:1.2rem; margin-bottom:4px;">🔒 सुरक्षा पिन दर्ज करें</h2>
-      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">पहली बार: जो 4-अंकों का पिन डालेंगे, वही आपका पिन बन जाएगा।</p>
-      <input type="password" id="adminPinInput" maxlength="4" inputmode="numeric" placeholder="••••" style="text-align:center; font-size:1.4rem; letter-spacing:8px; margin-bottom:12px;" />
-      <button type="button" id="unlockBtn" class="btn btn-primary" style="width:100%;" onclick="unlockAdmin()">🔓 अनलॉक करें</button>
-      <p id="pinError" style="color:var(--danger); font-size:0.84rem; margin-top:8px; font-weight:700;"></p>
+    <div class="modal-box" style="max-width:420px; text-align:center; overflow:hidden;">
+      <div class="sec-brand-bar">
+        <img src="admin_logo.png" alt="Admin" onerror="this.style.display='none'" />
+        <div id="secStepBadge" class="sec-step-badge">सुरक्षा गेट • शिवा जन सेवा केंद्र</div>
+        <h2 id="secMainTitle" style="font-size:1.15rem; font-weight:800;">🔒 एडमिन सुरक्षा सत्यापन</h2>
+      </div>
+
+      <div id="secBannerMsg" class="sec-alert"></div>
+
+      <!-- STEP 1: PC Register Verification (admin_security/pcAuth) -->
+      <div id="secStep1" class="sec-step">
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:12px;">
+          इस नए PC / ब्राउज़र को रजिस्टर करने के लिए <strong>PC रजिस्टर Email ID और Password</strong> दर्ज करें।
+        </p>
+        <form onsubmit="registerThisPC(event)" style="text-align:left;">
+          <div style="margin-bottom:9px;">
+            <label for="pcRegEmail">PC रजिस्टर Email ID</label>
+            <input type="email" id="pcRegEmail" placeholder="shiva.csc3@gmail.com" autocomplete="username" required />
+          </div>
+          <div style="margin-bottom:12px;">
+            <label for="pcRegPass">PC रजिस्टर Password</label>
+            <input type="password" id="pcRegPass" placeholder="पासवर्ड दर्ज करें" autocomplete="current-password" required />
+          </div>
+          <button type="submit" id="pcRegBtn" class="btn btn-primary" style="width:100%;">✅ PC रजिस्टर व सत्यापित करें</button>
+        </form>
+        <p id="pcRegErr" style="color:var(--danger); font-size:0.82rem; margin-top:9px; font-weight:700;"></p>
+        <p style="font-size:0.74rem; color:var(--muted); margin-top:10px;">
+          सफल सत्यापन पर इस ब्राउज़र की यूनिक Device ID, डिवाइस का नाम व समय सुरक्षित रूप से सेव हो जाएंगे।
+        </p>
+      </div>
+
+      <!-- STEP 2A: First-time YONO 6-digit PIN setup & confirm -->
+      <div id="secStep2Setup" class="sec-step">
+        <div id="setupDevInfo" class="dev-info-chip"></div>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:6px;">
+          <strong>YONO स्टाइल सुरक्षा:</strong> इस PC के लिए अपना नया <strong>6-अंकों का PIN</strong> सेट करें और कन्फर्म करें।
+        </p>
+        <label style="text-align:center; color:#1e3a8a;">नया 6-अंकों का PIN</label>
+        <div id="yonoSetupDigits" class="yono-pin-row">
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+        </div>
+        <label style="text-align:center; color:#1e3a8a;">PIN की पुष्टि करें (Confirm PIN)</label>
+        <div id="yonoConfirmDigits" class="yono-pin-row">
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+        </div>
+        <button type="button" id="yonoSetupBtn" class="btn btn-primary" style="width:100%;" onclick="saveYonoPinSetup()">🔐 6-अंकों का PIN सेव करें व आगे बढ़ें</button>
+        <p id="yonoSetupErr" style="color:var(--danger); font-size:0.82rem; margin-top:8px; font-weight:700;"></p>
+        <p style="font-size:0.73rem; color:var(--muted); margin-top:8px;">आपका PIN SHA-256 एन्क्रिप्टेड रूप में सुरक्षित रहेगा।</p>
+      </div>
+
+      <!-- STEP 2B: Returning PC YONO 6-digit PIN login -->
+      <div id="secStep2Login" class="sec-step">
+        <div id="loginDevInfo" class="dev-info-chip"></div>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:6px;">एडमिन पेज खोलने के लिए अपना <strong>6-अंकों का YONO PIN</strong> दर्ज करें।</p>
+        <div id="yonoLoginDigits" class="yono-pin-row">
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+          <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
+        </div>
+        <button type="button" id="yonoLoginBtn" class="btn btn-primary" style="width:100%;" onclick="unlockAdmin()">🔓 अनलॉक करें</button>
+        <p id="yonoLoginErr" style="color:var(--danger); font-size:0.82rem; margin-top:8px; font-weight:700;"></p>
+        <button type="button" class="btn btn-sm btn-outline" style="margin-top:10px;" onclick="confirmManualDeviceReset()">🔄 यह PC अनरजिस्टर / रीसेट करें</button>
+      </div>
     </div>
   </div>
 
+  <!-- Sensitive action 6-digit PIN confirm modal -->
   <div id="pinConfirmModal" class="overlay" style="z-index:260;">
     <div class="modal-box" style="max-width:360px; text-align:center;">
-      <h3 style="margin-bottom:6px;">🔐 Admin PIN ज़रूरी है</h3>
-      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">यह बदलाव करने के लिए अपना 4-अंकों का Admin PIN डालें।</p>
-      <input type="password" id="pinConfirmInput" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off" style="text-align:center; font-size:1.4rem; letter-spacing:8px; margin-bottom:12px;" />
+      <h3 style="margin-bottom:6px;">🔐 6-अंकों का YONO PIN ज़रूरी है</h3>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">यह बदलाव करने के लिए अपना 6-अंकों का सुरक्षा PIN डालें।</p>
+      <input type="password" id="pinConfirmInput" maxlength="6" inputmode="numeric" placeholder="••••••" autocomplete="off" style="text-align:center; font-size:1.35rem; letter-spacing:8px; margin-bottom:12px;" />
       <div style="display:flex; gap:8px;">
         <button type="button" class="btn btn-outline" style="flex:1;" onclick="cancelPinConfirm()">रद्द करें</button>
         <button type="button" class="btn btn-primary" style="flex:1;" onclick="submitPinConfirm()">✅ पुष्टि करें</button>
@@ -427,7 +619,7 @@
         <h4>☁️ क्लाउड लॉगिन व सुरक्षित वॉल्ट</h4>
         <p id="cloudModalStatus" style="font-size:0.8rem; font-weight:700; margin-bottom:8px;"></p>
         <div class="form-grid">
-          <input type="email" id="cloudEmail" placeholder="Admin email" autocomplete="username" />
+          <input type="email" id="cloudEmail" placeholder="shiva.csc3@gmail.com" autocomplete="username" />
           <input type="password" id="cloudPass" placeholder="Password" autocomplete="current-password" />
         </div>
         <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:8px;">
@@ -486,8 +678,8 @@
             </select>
           </div>
           <div>
-            <label>नया 4-अंकों का Admin PIN (बदलने हेतु)</label>
-            <input type="password" id="newPinInput" maxlength="4" inputmode="numeric" placeholder="नया 4-अंकों का पिन" />
+            <label>नया 6-अंकों का YONO PIN (बदलने हेतु)</label>
+            <input type="password" id="newPinInput" maxlength="6" inputmode="numeric" placeholder="नया 6-अंकों का पिन" />
           </div>
         </div>
       </div>
@@ -576,7 +768,7 @@
       <div class="header-left">
         <img src="admin_logo.png" alt="Admin" onerror="this.style.display='none'" />
         <h1>🔒 एडमिन हिसाब - <span id="hdrShortName">शिवा CSC</span></h1>
-        <span id="cloudPill" class="cloud-pill cp-off" onclick="openSettings()">🔴 ऑफ़लाइन (लॉगिन करने के लिए क्लिक करें)</span>
+        <span id="cloudPill" class="cloud-pill cp-off" onclick="openSettings()">🔴 क्लाउड लॉक है</span>
       </div>
       <div class="header-right">
         <a href="index.html" class="h-btn h-btn-dark">← मुख्य वेबसाइट</a>
@@ -588,297 +780,347 @@
   </header>
 
   <main class="container">
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">💵 कैश (Cash)</div>
-        <div class="stat-val" id="dispCash">₹ 0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">🌐 पोर्टल (Portal)</div>
-        <div class="stat-val" id="dispPortal" style="color:#0284c7;">₹ 0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">📈 कमाई</div>
-        <div class="stat-val" id="dispKamai" style="color:var(--success);">₹ 0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">⏳ उधार</div>
-        <div class="stat-val" id="dispUdhaar" style="color:var(--danger);">₹ 0</div>
-      </div>
-    </section>
 
-    <nav class="tabs-bar">
-      <button type="button" class="tab-btn active" onclick="switchTab('tabDesk', this)">🎫 कस्टमर डेस्क</button>
-      <button type="button" class="tab-btn" onclick="switchTab('tabChat', this)">💬 लाइव चैट <span id="chatUnreadBadge" class="badge-cnt">0</span></button>
-      <button type="button" class="tab-btn" onclick="switchTab('tabBank', this)">💳 कैश व बैंक</button>
-      <button type="button" class="tab-btn" onclick="switchTab('tabUdhar', this)">📒 उधार खाता</button>
-      <button type="button" class="tab-btn coach-tab" onclick="switchTab('tabCoaching', this)">🎓 कोचिंग क्लासेस</button>
-      <button type="button" class="tab-btn" onclick="switchTab('tabClosing', this)">📊 गल्ला व क्लोजिंग</button>
-    </nav>
-
-    <section id="tabDesk" class="tab-pane active">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">🎫 ग्राहक आवेदन टोकन व रिमार्क्स मैनेजर</div>
-          <div id="dynamicPresets" class="presets"></div>
-          <form onsubmit="createToken(event)">
-            <div class="form-grid">
-              <div><label>ग्राहक का नाम *</label><input type="text" id="tkCustName" list="dlNames" required placeholder="ग्राहक का नाम" /></div>
-              <div><label>मोबाइल (10 अंक) *</label><input type="tel" id="tkMobile" list="dlMobiles" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="10-अंकों का नंबर" oninput="this.value=this.value.replace(/\D/g,''); autoFillByMobile();" /></div>
-            </div>
-            <datalist id="dlNames"></datalist>
-            <datalist id="dlMobiles"></datalist>
-
-            <div class="form-grid">
-              <div><label>काम / सेवा *</label><input type="text" id="tkWork" required placeholder="जैसे: पैन कार्ड, जाति प्रमाण" /></div>
-              <div>
-                <label>स्थिति</label>
-                <select id="tkStatus">
-                  <option value="आवेदन दर्ज ✅">1. आवेदन दर्ज ✅</option>
-                  <option value="⏳ प्रक्रिया में है (Processing)">2. प्रक्रिया में है ⏳</option>
-                  <option value="✅ बनकर तैयार है, दुकान से ले जाएं">3. बनकर तैयार है 🎉</option>
-                  <option value="📄 कागजात अधूरे हैं, केंद्र पर मिलें">📄 कागजात अधूरे हैं</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-grid">
-              <div><label>कुल शुल्क ₹</label><input type="number" id="tkTotal" min="0" value="50" oninput="calcTokenDue()" /></div>
-              <div><label>नकद जमा ₹</label><input type="number" id="tkPaid" min="0" value="50" oninput="calcTokenDue()" /></div>
-              <div><label>बकाया (उधार) ₹</label><input type="number" id="tkDue" min="0" value="0" /></div>
-            </div>
-            <div style="margin-bottom:10px;"><label>रिमार्क / संदेश</label><input type="text" id="tkRemark" placeholder="जैसे: रसीद नं. या जरूरी कागज" /></div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">➕ नया टोकन बनाएं और WhatsApp भेजें</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-title">📩 ग्राहकों की ऑनलाइन रिक्वेस्ट (<span id="reqCount">0</span>)</div>
-          <div id="adminReqList"><div class="empty">कोई नई रिक्वेस्ट नहीं है।</div></div>
-        </div>
+    <!-- ===== STEP 3: Cloud Login Box inside Admin Page (Firebase Authentication) ===== -->
+    <section id="cloudLoginBox" class="cloud-lock-card">
+      <div class="cloud-lock-head">
+        <div class="sec-step-badge" style="margin-bottom:6px;">स्टेप 3 • क्लाउड सुरक्षा लॉक</div>
+        <h2 style="font-size:1.2rem; font-weight:800;">☁️ Cloud Login आवश्यक है</h2>
+        <p style="font-size:0.82rem; opacity:0.9; margin-top:4px;">अंदर का सारा क्लाउड डेटा और लाइव सेशन लिस्ट लॉक हैं।</p>
       </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>📋 लाइव टोकन लिस्ट <span id="agingSummaryBadge"></span></span>
-          <input type="text" id="tokenSearch" placeholder="टोकन, नाम या मोबाइल से खोजें..." style="max-width:250px;" oninput="renderTokens()" />
-        </div>
-        <div id="adminTkList"><div class="empty">अभी कोई टोकन जारी नहीं किया गया है।</div></div>
-      </div>
-
-      <div class="card" style="border-top: 3px solid var(--success);">
-        <div class="card-title">💰 सेवा शुल्क रेट लिस्ट मैनेजर (पब्लिक वेबसाइट व 1-क्लिक प्रीसेट में दिखेगा)</div>
-        <form onsubmit="addRateItem(event)" class="form-grid" style="background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
-          <input type="text" id="rcName" required placeholder="सेवा का नाम (जैसे: पासपोर्ट फोटो) *" />
-          <input type="number" id="rcFee" min="0" required placeholder="शुल्क ₹ *" />
-          <input type="text" id="rcNote" placeholder="विवरण (जैसे: 8 कॉपी / e-District)" />
-          <button type="submit" class="btn btn-success">+ रेट जोड़ें</button>
-        </form>
-        <div id="adminRateList"></div>
-      </div>
-    </section>
-
-    <section id="tabChat" class="tab-pane">
-      <div class="card">
-        <div class="card-title">
-          <span>💬 ग्राहक लाइव चैट इनबॉक्स (वेबसाइट से सीधे बात करें)</span>
-          <button type="button" class="btn btn-sm btn-outline" onclick="fetchLiveChats(true)">🔄 रिफ्रेश करें</button>
-        </div>
-        <div id="chatCloudNotice"></div>
-        <div class="chat-layout">
-          <div id="chatThreadsList" class="chat-threads">
-            <div class="empty">अभी कोई लाइव चैट नहीं है।</div>
+      <div class="cloud-lock-body">
+        <div id="gateDevInfo" class="dev-info-chip"></div>
+        <form onsubmit="doCloudLoginFromGate(event)">
+          <div style="margin-bottom:10px;">
+            <label for="gateCloudEmail">Firebase Authentication Email</label>
+            <input type="email" id="gateCloudEmail" value="shiva.csc3@gmail.com" placeholder="shiva.csc3@gmail.com" autocomplete="username" required />
           </div>
-          <div class="chat-window">
-            <div id="chatWinHead" class="chat-win-head">
-              <strong>👈 बाईं ओर से कोई चैट चुनें</strong>
-            </div>
-            <div id="chatWinMsgs" class="chat-win-msgs">
-              <div class="empty" style="margin:auto;">ग्राहक के संदेश देखने और जवाब देने के लिए किसी चैट पर क्लिक करें।</div>
-            </div>
-            <form id="adminChatReplyForm" class="chat-reply-bar" onsubmit="sendAdminChatReply(event)" style="display:none;">
-              <input type="text" id="adminChatReplyInput" placeholder="ग्राहक को जवाब लिखें..." autocomplete="off" />
-              <button type="submit" class="btn btn-primary">भेजें ➤</button>
+          <div style="margin-bottom:12px;">
+            <label for="gateCloudPass">Firebase Password</label>
+            <input type="password" id="gateCloudPass" placeholder="पासवर्ड दर्ज करें" autocomplete="current-password" required />
+          </div>
+          <button type="submit" id="gateCloudBtn" class="btn btn-primary" style="width:100%;">🔑 Cloud Login करें व डेटा अनलॉक करें</button>
+        </form>
+        <p id="gateCloudErr" style="color:var(--danger); font-size:0.82rem; margin-top:10px; font-weight:700; text-align:center;"></p>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">
+          <button type="button" class="btn btn-sm btn-warning" onclick="sendGateResetEmail()">📧 पासवर्ड रीसेट भेजें</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="lockAdmin()">🔒 PIN स्क्रीन पर वापस जाएं</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Protected Admin Dashboard Content (Unlocked ONLY after Firebase Auth) ===== -->
+    <div id="cloudProtectedContent" style="display:none;">
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">💵 कैश (Cash)</div>
+          <div class="stat-val" id="dispCash">₹ 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">🌐 पोर्टल (Portal)</div>
+          <div class="stat-val" id="dispPortal" style="color:#0284c7;">₹ 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">📈 कमाई</div>
+          <div class="stat-val" id="dispKamai" style="color:var(--success);">₹ 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">⏳ उधार</div>
+          <div class="stat-val" id="dispUdhaar" style="color:var(--danger);">₹ 0</div>
+        </div>
+      </section>
+
+      <!-- ===== STEP 4: Live Active Sessions Manager (Realtime Database: admin_sessions/{deviceId}) ===== -->
+      <section id="activeSessionsCard" class="card sessions-card">
+        <div class="card-title" style="margin-bottom:8px;">
+          <span>
+            🖥️ लाइव Active Sessions
+            <span id="sessionCountBadge" class="pill p-blue" style="margin-left:4px;">0 डिवाइस</span>
+            <span id="sessionStreamStatus" class="pill p-green" style="margin-left:4px; font-size:0.7rem;">● लाइव</span>
+          </span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="fetchActiveSessions()">🔄 रिफ्रेश</button>
+            <button type="button" id="sessionToggleBtn" class="btn btn-sm btn-outline" onclick="toggleSessionsPanel()">▲ छुपाएं</button>
+          </div>
+        </div>
+        <div id="activeSessionsBody">
+          <div id="activeSessionsList"><div class="empty">लाइव डिवाइस सेशन लोड हो रहे हैं...</div></div>
+        </div>
+      </section>
+
+      <nav class="tabs-bar">
+        <button type="button" class="tab-btn active" onclick="switchTab('tabDesk', this)">🎫 कस्टमर डेस्क</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tabChat', this)">💬 लाइव चैट <span id="chatUnreadBadge" class="badge-cnt">0</span></button>
+        <button type="button" class="tab-btn" onclick="switchTab('tabBank', this)">💳 कैश व बैंक</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tabUdhar', this)">📒 उधार खाता</button>
+        <button type="button" class="tab-btn coach-tab" onclick="switchTab('tabCoaching', this)">🎓 कोचिंग क्लासेस</button>
+        <button type="button" class="tab-btn" onclick="switchTab('tabClosing', this)">📊 गल्ला व क्लोजिंग</button>
+      </nav>
+
+      <section id="tabDesk" class="tab-pane active">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🎫 ग्राहक आवेदन टोकन व रिमार्क्स मैनेजर</div>
+            <div id="dynamicPresets" class="presets"></div>
+            <form onsubmit="createToken(event)">
+              <div class="form-grid">
+                <div><label>ग्राहक का नाम *</label><input type="text" id="tkCustName" list="dlNames" required placeholder="ग्राहक का नाम" /></div>
+                <div><label>मोबाइल (10 अंक) *</label><input type="tel" id="tkMobile" list="dlMobiles" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="10-अंकों का नंबर" oninput="this.value=this.value.replace(/\D/g,''); autoFillByMobile();" /></div>
+              </div>
+              <datalist id="dlNames"></datalist>
+              <datalist id="dlMobiles"></datalist>
+
+              <div class="form-grid">
+                <div><label>काम / सेवा *</label><input type="text" id="tkWork" required placeholder="जैसे: पैन कार्ड, जाति प्रमाण" /></div>
+                <div>
+                  <label>स्थिति</label>
+                  <select id="tkStatus">
+                    <option value="आवेदन दर्ज ✅">1. आवेदन दर्ज ✅</option>
+                    <option value="⏳ प्रक्रिया में है (Processing)">2. प्रक्रिया में है ⏳</option>
+                    <option value="✅ बनकर तैयार है, दुकान से ले जाएं">3. बनकर तैयार है 🎉</option>
+                    <option value="📄 कागजात अधूरे हैं, केंद्र पर मिलें">📄 कागजात अधूरे हैं</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div><label>कुल शुल्क ₹</label><input type="number" id="tkTotal" min="0" value="50" oninput="calcTokenDue()" /></div>
+                <div><label>नकद जमा ₹</label><input type="number" id="tkPaid" min="0" value="50" oninput="calcTokenDue()" /></div>
+                <div><label>बकाया (उधार) ₹</label><input type="number" id="tkDue" min="0" value="0" /></div>
+              </div>
+              <div style="margin-bottom:10px;"><label>रिमार्क / संदेश</label><input type="text" id="tkRemark" placeholder="जैसे: रसीद नं. या जरूरी कागज" /></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">➕ नया टोकन बनाएं और WhatsApp भेजें</button>
             </form>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="tabBank" class="tab-pane">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">💳 नई एंट्री करें</div>
-          <form onsubmit="saveBankEntry(event)">
-            <div style="margin-bottom:9px;">
-              <label>एंट्री का प्रकार</label>
-              <select id="txType">
-                <option value="aeps">AEPS निकासी (कैश -, पोर्टल +)</option>
-                <option value="deposit">कैश जमा (कैश +, पोर्टल -)</option>
-                <option value="dmt">मनी ट्रांसफर (कैश +, पोर्टल -)</option>
-                <option value="csc">CSC ऑनलाइन / पैन / बिल (कैश +, कमाई +)</option>
-              </select>
-            </div>
-            <div class="form-grid">
-              <div><label>राशि ₹ *</label><input type="number" id="txAmount" min="0" required placeholder="राशि (₹)" /></div>
-              <div><label>कमीशन / चार्ज ₹</label><input type="number" id="txComm" min="0" value="0" placeholder="कमीशन / चार्ज (₹)" /></div>
-            </div>
-            <div class="form-grid">
-              <div><label>ग्राहक का नाम / नोट</label><input type="text" id="txNote" list="dlNames" placeholder="ग्राहक का नाम / नोट" /></div>
-              <div><label>मोबाइल (रसीद हेतु)</label><input type="tel" id="txMobile" list="dlMobiles" maxlength="10" inputmode="numeric" placeholder="10-अंकों का नंबर" /></div>
-            </div>
-            <button type="submit" id="saveTxBtn" class="btn btn-success" style="width:100%;">✅ एंट्री सेव करें</button>
-          </form>
+          <div class="card">
+            <div class="card-title">📩 ग्राहकों की ऑनलाइन रिक्वेस्ट (<span id="reqCount">0</span>)</div>
+            <div id="adminReqList"><div class="empty">कोई नई रिक्वेस्ट नहीं है।</div></div>
+          </div>
         </div>
 
         <div class="card">
           <div class="card-title">
-            <span>📜 आज की लेन-देन हिस्ट्री</span>
-            <button type="button" class="btn btn-sm btn-success" onclick="exportTransactionsCSV()">📊 Excel / CSV रिपोर्ट</button>
+            <span>📋 लाइव टोकन लिस्ट <span id="agingSummaryBadge"></span></span>
+            <input type="text" id="tokenSearch" placeholder="टोकन, नाम या मोबाइल से खोजें..." style="max-width:250px;" oninput="renderTokens()" />
           </div>
-          <div id="txHistoryList"><div class="empty">अभी तक कोई लेन-देन दर्ज नहीं है।</div></div>
+          <div id="adminTkList"><div class="empty">अभी कोई टोकन जारी नहीं किया गया है।</div></div>
         </div>
-      </div>
-    </section>
 
-    <section id="tabUdhar" class="tab-pane">
-      <div class="card">
-        <div class="card-title">
-          <span>📒 ग्राहक उधार खाता (बाकी / जमा रजिस्टर)</span>
-          <input type="text" id="udharSearch" placeholder="नाम या मोबाइल खोजें..." style="max-width:240px;" oninput="renderUdhaar()" />
+        <div class="card" style="border-top: 3px solid var(--success);">
+          <div class="card-title">💰 सेवा शुल्क रेट लिस्ट मैनेजर (पब्लिक वेबसाइट व 1-क्लिक प्रीसेट में दिखेगा)</div>
+          <form onsubmit="addRateItem(event)" class="form-grid" style="background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
+            <input type="text" id="rcName" required placeholder="सेवा का नाम (जैसे: पासपोर्ट फोटो) *" />
+            <input type="number" id="rcFee" min="0" required placeholder="शुल्क ₹ *" />
+            <input type="text" id="rcNote" placeholder="विवरण (जैसे: 8 कॉपी / e-District)" />
+            <button type="submit" class="btn btn-success">+ रेट जोड़ें</button>
+          </form>
+          <div id="adminRateList"></div>
         </div>
-        <form onsubmit="addUdhaar(event)" class="form-grid" style="background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">
-          <input type="text" id="ukName" list="dlNames" required placeholder="ग्राहक का नाम व गाँव *" />
-          <input type="tel" id="ukPhone" list="dlMobiles" maxlength="10" inputmode="numeric" placeholder="मोबाइल नंबर" />
-          <input type="text" id="ukWork" placeholder="काम / कारण" />
-          <input type="number" id="ukAmt" min="1" required placeholder="उधार राशि ₹ *" />
-          <button type="submit" class="btn btn-warning">+ उधार जोड़ें</button>
-        </form>
-        <div id="ukListDiv"><div class="empty">किसी ग्राहक पर उधार बाकी नहीं है।</div></div>
-      </div>
-    </section>
+      </section>
 
-    <section id="tabCoaching" class="tab-pane">
-      <div class="stats-grid">
-        <div class="stat-card"><div class="stat-label">👥 कुल छात्र</div><div class="stat-val" id="cTotal">0</div></div>
-        <div class="stat-card"><div class="stat-label">💰 इस माह जमा फीस</div><div class="stat-val" id="cPaid" style="color:var(--success);">₹ 0</div></div>
-        <div class="stat-card"><div class="stat-label">⏳ बकाया फीस</div><div class="stat-val" id="cDue" style="color:var(--danger);">₹ 0</div></div>
-        <div class="stat-card"><div class="stat-label">✅ आज उपस्थित</div><div class="stat-val" id="cPresent" style="color:var(--coaching);">0</div></div>
-      </div>
-
-      <div class="grid-2">
+      <section id="tabChat" class="tab-pane">
         <div class="card">
-          <div class="card-title" style="color:var(--coaching);">🎓 नया छात्र एडमिशन फॉर्म</div>
-          <form onsubmit="addCoachingStudent(event)">
-            <div class="form-grid">
-              <div><label>छात्र का नाम *</label><input type="text" id="stName" required placeholder="छात्र का नाम" /></div>
-              <div><label>अभिभावक का नाम *</label><input type="text" id="stParent" required placeholder="पिता / अभिभावक" /></div>
+          <div class="card-title">
+            <span>💬 ग्राहक लाइव चैट इनबॉक्स (वेबसाइट से सीधे बात करें)</span>
+            <button type="button" class="btn btn-sm btn-outline" onclick="fetchLiveChats(true)">🔄 रिफ्रेश करें</button>
+          </div>
+          <div id="chatCloudNotice"></div>
+          <div class="chat-layout">
+            <div id="chatThreadsList" class="chat-threads">
+              <div class="empty">अभी कोई लाइव चैट नहीं है।</div>
             </div>
-            <div class="form-grid">
-              <div><label>मोबाइल (10 अंक) *</label><input type="tel" id="stPhone" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="WhatsApp नंबर" /></div>
-              <div>
-                <label>बैच / कोर्स *</label>
-                <input type="text" id="stClass" list="batchDl" required placeholder="जैसे: कक्षा 10वीं" />
-                <datalist id="batchDl">
-                  <option value="कक्षा 5वीं - 8वीं"></option>
-                  <option value="कक्षा 9वीं - 10वीं"></option>
-                  <option value="कक्षा 11वीं - 12वीं"></option>
-                  <option value="नवोदय / सैनिक स्कूल"></option>
-                  <option value="कंप्यूटर बेसिक"></option>
-                </datalist>
+            <div class="chat-window">
+              <div id="chatWinHead" class="chat-win-head">
+                <strong>👈 बाईं ओर से कोई चैट चुनें</strong>
               </div>
-              <div><label>मासिक फीस ₹ *</label><input type="number" id="stFee" min="0" value="500" required /></div>
+              <div id="chatWinMsgs" class="chat-win-msgs">
+                <div class="empty" style="margin:auto;">ग्राहक के संदेश देखने और जवाब देने के लिए किसी चैट पर क्लिक करें।</div>
+              </div>
+              <form id="adminChatReplyForm" class="chat-reply-bar" onsubmit="sendAdminChatReply(event)" style="display:none;">
+                <input type="text" id="adminChatReplyInput" placeholder="ग्राहक को जवाब लिखें..." autocomplete="off" />
+                <button type="submit" class="btn btn-primary">भेजें ➤</button>
+              </form>
             </div>
-            <button type="submit" class="btn btn-coaching" style="width:100%;">➕ नया छात्र जोड़ें</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tabBank" class="tab-pane">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">💳 नई एंट्री करें</div>
+            <form onsubmit="saveBankEntry(event)">
+              <div style="margin-bottom:9px;">
+                <label>एंट्री का प्रकार</label>
+                <select id="txType">
+                  <option value="aeps">AEPS निकासी (कैश -, पोर्टल +)</option>
+                  <option value="deposit">कैश जमा (कैश +, पोर्टल -)</option>
+                  <option value="dmt">मनी ट्रांसफर (कैश +, पोर्टल -)</option>
+                  <option value="csc">CSC ऑनलाइन / पैन / बिल (कैश +, कमाई +)</option>
+                </select>
+              </div>
+              <div class="form-grid">
+                <div><label>राशि ₹ *</label><input type="number" id="txAmount" min="0" required placeholder="राशि (₹)" /></div>
+                <div><label>कमीशन / चार्ज ₹</label><input type="number" id="txComm" min="0" value="0" placeholder="कमीशन / चार्ज (₹)" /></div>
+              </div>
+              <div class="form-grid">
+                <div><label>ग्राहक का नाम / नोट</label><input type="text" id="txNote" list="dlNames" placeholder="ग्राहक का नाम / नोट" /></div>
+                <div><label>मोबाइल (रसीद हेतु)</label><input type="tel" id="txMobile" list="dlMobiles" maxlength="10" inputmode="numeric" placeholder="10-अंकों का नंबर" /></div>
+              </div>
+              <button type="submit" id="saveTxBtn" class="btn btn-success" style="width:100%;">✅ एंट्री सेव करें</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>📜 आज की लेन-देन हिस्ट्री</span>
+              <button type="button" class="btn btn-sm btn-success" onclick="exportTransactionsCSV()">📊 Excel / CSV रिपोर्ट</button>
+            </div>
+            <div id="txHistoryList"><div class="empty">अभी तक कोई लेन-देन दर्ज नहीं है।</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tabUdhar" class="tab-pane">
+        <div class="card">
+          <div class="card-title">
+            <span>📒 ग्राहक उधार खाता (बाकी / जमा रजिस्टर)</span>
+            <input type="text" id="udharSearch" placeholder="नाम या मोबाइल खोजें..." style="max-width:240px;" oninput="renderUdhaar()" />
+          </div>
+          <form onsubmit="addUdhaar(event)" class="form-grid" style="background:#f8fafc; padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">
+            <input type="text" id="ukName" list="dlNames" required placeholder="ग्राहक का नाम व गाँव *" />
+            <input type="tel" id="ukPhone" list="dlMobiles" maxlength="10" inputmode="numeric" placeholder="मोबाइल नंबर" />
+            <input type="text" id="ukWork" placeholder="काम / कारण" />
+            <input type="number" id="ukAmt" min="1" required placeholder="उधार राशि ₹ *" />
+            <button type="submit" class="btn btn-warning">+ उधार जोड़ें</button>
           </form>
+          <div id="ukListDiv"><div class="empty">किसी ग्राहक पर उधार बाकी नहीं है।</div></div>
+        </div>
+      </section>
+
+      <section id="tabCoaching" class="tab-pane">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">👥 कुल छात्र</div><div class="stat-val" id="cTotal">0</div></div>
+          <div class="stat-card"><div class="stat-label">💰 इस माह जमा फीस</div><div class="stat-val" id="cPaid" style="color:var(--success);">₹ 0</div></div>
+          <div class="stat-card"><div class="stat-label">⏳ बकाया फीस</div><div class="stat-val" id="cDue" style="color:var(--danger);">₹ 0</div></div>
+          <div class="stat-card"><div class="stat-label">✅ आज उपस्थित</div><div class="stat-val" id="cPresent" style="color:var(--coaching);">0</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="color:var(--coaching);">🎓 नया छात्र एडमिशन फॉर्म</div>
+            <form onsubmit="addCoachingStudent(event)">
+              <div class="form-grid">
+                <div><label>छात्र का नाम *</label><input type="text" id="stName" required placeholder="छात्र का नाम" /></div>
+                <div><label>अभिभावक का नाम *</label><input type="text" id="stParent" required placeholder="पिता / अभिभावक" /></div>
+              </div>
+              <div class="form-grid">
+                <div><label>मोबाइल (10 अंक) *</label><input type="tel" id="stPhone" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="WhatsApp नंबर" /></div>
+                <div>
+                  <label>बैच / कोर्स *</label>
+                  <input type="text" id="stClass" list="batchDl" required placeholder="जैसे: कक्षा 10वीं" />
+                  <datalist id="batchDl">
+                    <option value="कक्षा 5वीं - 8वीं"></option>
+                    <option value="कक्षा 9वीं - 10वीं"></option>
+                    <option value="कक्षा 11वीं - 12वीं"></option>
+                    <option value="नवोदय / सैनिक स्कूल"></option>
+                    <option value="कंप्यूटर बेसिक"></option>
+                  </datalist>
+                </div>
+                <div><label>मासिक फीस ₹ *</label><input type="number" id="stFee" min="0" value="500" required /></div>
+              </div>
+              <button type="submit" class="btn btn-coaching" style="width:100%;">➕ नया छात्र जोड़ें</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="color:var(--coaching);">📚 स्टडी मटेरियल / होमवर्क नोटिस बोर्ड</div>
+            <form onsubmit="addCoachingNotice(event)">
+              <div class="form-grid">
+                <select id="ntBatch"><option value="सभी बैच">सभी बैच</option></select>
+                <input type="text" id="ntTitle" required placeholder="शीर्षक (जैसे: आज का होमवर्क)" />
+              </div>
+              <textarea id="ntContent" rows="2" required placeholder="होमवर्क या सूचना विवरण लिखें..." style="margin-bottom:8px;"></textarea>
+              <button type="submit" class="btn btn-coaching" style="width:100%;">📢 नोटिस बोर्ड पर डालें</button>
+            </form>
+            <div id="adminNoticesList" style="margin-top:10px;"></div>
+          </div>
         </div>
 
         <div class="card">
-          <div class="card-title" style="color:var(--coaching);">📚 स्टडी मटेरियल / होमवर्क नोटिस बोर्ड</div>
-          <form onsubmit="addCoachingNotice(event)">
+          <div class="card-title">
+            <span style="color:var(--coaching);">📋 छात्र रजिस्टर</span>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <select id="coachBatchFilter" style="width:auto;" onchange="renderCoaching()"><option value="ALL">सभी बैच</option></select>
+              <input type="text" id="coachSearch" placeholder="छात्र या मोबाइल खोजें..." style="width:170px;" oninput="renderCoaching()" />
+              <button type="button" class="btn btn-sm btn-coaching" onclick="markBatchPresent()">✅ पूरा बैच Present करें</button>
+              <button type="button" class="btn btn-sm btn-warning" onclick="resetAllMonthlyFees()">🔄 नया महीना फीस रीसेट</button>
+              <button type="button" class="btn btn-sm btn-success" onclick="exportCoachingCSV()">📊 कोचिंग Excel</button>
+            </div>
+          </div>
+          <div id="studentListDiv"><div class="empty">अभी कोई छात्र दर्ज नहीं है।</div></div>
+        </div>
+      </section>
+
+      <section id="tabClosing" class="tab-pane">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">💰 सुबह ओपनिंग बैलेंस और सेटलमेंट</div>
             <div class="form-grid">
-              <select id="ntBatch"><option value="सभी बैच">सभी बैच</option></select>
-              <input type="text" id="ntTitle" required placeholder="शीर्षक (जैसे: आज का होमवर्क)" />
+              <div><label>कैश (Cash)</label><input type="number" id="openCash" placeholder="सुबह कैश (₹)" /></div>
+              <div><label>पोर्टल (Portal)</label><input type="number" id="openPortal" placeholder="सुबह पोर्टल (₹)" /></div>
             </div>
-            <textarea id="ntContent" rows="2" required placeholder="होमवर्क या सूचना विवरण लिखें..." style="margin-bottom:8px;"></textarea>
-            <button type="submit" class="btn btn-coaching" style="width:100%;">📢 नोटिस बोर्ड पर डालें</button>
-          </form>
-          <div id="adminNoticesList" style="margin-top:10px;"></div>
-        </div>
-      </div>
+            <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="setOpeningBalance()">सेट करें</button>
 
-      <div class="card">
-        <div class="card-title">
-          <span style="color:var(--coaching);">📋 छात्र रजिस्टर</span>
-          <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <select id="coachBatchFilter" style="width:auto;" onchange="renderCoaching()"><option value="ALL">सभी बैच</option></select>
-            <input type="text" id="coachSearch" placeholder="छात्र या मोबाइल खोजें..." style="width:170px;" oninput="renderCoaching()" />
-            <button type="button" class="btn btn-sm btn-coaching" onclick="markBatchPresent()">✅ पूरा बैच Present करें</button>
-            <button type="button" class="btn btn-sm btn-warning" onclick="resetAllMonthlyFees()">🔄 नया महीना फीस रीसेट</button>
-            <button type="button" class="btn btn-sm btn-success" onclick="exportCoachingCSV()">📊 कोचिंग Excel</button>
+            <div class="form-grid">
+              <input type="number" id="settleAmt" placeholder="सेटलमेंट राशि (₹)" />
+              <button type="button" class="btn btn-outline" onclick="doSettle('p2c')">🌐 पोर्टल ➔ 💵 कैश</button>
+              <button type="button" class="btn btn-outline" onclick="doSettle('c2p')">💵 कैश ➔ 🌐 पोर्टल</button>
+            </div>
           </div>
-        </div>
-        <div id="studentListDiv"><div class="empty">अभी कोई छात्र दर्ज नहीं है।</div></div>
-      </div>
-    </section>
 
-    <section id="tabClosing" class="tab-pane">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">💰 सुबह ओपनिंग बैलेंस और सेटलमेंट</div>
-          <div class="form-grid">
-            <div><label>कैश (Cash)</label><input type="number" id="openCash" placeholder="सुबह कैश (₹)" /></div>
-            <div><label>पोर्टल (Portal)</label><input type="number" id="openPortal" placeholder="सुबह पोर्टल (₹)" /></div>
-          </div>
-          <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="setOpeningBalance()">सेट करें</button>
-
-          <div class="form-grid">
-            <input type="number" id="settleAmt" placeholder="सेटलमेंट राशि (₹)" />
-            <button type="button" class="btn btn-outline" onclick="doSettle('p2c')">🌐 पोर्टल ➔ 💵 कैश</button>
-            <button type="button" class="btn btn-outline" onclick="doSettle('c2p')">💵 कैश ➔ 🌐 पोर्टल</button>
+          <div class="card">
+            <div class="card-title">💵 नोट गिनती कैलकुलेटर (<span id="noteTotal">₹ 0</span>)</div>
+            <div class="note-grid">
+              <div class="note-box">₹500 × <input type="number" min="0" class="note-in" data-val="500" placeholder="0" oninput="calcNotes()" /></div>
+              <div class="note-box">₹200 × <input type="number" min="0" class="note-in" data-val="200" placeholder="0" oninput="calcNotes()" /></div>
+              <div class="note-box">₹100 × <input type="number" min="0" class="note-in" data-val="100" placeholder="0" oninput="calcNotes()" /></div>
+              <div class="note-box">₹50 × <input type="number" min="0" class="note-in" data-val="50" placeholder="0" oninput="calcNotes()" /></div>
+              <div class="note-box">₹20 × <input type="number" min="0" class="note-in" data-val="20" placeholder="0" oninput="calcNotes()" /></div>
+              <div class="note-box">₹10 × <input type="number" min="0" class="note-in" data-val="10" placeholder="0" oninput="calcNotes()" /></div>
+            </div>
+            <div id="noteMatchMsg" style="margin-top:10px; font-size:0.84rem; font-weight:700;"></div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-title">💵 नोट गिनती कैलकुलेटर (<span id="noteTotal">₹ 0</span>)</div>
-          <div class="note-grid">
-            <div class="note-box">₹500 × <input type="number" min="0" class="note-in" data-val="500" placeholder="0" oninput="calcNotes()" /></div>
-            <div class="note-box">₹200 × <input type="number" min="0" class="note-in" data-val="200" placeholder="0" oninput="calcNotes()" /></div>
-            <div class="note-box">₹100 × <input type="number" min="0" class="note-in" data-val="100" placeholder="0" oninput="calcNotes()" /></div>
-            <div class="note-box">₹50 × <input type="number" min="0" class="note-in" data-val="50" placeholder="0" oninput="calcNotes()" /></div>
-            <div class="note-box">₹20 × <input type="number" min="0" class="note-in" data-val="20" placeholder="0" oninput="calcNotes()" /></div>
-            <div class="note-box">₹10 × <input type="number" min="0" class="note-in" data-val="10" placeholder="0" oninput="calcNotes()" /></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">🧾 दुकान खर्च (Expense) व शुद्ध बचत</div>
+            <form onsubmit="addExpense(event)" class="form-grid">
+              <input type="text" id="expNote" required placeholder="खर्च का कारण (कागज, चाय)" />
+              <input type="number" id="expAmt" min="1" required placeholder="राशि (₹)" />
+              <button type="submit" class="btn btn-danger">➖ खर्च जोड़ें</button>
+            </form>
+            <p style="font-size:0.9rem; font-weight:700; margin-bottom:8px;">
+              आज का कुल खर्च: <span id="dispExp" style="color:var(--danger);">₹ 0</span> | असली शुद्ध बचत: <span id="dispNetProfit" style="color:var(--success);">₹ 0</span>
+            </p>
+            <div id="expListDiv"></div>
           </div>
-          <div id="noteMatchMsg" style="margin-top:10px; font-size:0.84rem; font-weight:700;"></div>
-        </div>
-      </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">🧾 दुकान खर्च (Expense) व शुद्ध बचत</div>
-          <form onsubmit="addExpense(event)" class="form-grid">
-            <input type="text" id="expNote" required placeholder="खर्च का कारण (कागज, चाय)" />
-            <input type="number" id="expAmt" min="1" required placeholder="राशि (₹)" />
-            <button type="submit" class="btn btn-danger">➖ खर्च जोड़ें</button>
-          </form>
-          <p style="font-size:0.9rem; font-weight:700; margin-bottom:8px;">
-            आज का कुल खर्च: <span id="dispExp" style="color:var(--danger);">₹ 0</span> | असली शुद्ध बचत: <span id="dispNetProfit" style="color:var(--success);">₹ 0</span>
-          </p>
-          <div id="expListDiv"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">📊 दैनिक क्लोजिंग व बैकअप</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-            <button type="button" class="btn btn-dark" onclick="copyClosingReport()">📋 रिपोर्ट कॉपी करें</button>
-            <button type="button" class="btn btn-success" onclick="sendClosingWhatsApp()">📲 WhatsApp रिपोर्ट</button>
-            <button type="button" class="btn btn-primary" onclick="downloadJsonBackup()">💾 बैकअप (.json)</button>
-            <button type="button" id="clrBtn" class="btn btn-danger" onclick="startNewDay()">🗑 नया दिन शुरू करें</button>
+          <div class="card">
+            <div class="card-title">📊 दैनिक क्लोजिंग व बैकअप</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+              <button type="button" class="btn btn-dark" onclick="copyClosingReport()">📋 रिपोर्ट कॉपी करें</button>
+              <button type="button" class="btn btn-success" onclick="sendClosingWhatsApp()">📲 WhatsApp रिपोर्ट</button>
+              <button type="button" class="btn btn-primary" onclick="downloadJsonBackup()">💾 बैकअप (.json)</button>
+              <button type="button" id="clrBtn" class="btn btn-danger" onclick="startNewDay()">🗑 नया दिन शुरू करें</button>
+            </div>
+            <h4 style="font-size:0.88rem; margin-bottom:6px;">📅 मासिक क्लोजिंग रिकॉर्ड (<span id="monthCount">0</span> दिन)</h4>
+            <div id="monthlyLogDiv" style="max-height:150px; overflow-y:auto; font-size:0.82rem;"></div>
           </div>
-          <h4 style="font-size:0.88rem; margin-bottom:6px;">📅 मासिक क्लोजिंग रिकॉर्ड (<span id="monthCount">0</span> दिन)</h4>
-          <div id="monthlyLogDiv" style="max-height:150px; overflow-y:auto; font-size:0.82rem;"></div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <div id="toast" class="toast"></div>
@@ -946,7 +1188,18 @@
       documentsList: JSON.parse(JSON.stringify(DEFAULT_DOCUMENTS))
     };
 
-    let currentPin = localStorage.getItem("shiva_admin_pin") || "";
+    // ===== Security Keys (PC Registration + YONO SHA-256 PIN + Active Session) =====
+    const SEC_KEYS = {
+      pcRegistered: "shiva_pc_registered",
+      deviceId: "shiva_device_id",
+      deviceName: "shiva_device_name",
+      deviceRegTime: "shiva_device_reg_time",
+      yonoPinHash: "shiva_yono_pin_hash",
+      yonoPinFails: "shiva_yono_pin_fails",
+      sessionRegistered: "shiva_session_registered",
+      unlockedOk: "shiva_unlocked_ok"
+    };
+
     let ledger = JSON.parse(localStorage.getItem("shiva_ledger") || "null") || { cash: 0, portal: 0, kamai: 0, udhaar: 0 };
     let txHistory = JSON.parse(localStorage.getItem("shiva_tx_history") || "[]");
     let udhaarList = JSON.parse(localStorage.getItem("shiva_udhaar_khata") || "[]");
@@ -976,6 +1229,14 @@
     try {
       fbSession = JSON.parse(localStorage.getItem("shiva_fb_session") || sessionStorage.getItem("shiva_fb_session") || "null");
     } catch (e) {}
+
+    // Live session monitoring state
+    let sessionsCache = {};
+    let sessionPollTimer = null;
+    let sessionHeartbeatTimer = null;
+    let sessionStreamAbort = null;
+    let isWritingOwnSession = false;
+    let isResettingDevice = false;
 
     function esc(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1051,6 +1312,815 @@
       setTimeout(go, 1800);
     }
 
+    // ===== SHA-256 Encryption Helper (Native Web Crypto + Pure JS Fallback) =====
+    function sha256Fallback(asciiInput) {
+      const utf8 = unescape(encodeURIComponent(String(asciiInput)));
+      const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
+      const maxWord = Math.pow(2, 32);
+      const lengthProperty = "length";
+      let i, j, result = "";
+      const words = [];
+      const asciiBitLength = utf8[lengthProperty] * 8;
+      let hash = sha256Fallback.h = sha256Fallback.h || [];
+      const k = sha256Fallback.k = sha256Fallback.k || [];
+      let primeCounter = k[lengthProperty];
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      const padded = utf8 + "\x80";
+      let pLen = padded[lengthProperty];
+      let msg = padded;
+      while ((msg[lengthProperty] % 64) - 56) msg += "\x00";
+      for (i = 0; i < msg[lengthProperty]; i++) {
+        j = msg.charCodeAt(i);
+        if (j >> 8) return "";
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+      words[words[lengthProperty]] = (asciiBitLength);
+      const h = hash.slice(0, 8);
+      for (j = 0; j < words[lengthProperty];) {
+        const w = words.slice(j, j += 16);
+        const oldHash = h.slice(0);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = h[0], e = h[4];
+          const temp1 = h[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & h[5]) ^ ((~e) & h[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+          h.unshift((temp1 + temp2) | 0);
+          h.length = 8;
+          h[4] = (h[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) h[i] = (h[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (h[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function sha256Hex(text) {
+      const str = String(text || "");
+      try {
+        if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function") {
+          const enc = new TextEncoder().encode(str);
+          const buf = await window.crypto.subtle.digest("SHA-256", enc);
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+      } catch (e) {}
+      return sha256Fallback(str);
+    }
+
+    // ===== Device Info Helpers =====
+    function generateDeviceId() {
+      const arr = new Uint8Array(5);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(arr);
+      } else {
+        for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+      }
+      const hex = Array.from(arr).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+      return "DEV-" + hex;
+    }
+
+    function detectDeviceName() {
+      const ua = navigator.userAgent || "";
+      let os = "Unknown OS";
+      if (/Windows NT/i.test(ua)) os = "Windows PC";
+      else if (/Android/i.test(ua)) os = "Android";
+      else if (/iPhone/i.test(ua)) os = "iPhone";
+      else if (/iPad/i.test(ua)) os = "iPad";
+      else if (/Mac OS X/i.test(ua)) os = "Mac";
+      else if (/CrOS/i.test(ua)) os = "ChromeOS";
+      else if (/Linux/i.test(ua)) os = "Linux PC";
+
+      let browser = "Browser";
+      if (/Edg\//i.test(ua)) browser = "Edge";
+      else if (/OPR\//i.test(ua) || /Opera/i.test(ua)) browser = "Opera";
+      else if (/SamsungBrowser/i.test(ua)) browser = "Samsung Internet";
+      else if (/Chrome\//i.test(ua)) browser = "Chrome";
+      else if (/Firefox\//i.test(ua)) browser = "Firefox";
+      else if (/Safari\//i.test(ua)) browser = "Safari";
+
+      return `${os} • ${browser}`;
+    }
+
+    function isPcRegistered() {
+      return localStorage.getItem(SEC_KEYS.pcRegistered) === "1" && !!localStorage.getItem(SEC_KEYS.deviceId);
+    }
+    function getMyDeviceId() {
+      return localStorage.getItem(SEC_KEYS.deviceId) || "";
+    }
+    function getMyDeviceName() {
+      return localStorage.getItem(SEC_KEYS.deviceName) || detectDeviceName();
+    }
+    function getMyDeviceRegTime() {
+      return localStorage.getItem(SEC_KEYS.deviceRegTime) || "";
+    }
+    function getYonoPinHash() {
+      return localStorage.getItem(SEC_KEYS.yonoPinHash) || "";
+    }
+
+    function fillDeviceInfoBox(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.innerHTML =
+        `<div>🖥️ <strong>डिवाइस:</strong> ${esc(getMyDeviceName())}</div>` +
+        `<div>🆔 <strong>Device ID:</strong> <span style="font-family:monospace;">${esc(getMyDeviceId() || "-")}</span></div>` +
+        (getMyDeviceRegTime() ? `<div>🕒 <strong>रजिस्टर समय:</strong> ${esc(getMyDeviceRegTime())}</div>` : "");
+    }
+
+    // ===== YONO 6-Digit Box Wiring =====
+    function getDigitsValue(containerId) {
+      const inputs = [...document.querySelectorAll(`#${containerId} .yono-digit`)];
+      return inputs.map(i => i.value.replace(/\D/g, "")).join("");
+    }
+    function clearDigitsValue(containerId, focusFirst = false) {
+      const inputs = [...document.querySelectorAll(`#${containerId} .yono-digit`)];
+      inputs.forEach(i => { i.value = ""; });
+      if (focusFirst && inputs[0]) inputs[0].focus();
+    }
+    function wireYonoDigits(containerId, onCompleteEnter) {
+      const inputs = [...document.querySelectorAll(`#${containerId} .yono-digit`)];
+      inputs.forEach((inp, idx) => {
+        inp.addEventListener("input", () => {
+          const clean = inp.value.replace(/\D/g, "");
+          inp.value = clean ? clean[clean.length - 1] : "";
+          if (inp.value && idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          }
+        });
+        inp.addEventListener("keydown", e => {
+          if (e.key === "Backspace" && !inp.value && idx > 0) {
+            inputs[idx - 1].value = "";
+            inputs[idx - 1].focus();
+          } else if (e.key === "ArrowLeft" && idx > 0) {
+            inputs[idx - 1].focus();
+          } else if (e.key === "ArrowRight" && idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          } else if (e.key === "Enter" && typeof onCompleteEnter === "function") {
+            e.preventDefault();
+            onCompleteEnter();
+          }
+        });
+        inp.addEventListener("paste", e => {
+          const pasted = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "");
+          if (!pasted) return;
+          e.preventDefault();
+          for (let j = 0; j < inputs.length && j < pasted.length; j++) {
+            inputs[j].value = pasted[j];
+          }
+          const nextIdx = Math.min(pasted.length, inputs.length - 1);
+          inputs[nextIdx].focus();
+        });
+      });
+    }
+
+    function showSecurityStep(stepName, bannerMessage = "") {
+      document.getElementById("pinScreen").classList.add("show");
+      ["secStep1", "secStep2Setup", "secStep2Login"].forEach(id => {
+        document.getElementById(id).classList.remove("active");
+      });
+      const badge = document.getElementById("secStepBadge");
+      const title = document.getElementById("secMainTitle");
+      const banner = document.getElementById("secBannerMsg");
+
+      if (bannerMessage) {
+        banner.textContent = bannerMessage;
+        banner.style.display = "block";
+      } else {
+        banner.textContent = "";
+        banner.style.display = "none";
+      }
+
+      if (stepName === "step1") {
+        badge.textContent = "स्टेप 1 • नया PC रजिस्ट्रेशन";
+        title.textContent = "🖥️ PC रजिस्टर व सत्यापन";
+        document.getElementById("secStep1").classList.add("active");
+        document.getElementById("pcRegErr").textContent = "";
+        document.getElementById("pcRegPass").value = "";
+        setTimeout(() => document.getElementById("pcRegEmail").focus(), 60);
+      } else if (stepName === "step2Setup") {
+        badge.textContent = "स्टेप 2 • पहली बार YONO PIN सेट करें";
+        title.textContent = "🔐 नया 6-अंकों का PIN बनाएं";
+        fillDeviceInfoBox("setupDevInfo");
+        document.getElementById("secStep2Setup").classList.add("active");
+        document.getElementById("yonoSetupErr").textContent = "";
+        clearDigitsValue("yonoSetupDigits", true);
+        clearDigitsValue("yonoConfirmDigits", false);
+      } else {
+        badge.textContent = "स्टेप 2 • YONO PIN लॉगिन";
+        title.textContent = "🔒 6-अंकों का PIN दर्ज करें";
+        fillDeviceInfoBox("loginDevInfo");
+        document.getElementById("secStep2Login").classList.add("active");
+        document.getElementById("yonoLoginErr").textContent = "";
+        clearDigitsValue("yonoLoginDigits", true);
+      }
+    }
+
+    // ===== STEP 1: Verify PC Email & Password against RTDB admin_security/pcAuth =====
+    async function registerThisPC(e) {
+      e.preventDefault();
+      const email = document.getElementById("pcRegEmail").value.trim();
+      const pass = document.getElementById("pcRegPass").value;
+      const errEl = document.getElementById("pcRegErr");
+      const btn = document.getElementById("pcRegBtn");
+      errEl.textContent = "";
+
+      if (!email || !pass) {
+        errEl.textContent = "कृपया Email ID और Password दोनों दर्ज करें।";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ सत्यापित हो रहा है...";
+      try {
+        const r = await fetch(FIREBASE_URL + "/admin_security/pcAuth.json?t=" + Date.now());
+        const d = await r.json();
+        if (!r.ok || !d || d.error) {
+          throw new Error("AUTH_NODE_ERROR");
+        }
+        const expectedId = String(d.pcId || "").trim().toLowerCase();
+        const expectedPass = String(d.pcPass ?? "");
+
+        if (!expectedId || !expectedPass) {
+          throw new Error("AUTH_DATA_MISSING");
+        }
+
+        if (email.toLowerCase() !== expectedId || pass !== expectedPass) {
+          errEl.textContent = "❌ गलत PC रजिस्टर Email ID या Password!";
+          document.getElementById("pcRegPass").value = "";
+          return;
+        }
+
+        const deviceId = generateDeviceId();
+        const deviceName = detectDeviceName();
+        const regTime = new Date().toLocaleString("hi-IN");
+
+        localStorage.setItem(SEC_KEYS.pcRegistered, "1");
+        localStorage.setItem(SEC_KEYS.deviceId, deviceId);
+        localStorage.setItem(SEC_KEYS.deviceName, deviceName);
+        localStorage.setItem(SEC_KEYS.deviceRegTime, regTime);
+        localStorage.setItem(SEC_KEYS.yonoPinFails, "0");
+        localStorage.removeItem(SEC_KEYS.yonoPinHash);
+        localStorage.removeItem(SEC_KEYS.sessionRegistered);
+
+        document.getElementById("pcRegPass").value = "";
+        toast("✅ PC सफलतापूर्वक रजिस्टर हुआ!");
+        showSecurityStep("step2Setup");
+      } catch (err) {
+        if (err.message === "AUTH_NODE_ERROR") {
+          errEl.textContent = "❌ Firebase से संपर्क नहीं हुआ। कृपया इंटरनेट और Realtime Database Rules (admin_security/pcAuth read) जांचें।";
+        } else if (err.message === "AUTH_DATA_MISSING") {
+          errEl.textContent = "❌ Firebase में 'admin_security/pcAuth' पर pcId/pcPass सेट नहीं हैं।";
+        } else {
+          errEl.textContent = "❌ सत्यापन में त्रुटि आई। इंटरनेट जांचकर पुनः प्रयास करें।";
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ PC रजिस्टर व सत्यापित करें";
+      }
+    }
+
+    // ===== STEP 2A: Save YONO 6-Digit PIN (SHA-256 encrypted) =====
+    async function saveYonoPinSetup() {
+      const pin1 = getDigitsValue("yonoSetupDigits");
+      const pin2 = getDigitsValue("yonoConfirmDigits");
+      const errEl = document.getElementById("yonoSetupErr");
+      errEl.textContent = "";
+
+      if (!/^\d{6}$/.test(pin1)) {
+        errEl.textContent = "कृपया पूरे 6 अंकों का नया PIN दर्ज करें।";
+        return;
+      }
+      if (!/^\d{6}$/.test(pin2)) {
+        errEl.textContent = "कृपया पुष्टि के लिए भी पूरे 6 अंक दर्ज करें।";
+        return;
+      }
+      if (pin1 !== pin2) {
+        errEl.textContent = "❌ दोनों PIN मेल नहीं खा रहे! कृपया दोबारा डालें।";
+        clearDigitsValue("yonoConfirmDigits", true);
+        return;
+      }
+
+      const btn = document.getElementById("yonoSetupBtn");
+      btn.disabled = true;
+      try {
+        const hash = await sha256Hex(pin1);
+        localStorage.setItem(SEC_KEYS.yonoPinHash, hash);
+        localStorage.setItem(SEC_KEYS.yonoPinFails, "0");
+        clearDigitsValue("yonoSetupDigits", false);
+        clearDigitsValue("yonoConfirmDigits", false);
+        toast("🔐 6-अंकों का YONO PIN सुरक्षित सेव हो गया!");
+        enterAfterPinSuccess();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ===== STEP 2B: Verify YONO 6-Digit PIN (3-Strike Auto-Reset) =====
+    async function unlockAdmin() {
+      if (!isPcRegistered()) {
+        showSecurityStep("step1");
+        return;
+      }
+      if (!getYonoPinHash()) {
+        showSecurityStep("step2Setup");
+        return;
+      }
+
+      const entered = getDigitsValue("yonoLoginDigits");
+      const errEl = document.getElementById("yonoLoginErr");
+      errEl.textContent = "";
+
+      if (!/^\d{6}$/.test(entered)) {
+        errEl.textContent = "कृपया पूरे 6 अंकों का PIN दर्ज करें।";
+        return;
+      }
+
+      const btn = document.getElementById("yonoLoginBtn");
+      btn.disabled = true;
+      try {
+        const enteredHash = await sha256Hex(entered);
+        clearDigitsValue("yonoLoginDigits", false);
+
+        if (enteredHash === getYonoPinHash()) {
+          localStorage.setItem(SEC_KEYS.yonoPinFails, "0");
+          enterAfterPinSuccess();
+        } else {
+          const fails = parseInt(localStorage.getItem(SEC_KEYS.yonoPinFails) || "0", 10) + 1;
+          localStorage.setItem(SEC_KEYS.yonoPinFails, String(fails));
+          if (fails >= 3) {
+            await resetDeviceAndLogout("🚫 3 बार गलत 6-अंकों का PIN डालने के कारण सुरक्षा हेतु यह डिवाइस ऑटो-लॉगआउट और रीसेट कर दिया गया है। कृपया पुनः PC रजिस्टर करें।", true);
+          } else {
+            const left = 3 - fails;
+            errEl.textContent = `❌ गलत PIN! (${left} प्रयास बाकी हैं — 3 गलत प्रयास पर डिवाइस ऑटो-रीसेट होगा)`;
+            clearDigitsValue("yonoLoginDigits", true);
+          }
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function enterAfterPinSuccess() {
+      document.getElementById("pinScreen").classList.remove("show");
+      document.getElementById("yonoLoginErr").textContent = "";
+      sessionStorage.setItem(SEC_KEYS.unlockedOk, "1");
+      resetIdleTimer();
+      applyCloudLockState();
+      if (fbLoggedIn()) {
+        ensureSessionAndStartMonitoring();
+        fetchLiveRequests();
+        fetchLiveChats(true);
+      }
+    }
+
+    function lockAdmin() {
+      // Locks back to YONO 6-digit PIN screen (keeps PC registered & Firebase Auth session)
+      sessionStorage.removeItem(SEC_KEYS.unlockedOk);
+      clearTimeout(idleTimer);
+      stopSessionMonitoring();
+      if (isPcRegistered() && getYonoPinHash()) {
+        showSecurityStep("step2Login");
+      } else if (isPcRegistered()) {
+        showSecurityStep("step2Setup");
+      } else {
+        showSecurityStep("step1");
+      }
+    }
+
+    async function confirmManualDeviceReset() {
+      if (!confirm("क्या आप सच में इस PC को अनरजिस्टर / रीसेट करना चाहते हैं? इसके बाद पुनः PC Email/Password और नया PIN सेट करना होगा।")) return;
+      await resetDeviceAndLogout("ℹ️ यह PC रीसेट कर दिया गया है। पुनः लॉगिन के लिए PC रजिस्टर करें।", true);
+    }
+
+    async function resetDeviceAndLogout(reasonMsg, tryDeleteRemoteSession) {
+      if (isResettingDevice) return;
+      isResettingDevice = true;
+      try {
+        stopSessionMonitoring();
+        clearTimeout(idleTimer);
+        const myId = getMyDeviceId();
+        if (tryDeleteRemoteSession && myId && fbLoggedIn()) {
+          try {
+            await fbFetch(`/admin_sessions/${encodeURIComponent(myId)}.json`, { method: "DELETE" });
+          } catch (e) {}
+        }
+        fbLogout();
+        sessionsCache = {};
+        localStorage.removeItem(SEC_KEYS.pcRegistered);
+        localStorage.removeItem(SEC_KEYS.deviceId);
+        localStorage.removeItem(SEC_KEYS.deviceName);
+        localStorage.removeItem(SEC_KEYS.deviceRegTime);
+        localStorage.removeItem(SEC_KEYS.yonoPinHash);
+        localStorage.removeItem(SEC_KEYS.yonoPinFails);
+        localStorage.removeItem(SEC_KEYS.sessionRegistered);
+        sessionStorage.removeItem(SEC_KEYS.unlockedOk);
+
+        closeModal("settingsModal");
+        closeModal("pinConfirmModal");
+        closeModal("testModal");
+        closeModal("rateModal");
+
+        applyCloudLockState();
+        updateCloudBadge();
+        showSecurityStep("step1", reasonMsg || "");
+      } finally {
+        isResettingDevice = false;
+      }
+    }
+
+    // ===== STEP 3: Cloud Login Gate State inside Dashboard =====
+    function applyCloudLockState() {
+      const box = document.getElementById("cloudLoginBox");
+      const content = document.getElementById("cloudProtectedContent");
+      if (fbLoggedIn()) {
+        box.style.display = "none";
+        content.style.display = "block";
+        document.getElementById("gateCloudErr").textContent = "";
+      } else {
+        box.style.display = "block";
+        content.style.display = "none";
+        fillDeviceInfoBox("gateDevInfo");
+        stopSessionMonitoring();
+      }
+      updateCloudBadge();
+    }
+
+    async function doCloudLoginFromGate(e) {
+      e.preventDefault();
+      const email = document.getElementById("gateCloudEmail").value.trim();
+      const pass = document.getElementById("gateCloudPass").value;
+      const errEl = document.getElementById("gateCloudErr");
+      const btn = document.getElementById("gateCloudBtn");
+      errEl.textContent = "";
+      if (!email || !pass) {
+        errEl.textContent = "कृपया Email और Password दोनों दर्ज करें।";
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "⏳ लॉगिन हो रहा है...";
+      document.getElementById("gateCloudPass").value = "";
+      try {
+        await performCloudLoginCore(email, pass);
+        toast("☁️ Cloud Login सफल! डेटा और लाइव सेशन अनलॉक हुए।");
+      } catch (err) {
+        errEl.textContent = formatFirebaseLoginError(err.message || "LOGIN_FAILED");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔑 Cloud Login करें व डेटा अनलॉक करें";
+      }
+    }
+
+    async function sendGateResetEmail() {
+      const email = document.getElementById("gateCloudEmail").value.trim();
+      if (!email) return alert("पहले ऊपर बॉक्स में अपना Firebase Auth Email लिखें!");
+      try {
+        const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=" + FIREBASE_API_KEY, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ requestType: "PASSWORD_RESET", email })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error((d.error && d.error.message) || "RESET_FAILED");
+        alert("📧 पासवर्ड रीसेट लिंक आपके ईमेल (" + email + ") पर भेज दिया गया है! Inbox/Spam चेक करें।");
+      } catch (e) {
+        alert("❌ रीसेट एरर: " + (e.message || "असफल"));
+      }
+    }
+
+    function formatFirebaseLoginError(msg) {
+      let hint = "";
+      if (msg.includes("INVALID_LOGIN_CREDENTIALS") || msg.includes("INVALID_PASSWORD") || msg.includes("EMAIL_NOT_FOUND")) {
+        hint = " — ईमेल या पासवर्ड गलत है। 'पासवर्ड रीसेट भेजें' से नया पासवर्ड बना सकते हैं।";
+      } else if (msg.includes("referer") || msg.includes("REFERER") || msg.includes("BLOCKED")) {
+        hint = " — यह API Key केवल लाइव वेबसाइट पर काम करेगी, लोकल फाइल पर नहीं।";
+      } else if (msg.includes("TOO_MANY_ATTEMPTS")) {
+        hint = " — कई बार गलत कोशिश के कारण कुछ देर के लिए ब्लॉक है।";
+      }
+      return "❌ लॉगिन एरर: " + msg + hint;
+    }
+
+    // ===== STEP 4: Live Active Sessions Manager (admin_sessions/{deviceId}) =====
+    function stopSessionMonitoring() {
+      if (sessionPollTimer) { clearInterval(sessionPollTimer); sessionPollTimer = null; }
+      if (sessionHeartbeatTimer) { clearInterval(sessionHeartbeatTimer); sessionHeartbeatTimer = null; }
+      if (sessionStreamAbort) {
+        try { sessionStreamAbort.abort(); } catch (e) {}
+        sessionStreamAbort = null;
+      }
+    }
+
+    function setStreamBadge(isLive, text) {
+      const el = document.getElementById("sessionStreamStatus");
+      if (!el) return;
+      el.className = "pill " + (isLive ? "p-green" : "p-amber");
+      el.textContent = text;
+    }
+
+    function toggleSessionsPanel() {
+      const body = document.getElementById("activeSessionsBody");
+      const btn = document.getElementById("sessionToggleBtn");
+      if (body.style.display === "none") {
+        body.style.display = "block";
+        btn.textContent = "▲ छुपाएं";
+      } else {
+        body.style.display = "none";
+        btn.textContent = "▼ दिखाएं";
+      }
+    }
+
+    async function registerMySessionOnCloud() {
+      const myId = getMyDeviceId();
+      if (!myId || !fbLoggedIn()) return false;
+      isWritingOwnSession = true;
+      try {
+        const nowStr = new Date().toLocaleString("hi-IN");
+        const nowTs = Date.now();
+        const payload = {
+          deviceId: myId,
+          deviceName: getMyDeviceName(),
+          email: (fbSession && fbSession.email) ? fbSession.email : "shiva.csc3@gmail.com",
+          loginTime: nowStr,
+          lastActive: nowStr,
+          loginTs: nowTs,
+          lastActiveTs: nowTs
+        };
+        const r = await fbFetch(`/admin_sessions/${encodeURIComponent(myId)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (r.ok) {
+          localStorage.setItem(SEC_KEYS.sessionRegistered, "1");
+          sessionsCache[myId] = payload;
+          renderActiveSessions();
+          return true;
+        }
+        return false;
+      } catch (e) {
+        return false;
+      } finally {
+        isWritingOwnSession = false;
+      }
+    }
+
+    async function ensureSessionAndStartMonitoring() {
+      if (!fbLoggedIn() || !isPanelUnlocked()) return;
+      if (localStorage.getItem(SEC_KEYS.sessionRegistered) !== "1") {
+        await registerMySessionOnCloud();
+      } else {
+        // Verify own session still exists (in case it was kicked while tab was closed/locked)
+        await fetchActiveSessions(true);
+      }
+      startSessionMonitoring();
+    }
+
+    function startSessionMonitoring() {
+      stopSessionMonitoring();
+      if (!fbLoggedIn() || !isPanelUnlocked()) return;
+
+      // Fast polling every 3 seconds as reliable remote-logout guard
+      sessionPollTimer = setInterval(() => {
+        if (fbLoggedIn() && isPanelUnlocked()) fetchActiveSessions(false);
+      }, 3000);
+
+      // Safe heartbeat every 60 seconds (checks existence before patching!)
+      sessionHeartbeatTimer = setInterval(async () => {
+        if (!fbLoggedIn() || !isPanelUnlocked() || isWritingOwnSession) return;
+        const myId = getMyDeviceId();
+        if (!myId || localStorage.getItem(SEC_KEYS.sessionRegistered) !== "1") return;
+        try {
+          const checkRes = await fbFetch(`/admin_sessions/${encodeURIComponent(myId)}.json?t=` + Date.now());
+          if (!checkRes.ok) return;
+          const existing = await checkRes.json();
+          if (!existing || existing.error) {
+            await resetDeviceAndLogout("🚫 यह डिवाइस दूसरे एडमिन पैनल से रिमोटली लॉगआउट/हटा दिया गया है।", false);
+            return;
+          }
+          await fbFetch(`/admin_sessions/${encodeURIComponent(myId)}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              lastActive: new Date().toLocaleString("hi-IN"),
+              lastActiveTs: Date.now()
+            })
+          });
+        } catch (e) {}
+      }, 60000);
+
+      // Start Firebase RTDB real-time SSE stream for instant remote logout
+      startSessionsSSEStream();
+    }
+
+    async function startSessionsSSEStream() {
+      if (!fbLoggedIn() || !isPanelUnlocked()) return;
+      if (sessionStreamAbort) {
+        try { sessionStreamAbort.abort(); } catch (e) {}
+      }
+      const controller = new AbortController();
+      sessionStreamAbort = controller;
+
+      try {
+        const token = await fbToken();
+        if (!token || controller.signal.aborted) return;
+        const res = await fetch(`${FIREBASE_URL}/admin_sessions.json?auth=${encodeURIComponent(token)}`, {
+          headers: { Accept: "text/event-stream" },
+          signal: controller.signal
+        });
+        if (!res.ok || !res.body) {
+          setStreamBadge(false, "● सिंक");
+          return;
+        }
+        setStreamBadge(true, "● लाइव");
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+        let currentEvent = "";
+
+        while (!controller.signal.aborted) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split(/\r?\n/);
+          buffer = lines.pop() || "";
+
+          for (const line of lines) {
+            if (line.startsWith("event:")) {
+              currentEvent = line.slice(6).trim();
+            } else if (line.startsWith("data:")) {
+              const raw = line.slice(5).trim();
+              if (currentEvent === "put" || currentEvent === "patch") {
+                if (raw && raw !== "null") {
+                  try {
+                    const evt = JSON.parse(raw);
+                    handleSessionStreamUpdate(evt, currentEvent);
+                  } catch (e) {}
+                }
+              } else if (currentEvent === "auth_revoked") {
+                await resetDeviceAndLogout("🔒 क्लाउड सेशन समाप्त हो गया है। कृपया पुनः लॉगिन करें।", false);
+                return;
+              }
+            }
+          }
+        }
+      } catch (e) {
+        if (!controller.signal.aborted) {
+          setStreamBadge(false, "● पोलिंग");
+        }
+      }
+    }
+
+    async function handleSessionStreamUpdate(evt, evtType) {
+      if (!evt || typeof evt !== "object") return;
+      const myId = getMyDeviceId();
+      const path = evt.path || "/";
+      const data = evt.data;
+
+      if (path === "/") {
+        sessionsCache = (data && typeof data === "object") ? { ...data } : {};
+      } else {
+        const key = path.replace(/^\//, "").split("/")[0];
+        if (!key) return;
+        const subParts = path.replace(/^\//, "").split("/");
+        if (subParts.length === 1) {
+          if (data === null) delete sessionsCache[key];
+          else if (evtType === "patch" && sessionsCache[key]) sessionsCache[key] = { ...sessionsCache[key], ...data };
+          else sessionsCache[key] = data;
+        } else if (sessionsCache[key] && typeof sessionsCache[key] === "object") {
+          const field = subParts[1];
+          if (data === null) delete sessionsCache[key][field];
+          else sessionsCache[key][field] = data;
+        }
+      }
+
+      renderActiveSessions();
+
+      // Instant remote logout detection
+      if (myId && !isWritingOwnSession && localStorage.getItem(SEC_KEYS.sessionRegistered) === "1") {
+        if (!sessionsCache[myId]) {
+          await resetDeviceAndLogout("🚫 यह डिवाइस किसी अन्य एडमिन पैनल द्वारा रिमोटली लॉगआउट/हटा दिया गया है।", false);
+        }
+      }
+    }
+
+    async function fetchActiveSessions(isInitialCheck) {
+      if (!fbLoggedIn() || !isPanelUnlocked() || isWritingOwnSession) return;
+      try {
+        const r = await fbFetch("/admin_sessions.json?t=" + Date.now());
+        if (!r.ok) return;
+        const d = await r.json();
+        if (d && d.error) return;
+        sessionsCache = (d && typeof d === "object") ? d : {};
+        renderActiveSessions();
+
+        const myId = getMyDeviceId();
+        if (myId && !isWritingOwnSession && localStorage.getItem(SEC_KEYS.sessionRegistered) === "1" && !sessionsCache[myId]) {
+          await resetDeviceAndLogout(
+            isInitialCheck
+              ? "🚫 यह डिवाइस पहले ही किसी अन्य एडमिन पैनल से रिमोटली लॉगआउट/हटा दिया गया है।"
+              : "🚫 यह डिवाइस किसी अन्य एडमिन पैनल द्वारा रिमोटली लॉगआउट/हटा दिया गया है।",
+            false
+          );
+        }
+      } catch (e) {}
+    }
+
+    function renderActiveSessions() {
+      const listEl = document.getElementById("activeSessionsList");
+      const badgeEl = document.getElementById("sessionCountBadge");
+      if (!listEl || !badgeEl) return;
+
+      const myId = getMyDeviceId();
+      const entries = Object.entries(sessionsCache)
+        .filter(([, s]) => s && typeof s === "object")
+        .sort((a, b) => {
+          if (a[0] === myId) return -1;
+          if (b[0] === myId) return 1;
+          return (b[1].lastActiveTs || b[1].loginTs || 0) - (a[1].lastActiveTs || a[1].loginTs || 0);
+        });
+
+      badgeEl.textContent = `${entries.length} डिवाइस`;
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `<div class="empty">अभी कोई सक्रिय डिवाइस सेशन नहीं है।</div>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(([key, s]) => {
+        const isMe = key === myId || s.deviceId === myId;
+        const dName = s.deviceName || "अज्ञात डिवाइस";
+        const dId = s.deviceId || key;
+        const dTime = s.lastActive || s.loginTime || "-";
+        const loginTime = s.loginTime || dTime;
+        return `
+          <div class="session-row ${isMe ? "is-this-pc" : ""}">
+            <div>
+              <div>
+                <strong>🖥️ ${esc(dName)}</strong>
+                ${isMe ? `<span class="pill p-green" style="margin-left:5px;">यह PC</span>` : `<span class="pill p-amber" style="margin-left:5px;">अन्य डिवाइस</span>`}
+              </div>
+              <div class="item-meta">
+                🆔 <span style="font-family:monospace;">${esc(dId)}</span> |
+                🕒 लॉगिन: ${esc(loginTime)}
+                ${s.lastActive && s.lastActive !== loginTime ? ` | सक्रिय: ${esc(dTime)}` : ""}
+              </div>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="btn btn-sm btn-danger" data-sid="${esc(key)}" onclick="kickAdminSession(this.dataset.sid)">🚪 हटाएं (Logout)</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function kickAdminSession(targetId) {
+      if (!fbLoggedIn() || !targetId) return;
+      const myId = getMyDeviceId();
+      const target = sessionsCache[targetId];
+      const label = (target && target.deviceName) ? `${target.deviceName} (${targetId})` : targetId;
+      const isMe = targetId === myId;
+
+      const msg = isMe
+        ? `क्या आप इस वर्तमान डिवाइस "${label}" का सेशन हटाकर लॉगआउट व रीसेट करना चाहते हैं?`
+        : `क्या आप डिवाइस "${label}" को तुरंत रिमोटली लॉगआउट करना चाहते हैं?`;
+
+      if (!confirm(msg)) return;
+
+      try {
+        const r = await fbFetch(`/admin_sessions/${encodeURIComponent(targetId)}.json`, { method: "DELETE" });
+        if (!r.ok) throw new Error("DELETE_FAILED");
+        delete sessionsCache[targetId];
+        renderActiveSessions();
+        if (isMe) {
+          await resetDeviceAndLogout("🚪 इस PC का सेशन सफलतापूर्वक हटाया गया और डिवाइस रीसेट हो गया।", false);
+        } else {
+          toast(`✅ डिवाइस ${label} को रिमोटली लॉगआउट कर दिया गया!`);
+        }
+      } catch (e) {
+        alert("❌ डिवाइस हटाने में त्रुटि आई। इंटरनेट या Firebase Rules जांचें।");
+      }
+    }
+
     function saveAllLocal(skipCloudSync = false) {
       localStorage.setItem("shiva_ledger", JSON.stringify(ledger));
       localStorage.setItem("shiva_tx_history", JSON.stringify(txHistory));
@@ -1067,8 +2137,13 @@
       if (!skipCloudSync) scheduleCloudSync();
     }
 
-    function fbSaveSession(d) {
-      fbSession = { idToken: d.idToken, refreshToken: d.refreshToken, exp: Date.now() + (parseInt(d.expiresIn, 10) || 3600) * 1000 };
+    function fbSaveSession(d, emailOpt) {
+      fbSession = {
+        idToken: d.idToken,
+        refreshToken: d.refreshToken,
+        email: emailOpt || (fbSession && fbSession.email) || "",
+        exp: Date.now() + (parseInt(d.expiresIn, 10) || 3600) * 1000
+      };
       localStorage.setItem("shiva_fb_session", JSON.stringify(fbSession));
     }
     function fbLoggedIn() { return !!fbSession; }
@@ -1076,6 +2151,7 @@
       fbSession = null;
       localStorage.removeItem("shiva_fb_session");
       sessionStorage.removeItem("shiva_fb_session");
+      localStorage.removeItem(SEC_KEYS.sessionRegistered);
     }
 
     async function fbLogin(email, password) {
@@ -1085,7 +2161,7 @@
       });
       const d = await r.json();
       if (!r.ok || !d.idToken) throw new Error((d.error && d.error.message) || "LOGIN_FAILED");
-      fbSaveSession(d);
+      fbSaveSession(d, d.email || email);
       return true;
     }
 
@@ -1099,9 +2175,9 @@
         });
         const d = await r.json();
         if (!r.ok || !d.id_token) throw new Error("refresh");
-        fbSaveSession({ idToken: d.id_token, refreshToken: d.refresh_token, expiresIn: d.expires_in });
+        fbSaveSession({ idToken: d.id_token, refreshToken: d.refresh_token, expiresIn: d.expires_in }, fbSession.email);
         return fbSession.idToken;
-      } catch (e) { fbLogout(); updateCloudBadge(); return null; }
+      } catch (e) { fbLogout(); applyCloudLockState(); return null; }
     }
 
     async function fbFetch(path, opts) {
@@ -1121,8 +2197,8 @@
         if (logoutBtn) logoutBtn.style.opacity = "1";
       } else {
         pill.className = "cloud-pill cp-off";
-        pill.textContent = "🔴 ऑफ़लाइन (लॉगिन करने के लिए क्लिक करें)";
-        if (mStatus) { mStatus.textContent = "🔴 क्लाउड लॉगिन नहीं है — हिसाब सिर्फ़ इसी फ़ोन में है।"; mStatus.style.color = "var(--danger)"; }
+        pill.textContent = "🔴 क्लाउड लॉक है";
+        if (mStatus) { mStatus.textContent = "🔴 क्लाउड लॉगिन नहीं है — पहले Cloud Login करें।"; mStatus.style.color = "var(--danger)"; }
         if (logoutBtn) logoutBtn.style.opacity = "0.5";
       }
     }
@@ -1245,11 +2321,37 @@
         }
         if (d.shopUpiId) shopUpiId = d.shopUpiId;
         if (d.shopStatus) shopStatus = d.shopStatus;
-        saveAllLocal(true); // FIXED: Do not re-upload immediately after pulling from cloud
+        saveAllLocal(true);
         renderAll();
         if (isManual) alert("✅ क्लाउड से पूरा डेटा वापस लोड हो गया (" + (d.savedAt || "") + ")");
       } catch (e) {
         if (isManual) alert("❌ डेटा लोड करने में समस्या आई।");
+      }
+    }
+
+    async function performCloudLoginCore(email, pass) {
+      await fbLogin(email, pass);
+      applyCloudLockState();
+      await registerMySessionOnCloud();
+      startSessionMonitoring();
+      fetchLiveRequests();
+      fetchLiveChats(true);
+
+      const hasMeaningfulLocal = tokens.length > 0 || students.length > 0 || txHistory.length > 0 || udhaarList.length > 0 || expenses.length > 0 || monthlyLog.length > 0 || ledger.cash !== 0 || ledger.portal !== 0 || ledger.kamai !== 0;
+      if (!hasMeaningfulLocal) {
+        await pullVault(false);
+      } else {
+        const vr = await fbFetch("/admin_vault.json?shallow=true&t=" + Date.now());
+        const vd = await vr.json();
+        if (vd && !vd.error) {
+          if (confirm("☁️ क्लाउड पर पहले से डेटा मौजूद है!\n\n• क्लाउड का डेटा इस फोन/PC में लोड करने के लिए [OK] दबाएं।\n• इस डिवाइस के मौजूदा डेटा को क्लाउड पर सेव करने के लिए [Cancel] दबाएं।")) {
+            await pullVault(false);
+          } else {
+            await pushAllToCloud(false);
+          }
+        } else {
+          await pushAllToCloud(false);
+        }
       }
     }
 
@@ -1259,47 +2361,27 @@
       document.getElementById("cloudPass").value = "";
       if (!email || !pass) return alert("ईमेल और पासवर्ड डालें!");
       try {
-        await fbLogin(email, pass);
-        updateCloudBadge();
-        fetchLiveRequests();
-        fetchLiveChats(true);
-
-        const hasMeaningfulLocal = tokens.length > 0 || students.length > 0 || txHistory.length > 0 || udhaarList.length > 0 || expenses.length > 0 || monthlyLog.length > 0 || ledger.cash !== 0 || ledger.portal !== 0 || ledger.kamai !== 0;
-        if (!hasMeaningfulLocal) {
-          await pullVault(false);
-        } else {
-          const vr = await fbFetch("/admin_vault.json?shallow=true&t=" + Date.now());
-          const vd = await vr.json();
-          if (vd && !vd.error) {
-            if (confirm("☁️ क्लाउड पर पहले से डेटा मौजूद है!\n\n• क्लाउड का डेटा इस फोन में लोड करने के लिए [OK] दबाएं।\n• इस फोन के मौजूदा डेटा को क्लाउड पर सेव करने के लिए [Cancel] दबाएं।")) {
-              await pullVault(false);
-            } else {
-              await pushAllToCloud(false);
-            }
-          } else {
-            await pushAllToCloud(false);
-          }
-        }
+        await performCloudLoginCore(email, pass);
         toast("☁️ क्लाउड लॉगिन सफल!");
       } catch (e) {
-        const msg = e.message || "LOGIN_FAILED";
-        let hint = "";
-        if (msg.includes("INVALID_LOGIN_CREDENTIALS") || msg.includes("INVALID_PASSWORD") || msg.includes("EMAIL_NOT_FOUND")) {
-          hint = "\n👉 ईमेल या पासवर्ड गलत है। नीचे 'पासवर्ड रीसेट भेजें' बटन दबाकर नया पासवर्ड बना सकते हैं।";
-        } else if (msg.includes("referer") || msg.includes("REFERER") || msg.includes("BLOCKED")) {
-          hint = "\n👉 यह API Key केवल लाइव वेबसाइट पर काम करेगी, लोकल फाइल पर नहीं।";
-        } else if (msg.includes("TOO_MANY_ATTEMPTS")) {
-          hint = "\n👉 कई बार गलत कोशिश के कारण कुछ देर के लिए ब्लॉक है, थोड़ी देर बाद प्रयास करें।";
-        }
-        alert("❌ लॉगिन एरर: " + msg + hint);
+        alert(formatFirebaseLoginError(e.message || "LOGIN_FAILED"));
       }
     }
 
-    function manualCloudLogout() {
+    async function manualCloudLogout() {
       if (!fbLoggedIn()) return toast("ℹ️ आप पहले से क्लाउड से लॉगआउट हैं");
       if (!confirm("क्या आप क्लाउड से लॉगआउट करना चाहते हैं?")) return;
+      stopSessionMonitoring();
+      const myId = getMyDeviceId();
+      if (myId) {
+        try {
+          await fbFetch(`/admin_sessions/${encodeURIComponent(myId)}.json`, { method: "DELETE" });
+        } catch (e) {}
+      }
       fbLogout();
-      updateCloudBadge();
+      sessionsCache = {};
+      closeModal("settingsModal");
+      applyCloudLockState();
       fetchLiveRequests();
       fetchLiveChats(true);
       toast("🚪 क्लाउड से लॉगआउट हो गया");
@@ -1370,59 +2452,6 @@
       reader.readAsText(file);
       e.target.value = "";
     }
-
-    function unlockAdmin() {
-      const now = Date.now();
-      let lockUntil = parseInt(localStorage.getItem("shiva_lock_until") || "0", 10);
-      if (lockUntil > 0 && now >= lockUntil) {
-        // FIXED: Reset fail counter once lockout time expires
-        localStorage.setItem("shiva_pin_fails", "0");
-        localStorage.setItem("shiva_lock_until", "0");
-        lockUntil = 0;
-      }
-      if (now < lockUntil) {
-        return alert("⚠️ सुरक्षा कारणों से पैनल " + Math.ceil((lockUntil - now) / 60000) + " मिनट के लिए लॉक है!");
-      }
-      const entered = document.getElementById("adminPinInput").value.trim();
-      document.getElementById("adminPinInput").value = "";
-
-      if (!currentPin) {
-        if (!/^\d{4}$/.test(entered)) {
-          document.getElementById("pinError").textContent = "पहली बार 4-अंकों का नया पिन डालें (जैसे: 1234)।";
-          return;
-        }
-        currentPin = entered;
-        localStorage.setItem("shiva_admin_pin", entered);
-        alert("✅ आपका नया 4-अंकों का पिन सेट हो गया है। इसे याद रखें।");
-      }
-      if (currentPin && entered === currentPin) {
-        localStorage.setItem("shiva_pin_fails", "0");
-        localStorage.setItem("shiva_lock_until", "0");
-        document.getElementById("pinScreen").classList.remove("show");
-        document.getElementById("pinError").textContent = "";
-        sessionStorage.setItem("shiva_unlocked_ok", "1");
-        resetIdleTimer();
-        fetchLiveRequests();
-        fetchLiveChats(true);
-      } else {
-        const fails = parseInt(localStorage.getItem("shiva_pin_fails") || "0", 10) + 1;
-        localStorage.setItem("shiva_pin_fails", String(fails));
-        document.getElementById("pinError").textContent = "गलत पिन! कृपया पुनः प्रयास करें।";
-        if (fails >= 3) {
-          localStorage.setItem("shiva_lock_until", String(Date.now() + 5 * 60 * 1000));
-          alert("🚫 3 बार गलत पिन! पैनल 5 मिनट के लिए लॉक हो गया है।");
-        }
-      }
-    }
-
-    function lockAdmin() {
-      // FIXED: Only lock the PIN screen; keep Firebase Cloud login active
-      sessionStorage.removeItem("shiva_unlocked_ok");
-      clearTimeout(idleTimer);
-      document.getElementById("pinScreen").classList.add("show");
-      document.getElementById("adminPinInput").value = "";
-    }
-    document.getElementById("adminPinInput").addEventListener("keydown", e => { if (e.key === "Enter") unlockAdmin(); });
 
     let idleTimer = null;
     function resetIdleTimer() {
@@ -1553,6 +2582,7 @@
 
     function openSettings() {
       updateCloudBadge();
+      document.getElementById("cloudEmail").value = (fbSession && fbSession.email) || "shiva.csc3@gmail.com";
       document.getElementById("cfgShopStatus").value = shopStatus;
       document.getElementById("cfgUpi").value = shopUpiId;
       document.getElementById("cfgShopName").value = whiteCfg.shopName || "";
@@ -1579,12 +2609,12 @@
     }
     function closeModal(id) { document.getElementById(id).classList.remove("show"); }
 
-    function saveAllSettings() {
+    async function saveAllSettings() {
       const newPin = document.getElementById("newPinInput").value.trim();
       if (newPin) {
-        if (!/^\d{4}$/.test(newPin)) return alert("नया पिन केवल 4-अंकों का नंबर होना चाहिए!");
-        currentPin = newPin;
-        localStorage.setItem("shiva_admin_pin", newPin);
+        if (!/^\d{6}$/.test(newPin)) return alert("नया YONO PIN केवल 6-अंकों का नंबर होना चाहिए!");
+        const newHash = await sha256Hex(newPin);
+        localStorage.setItem(SEC_KEYS.yonoPinHash, newHash);
       }
       const newUpi = document.getElementById("cfgUpi").value.trim();
       if (newUpi && !UPI_RE.test(newUpi)) return alert("सही UPI ID लिखें (जैसे 9301034208@ybl)");
@@ -1912,7 +2942,6 @@
       const tkStr = String(removed.token);
       tokens.splice(idx, 1);
 
-      // FIXED: Reverse linked cash/kamai & txHistory entries cleanly
       const linkedTxs = txHistory.filter(tx => String(tx.tokenRef || "") === tkStr || tx.type === ("टोकन #" + tkStr));
       if (linkedTxs.length > 0 && confirm(`इस टोकन से जुड़े ₹${linkedTxs.reduce((s, x) => s + Number(x.amt || 0), 0)} कैश व कमाई को आज के हिसाब से भी घटा दें?`)) {
         linkedTxs.forEach(tx => {
@@ -1936,7 +2965,7 @@
       const reqCount = document.getElementById("reqCount");
       if (!isPanelUnlocked() || !fbLoggedIn()) {
         reqCount.textContent = "0";
-        reqDiv.innerHTML = `<div class="empty">🔐 ऑनलाइन रिक्वेस्ट देखने के लिए ऊपर <strong>⚙️ सेटिंग्स</strong> में जाकर <strong>क्लाउड लॉगिन</strong> करें।</div>`;
+        reqDiv.innerHTML = `<div class="empty">🔐 ऑनलाइन रिक्वेस्ट देखने के लिए <strong>Cloud Login</strong> करें।</div>`;
         return;
       }
       try {
@@ -2002,7 +3031,7 @@
       const badgeEl = document.getElementById("chatUnreadBadge");
       if (!isPanelUnlocked() || !fbLoggedIn()) {
         badgeEl.style.display = "none";
-        noticeEl.innerHTML = `<div class="empty" style="margin-bottom:10px;">🔐 लाइव चैट देखने व जवाब देने के लिए ऊपर <strong>⚙️ सेटिंग्स</strong> में जाकर <strong>क्लाउड लॉगिन</strong> करें।</div>`;
+        noticeEl.innerHTML = `<div class="empty" style="margin-bottom:10px;">🔐 लाइव चैट देखने व जवाब देने के लिए <strong>Cloud Login</strong> करें।</div>`;
         return;
       }
       if (isSendingChatReply && !forceRenderWindow) return;
@@ -2169,7 +3198,6 @@
         isSendingChatReply = false;
         fetchLiveChats(true);
       } catch (err) {
-        // FIXED: Remove failed optimistic message so admin isn't misled
         if (liveChatsCache[cid] && liveChatsCache[cid].messages) {
           delete liveChatsCache[cid].messages[tmpKey];
         }
@@ -2726,7 +3754,6 @@
       ledger.kamai = 0;
       txHistory = [];
       expenses = [];
-      // FIXED: Clear note counter inputs on new day
       document.querySelectorAll(".note-in").forEach(i => { i.value = ""; });
       saveAllLocal();
       renderAll();
@@ -2756,17 +3783,10 @@
       updateCloudBadge();
     }
 
-
-    // ===== Admin PIN protection for changes =====
+    // ===== YONO 6-Digit PIN protection for sensitive changes =====
     let pinConfirmAction = null, pinConfirmCancel = null;
     function requirePin(action, onCancel) {
-      if (!currentPin) { action(); return; }
-      const lockUntil = parseInt(localStorage.getItem("shiva_lock_until") || "0", 10);
-      if (Date.now() < lockUntil) {
-        alert("⚠️ सुरक्षा कारणों से पैनल अभी लॉक है!");
-        if (onCancel) onCancel();
-        return;
-      }
+      if (!getYonoPinHash()) { action(); return; }
       pinConfirmAction = action;
       pinConfirmCancel = onCancel || null;
       document.getElementById("pinConfirmInput").value = "";
@@ -2781,31 +3801,34 @@
       pinConfirmAction = null; pinConfirmCancel = null;
       if (cb) cb();
     }
-    function submitPinConfirm() {
+    async function submitPinConfirm() {
       const entered = document.getElementById("pinConfirmInput").value.trim();
       document.getElementById("pinConfirmInput").value = "";
-      if (entered === currentPin) {
-        localStorage.setItem("shiva_pin_fails", "0");
+      if (!/^\d{6}$/.test(entered)) {
+        document.getElementById("pinConfirmError").textContent = "कृपया पूरे 6-अंकों का PIN डालें।";
+        return;
+      }
+      const enteredHash = await sha256Hex(entered);
+      if (enteredHash === getYonoPinHash()) {
+        localStorage.setItem(SEC_KEYS.yonoPinFails, "0");
         const act = pinConfirmAction;
         document.getElementById("pinConfirmModal").classList.remove("show");
         pinConfirmAction = null; pinConfirmCancel = null;
         if (act) act();
       } else {
-        const fails = parseInt(localStorage.getItem("shiva_pin_fails") || "0", 10) + 1;
-        localStorage.setItem("shiva_pin_fails", String(fails));
-        document.getElementById("pinConfirmError").textContent = "गलत पिन! कृपया पुनः प्रयास करें।";
+        const fails = parseInt(localStorage.getItem(SEC_KEYS.yonoPinFails) || "0", 10) + 1;
+        localStorage.setItem(SEC_KEYS.yonoPinFails, String(fails));
         if (fails >= 3) {
-          localStorage.setItem("shiva_lock_until", String(Date.now() + 5 * 60 * 1000));
-          document.getElementById("pinConfirmModal").classList.remove("show");
           pinConfirmAction = null; pinConfirmCancel = null;
-          alert("🚫 3 बार गलत पिन! पैनल 5 मिनट के लिए लॉक हो गया है।");
-          lockAdmin();
+          await resetDeviceAndLogout("🚫 3 बार गलत PIN डालने के कारण यह डिवाइस ऑटो-लॉगआउट और रीसेट कर दिया गया है।", true);
+        } else {
+          document.getElementById("pinConfirmError").textContent = `❌ गलत पिन! (${3 - fails} प्रयास बाकी)`;
         }
       }
     }
     document.getElementById("pinConfirmInput").addEventListener("keydown", e => { if (e.key === "Enter") submitPinConfirm(); });
 
-    // जिन कामों में बदलाव/डिलीट/रीस्टोर होता है, उन पर PIN लगाया गया है
+    // जिन कामों में बदलाव/डिलीट/रीस्टोर होता है, उन पर 6-अंकों का YONO PIN लगाया गया है
     ["saveAllSettings", "resetWebsiteContentDefaults", "manualCloudLogout", "manualCloudRestore",
      "restoreJsonBackup", "editRateItem", "delRateItem", "delToken", "delBankTx", "delStudent",
      "delExpense", "resetAllMonthlyFees", "deleteChatThread", "startNewDay"
@@ -2820,13 +3843,36 @@
       };
     });
 
-    if (sessionStorage.getItem("shiva_unlocked_ok") === "1") {
+    // ===== Boot Sequence =====
+    wireYonoDigits("yonoSetupDigits", () => {
+      const firstBox = document.querySelector("#yonoConfirmDigits .yono-digit");
+      if (firstBox) firstBox.focus();
+    });
+    wireYonoDigits("yonoConfirmDigits", saveYonoPinSetup);
+    wireYonoDigits("yonoLoginDigits", unlockAdmin);
+
+    renderAll();
+
+    if (!isPcRegistered()) {
+      applyCloudLockState();
+      showSecurityStep("step1");
+    } else if (!getYonoPinHash()) {
+      applyCloudLockState();
+      showSecurityStep("step2Setup");
+    } else if (sessionStorage.getItem(SEC_KEYS.unlockedOk) === "1") {
       document.getElementById("pinScreen").classList.remove("show");
       resetIdleTimer();
+      applyCloudLockState();
+      if (fbLoggedIn()) {
+        ensureSessionAndStartMonitoring();
+        fetchLiveRequests();
+        fetchLiveChats(true);
+      }
+    } else {
+      applyCloudLockState();
+      showSecurityStep("step2Login");
     }
-    renderAll();
-    fetchLiveRequests();
-    fetchLiveChats(true);
+
     setInterval(() => {
       if (isPanelUnlocked() && fbLoggedIn()) {
         fetchLiveRequests();
