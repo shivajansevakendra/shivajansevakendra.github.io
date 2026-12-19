@@ -141,6 +141,8 @@
     .msg-admin{border-left:3px solid var(--success);background:#f0fdf4}
     .msg-user{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:3px}
     .msg-time{font-size:.68rem;opacity:.72;margin-top:3px;display:block}
+    .msg-link{display:inline-block;margin-top:6px;padding:6px 11px;border-radius:8px;background:#15803d;color:#fff;text-decoration:none;font-size:.78rem;font-weight:700}
+    .msg-link:hover{background:#166534}
     .chat-live-form{background:#fffbeb;border-top:1px solid #fde68a;padding:8px 10px;display:none;gap:6px;flex-direction:column}
     .chat-live-tools{display:none;justify-content:space-between;align-items:center;padding:5px 10px;background:#f0fdf4;border-top:1px solid #bbf7d0;font-size:.75rem;color:#166534;font-weight:700}
     .chat-input-bar{display:flex;gap:6px;padding:8px 10px;background:#fff;border-top:1px solid var(--border)}
@@ -446,6 +448,9 @@
     function safeChatPathId() {
       const clean = String(chatId || "").replace(/[^a-zA-Z0-9_-]/g, "");
       return /^chat_[a-zA-Z0-9_-]{16,64}$/.test(clean) ? encodeURIComponent(clean) : "";
+    }
+    function safeWaUrl(url) {
+      return /^https:\/\/wa\.me\/[0-9]{10,15}\?text=.+$/.test(String(url || "")) ? url : "";
     }
 
     function isShopOpenNow(mode) {
@@ -756,7 +761,7 @@
       document.getElementById("chatUserName").focus();
     }
     function startFreshLiveChat() {
-      if (!confirm("क्या नई चैट शुरू करनी है?")) return;
+      if (!confirm("क्या नई लाइव चैट शुरू करनी है?")) return;
       chatId = ""; liveMsgs = []; lastLiveChatSig = ""; replyPrivacyNoticeShown = false;
       localStorage.removeItem("shiva_live_chat_id");
       localStorage.removeItem("shiva_chat_user_name");
@@ -791,7 +796,12 @@
       const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 65;
       box.innerHTML = [...localBotMsgs, ...liveMsgs].map(m => {
         const cls = m.sender === "user" ? "msg-user" : (m.sender === "admin" ? "msg-admin" : "msg-bot");
-        return `<div class="msg-b ${cls}">${m.sender === "admin" ? "👨‍💼 संचालक: " : ""}${esc(m.text)}${m.time ? `<span class="msg-time">${esc(m.time)}</span>` : ""}</div>`;
+        const prefix = m.sender === "admin" ? "👨‍💼 संचालक: " : "";
+        const safeUrl = safeWaUrl(m.waUrl);
+        const linkHtml = safeUrl
+          ? `<div><a class="msg-link" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">📲 WhatsApp पर भेजें</a></div>`
+          : "";
+        return `<div class="msg-b ${cls}">${prefix}${esc(m.text)}${linkHtml}${m.time ? `<span class="msg-time">${esc(m.time)}</span>` : ""}</div>`;
       }).join("");
       if (forceScroll || nearBottom) box.scrollTop = box.scrollHeight;
     }
@@ -827,18 +837,28 @@
       if (!sid) return;
       const msgObj = { sender:"user", text:text.slice(0, 390), time:nowTime, ts:Date.now() };
       liveMsgs.push(msgObj); lastLiveChatSig = `${liveMsgs.length}:${msgObj.ts}`; renderChatMessages(true);
+      const waNum = "91" + normalizePhone10(cfg.phone);
+      const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(`नमस्ते ${cfg.shopName}, मेरा नाम ${uName} है। संदेश: ${text}`)}`;
       try {
         await fetch(`${FIREBASE_URL}/live_chats/${sid}.json`, {
           method:"PATCH", headers:{ "Content-Type":"application/json" },
           body: JSON.stringify({ name:uName.slice(0, 50), mobile:uMob.slice(0, 15), unreadAdmin:true, updatedAt:new Date().toLocaleString("hi-IN"), updatedTs:Date.now() })
         });
         await fetch(`${FIREBASE_URL}/live_chats/${sid}/messages.json`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(msgObj) });
-        const waNum = "91" + normalizePhone10(cfg.phone);
-        const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(`नमस्ते ${cfg.shopName}, मेरा नाम ${uName} है। संदेश: ${text}`)}`;
-        localBotMsgs.push({ sender:"bot", text:`✅ संदेश संचालक तक पहुँच गया है। जवाब WhatsApp या कॉल पर मिलेगा:\n${waUrl}`, time:nowTime });
+        localBotMsgs.push({
+          sender:"bot",
+          text:"✅ संदेश संचालक तक पहुँच गया है। जवाब WhatsApp या कॉल पर मिलेगा।",
+          waUrl,
+          time:nowTime
+        });
         renderChatMessages(true);
       } catch (err) {
-        localBotMsgs.push({ sender:"bot", text:"⚠️ संदेश भेजने में इंटरनेट समस्या आई। कृपया नीचे WhatsApp से संपर्क करें।", time:nowTime });
+        localBotMsgs.push({
+          sender:"bot",
+          text:"⚠️ संदेश भेजने में इंटरनेट समस्या आई। कृपया WhatsApp से संपर्क करें।",
+          waUrl,
+          time:nowTime
+        });
         renderChatMessages(true);
       }
     }
