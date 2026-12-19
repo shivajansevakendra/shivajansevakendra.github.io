@@ -20,7 +20,10 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </noscript>
 
   <script type="application/ld+json">
   {
@@ -50,7 +53,7 @@
       --primary-dark: #1d4ed8;
       --navy: #091e3a;
       --coaching: #0f766e;
-      --success: #16a34a;
+      --success: #15803d;
       --danger: #dc2626;
       --warning: #d97706;
       --shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
@@ -176,7 +179,7 @@
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-coaching { background: var(--coaching); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-gold { background: #d97706; color: #fff; }
+    .btn-gold { background: #b45309; color: #fff; }
     .btn-white { background: #ffffff; color: var(--navy); }
     .btn-outline { background: #f8fafc; color: var(--text); border: 1.5px solid #cbd5e1; }
 
@@ -522,7 +525,7 @@
 
   <header>
     <div class="brand-wrap">
-      <img src="logo.png" alt="शिवा जन सेवा केंद्र लोगो" onerror="this.style.display='none'" />
+      <img src="logo-small.webp" width="38" height="38" alt="शिवा जन सेवा केंद्र लोगो" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logo.png';}else{this.style.display='none';}" />
       <div>
         <div class="logo-title" id="hdrShopName">शिवा जन सेवा केंद्र, दौलतपुर</div>
         <div class="logo-sub" id="hdrSub">डांडगांव, उदयपुर (सरगुजा) | मो. 9301034208</div>
@@ -719,7 +722,7 @@
   <div id="printArea"></div>
 
   <!-- Local QR code generator (falls back automatically to QR API if offline/blocked) -->
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 
   <script>
     const FIREBASE_URL = "https://shiva-csc-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -1711,7 +1714,7 @@
     document.getElementById("publicTokenInput").addEventListener("keydown", e => { if (e.key === "Enter") searchPublicToken(); });
     document.getElementById("coachMobileInput").addEventListener("keydown", e => { if (e.key === "Enter") searchCoachingPortal(); });
 
-    loadPublicData();
+    window.addEventListener("DOMContentLoaded", loadPublicData);
   </script>
 </body>
 </html>
