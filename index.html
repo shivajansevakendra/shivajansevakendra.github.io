@@ -9,11 +9,16 @@
   <meta name="geo.region" content="IN-CT" />
   <meta name="geo.placename" content="Daulatpur, Dandgaon, Udaipur, Surguja, Chhattisgarh" />
 
-  <!-- Open Graph / Social Share -->
+  <!-- Open Graph / WhatsApp / Twitter Share -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="hi_IN" />
   <meta property="og:title" content="शिवा जन सेवा केंद्र एवं शिवा कोचिंग क्लासेस - दौलतपुर, उदयपुर (सरगुजा)" />
   <meta property="og:description" content="आय, जाति, निवास प्रमाण पत्र, पैन कार्ड, आयुष्मान कार्ड, आधार बैंकिंग (AEPS), लाइव टोकन ट्रैकर एवं शिवा कोचिंग क्लासेस पोर्टल।" />
+  <meta property="og:image" content="https://shivajansevakendra.github.io/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="शिवा जन सेवा केंद्र - दौलतपुर, उदयपुर (सरगुजा)" />
+  <meta name="twitter:description" content="सभी सरकारी ऑनलाइन सेवाएँ, लाइव टोकन ट्रैकर एवं शिवा कोचिंग क्लासेस पोर्टल।" />
+  <meta name="twitter:image" content="https://shivajansevakendra.github.io/logo.png" />
 
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
@@ -21,15 +26,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  </noscript>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "शिवा जन सेवा केंद्र एवं शिवा कोचिंग क्लासेस",
+    "image": "https://shivajansevakendra.github.io/logo.png",
     "telephone": "+91-9301034208",
     "address": {
       "@type": "PostalAddress",
@@ -43,481 +47,126 @@
   </script>
 
   <style>
-    :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --navy: #091e3a;
-      --coaching: #0f766e;
-      --success: #15803d;
-      --danger: #dc2626;
-      --warning: #d97706;
-      --shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
+    :root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#475569;--border:#e2e8f0;--primary:#2563eb;--primary-dark:#1d4ed8;--navy:#091e3a;--coaching:#0f766e;--success:#15803d;--danger:#dc2626;--warning:#d97706;--shadow:0 3px 12px rgba(15,23,42,.06);--radius:14px}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans Devanagari',system-ui,sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:84px}
+    header{background:#fff;border-bottom:2px solid var(--border);padding:10px 5%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:900;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    .brand-wrap{display:flex;align-items:center;gap:10px}
+    .brand-wrap img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #cbd5e1}
+    .logo-title{font-size:1.08rem;font-weight:800;color:var(--navy);line-height:1.2}
+    .logo-sub{font-size:.75rem;color:var(--muted);font-weight:600}
+    .header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    nav a{text-decoration:none;color:#334155;font-weight:700;font-size:.86rem}
+    nav a:hover{color:var(--primary)}
+    .shop-pill{padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+    .shop-open{background:#dcfce7;color:#166534;border:1px solid #86efac}
+    .shop-closed{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+    .notice-bar{background:linear-gradient(90deg,#b45309,#c2410c);color:#fff;padding:7px 0;font-size:.85rem;font-weight:600;overflow:hidden;white-space:nowrap}
+    .notice-track{display:inline-block;padding-left:100%;animation:shiva-marquee 26s linear infinite}
+    .notice-bar:hover .notice-track{animation-play-state:paused}
+    @keyframes shiva-marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+    @media (prefers-reduced-motion:reduce){.notice-track{animation:none;padding-left:12px;white-space:normal}}
+    .hero{background:linear-gradient(135deg,#091e3a 0%,#1e3a8a 100%);color:#fff;text-align:center;padding:36px 16px 56px}
+    .hero-badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(253,230,138,.45);color:#fde68a;padding:4px 14px;border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:10px}
+    .hero h1{font-size:1.8rem;font-weight:800;margin-bottom:8px}
+    .hero p{max-width:700px;margin:0 auto 18px;font-size:.92rem;color:#e2e8f0}
+    .hero-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+    .container{max-width:1120px;margin:0 auto;padding:18px 16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:18px}
+    .hero-overlap{margin-top:-36px;position:relative;z-index:20;border-top:4px solid var(--primary)}
+    .card-title{font-size:1.15rem;font-weight:800;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:7px}
+    .card-sub{font-size:.87rem;color:var(--muted);margin-bottom:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;min-height:42px;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:none;transition:.15s}
+    .btn:disabled{opacity:.65;cursor:not-allowed}
+    .btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-dark)}
+    .btn-coaching{background:var(--coaching);color:#fff}
+    .btn-success{background:var(--success);color:#fff}
+    .btn-gold{background:#b45309;color:#fff}
+    .btn-white{background:#fff;color:var(--navy)}
+    .btn-outline{background:#f8fafc;color:var(--text);border:1.5px solid #cbd5e1}
+    .search-row{display:flex;flex-wrap:wrap;gap:10px}
+    .search-row input{flex:1 1 230px}
+    input,select,textarea{width:100%;padding:10px 13px;min-height:42px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:.94rem;background:#fff;color:var(--text)}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)}
+    .result-box{margin-top:14px;padding:15px;border-radius:12px;background:#f8fafc;border:1.5px solid #cbd5e1}
+    .result-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px dashed #cbd5e1;margin-bottom:12px}
+    .stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+    .step{text-align:center;padding:9px 6px;border-radius:9px;font-size:.82rem;font-weight:700;background:#e2e8f0;color:#64748b}
+    .step.done{background:#dcfce7;color:#166534;border:1.5px solid #22c55e}
+    .step.curr{background:#dbeafe;color:#1e40af;border:1.5px solid #3b82f6}
+    .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+    .info-cell{background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:.86rem}
+    .info-cell span{display:block;font-size:.76rem;color:var(--muted)}
+    .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700}
+    .p-blue{background:#dbeafe;color:#1e40af}.p-green{background:#dcfce7;color:#166534}.p-red{background:#fee2e2;color:#991b1b}.p-amber{background:#fef3c7;color:#92400e}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+    .service-card{background:#fff;border:1px solid var(--border);border-top:3px solid var(--primary);border-radius:12px;padding:15px;cursor:pointer;transition:.2s}
+    .service-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .service-card:focus-visible,.rate-item:focus-visible{outline:2.5px solid var(--primary);outline-offset:2px}
+    .service-card h3{font-size:1rem;margin-bottom:5px;color:var(--navy)}
+    .service-card p{font-size:.86rem;color:var(--muted)}
+    .rate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+    .rate-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 13px;cursor:pointer;transition:.15s}
+    .rate-item:hover{border-color:var(--primary);background:#eff6ff}
+    .rate-name{font-weight:700;font-size:.9rem;color:var(--text)}
+    .rate-note{font-size:.76rem;color:var(--muted);display:block}
+    .rate-price{background:#dcfce7;color:#166534;font-weight:800;font-size:.92rem;padding:4px 10px;border-radius:999px;white-space:nowrap}
+    .doc-item{padding:10px 0;border-bottom:1px solid var(--border);font-size:.88rem;color:var(--muted)}
+    .doc-item:last-child{border-bottom:none}
+    .doc-item strong{display:block;color:var(--text)}
+    .fg{margin-bottom:11px}
+    .fg label{display:block;font-size:.84rem;font-weight:700;margin-bottom:4px;color:#334155}
+    .hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+    .hw-box{background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:11px 13px;margin-bottom:8px}
+    .hw-box h4{font-size:.92rem;color:#115e59}
+    .hw-box p{font-size:.85rem;margin-top:3px;white-space:pre-wrap}
+    .empty-msg{padding:12px;text-align:center;color:var(--muted);background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;font-size:.88rem}
+    .map-box{display:none;margin-bottom:12px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:11px;padding:10px 12px;text-align:center}
+    footer{background:var(--navy);color:#cbd5e1;text-align:center;padding:22px 16px 95px;font-size:.84rem;margin-top:20px}
+    .sticky-bar{position:fixed;bottom:0;left:0;width:100%;display:flex;z-index:990;box-shadow:0 -3px 12px rgba(15,23,42,.14);border-top:2px solid #d97706}
+    .sticky-bar a{flex:1;text-align:center;padding:13px 10px;font-weight:800;font-size:.95rem;text-decoration:none;color:#fff}
+    .sticky-bar a:first-child{background:var(--navy)}
+    .sticky-bar a:last-child{background:var(--success)}
+    .chat-fab{position:fixed;bottom:62px;right:14px;z-index:1000;background:linear-gradient(135deg,#2563eb,#0f766e);color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 16px;font-size:.88rem;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(15,23,42,.25);display:flex;align-items:center;gap:6px}
+    .chat-drawer{position:fixed;bottom:62px;right:14px;width:min(375px,calc(100vw - 24px));height:min(510px,78vh);background:#fff;border:1.5px solid #cbd5e1;border-radius:16px;box-shadow:0 18px 40px rgba(15,23,42,.26);z-index:1001;display:none;flex-direction:column;overflow:hidden}
+    .chat-drawer.open{display:flex}
+    .chat-head{background:linear-gradient(135deg,#091e3a,#1d4ed8);color:#fff;padding:11px 14px;display:flex;justify-content:space-between;align-items:center}
+    .chat-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#f8fafc;border-bottom:1px solid var(--border)}
+    .chat-chip{white-space:nowrap;padding:5px 10px;border-radius:999px;border:1px solid #bfdbfe;background:#eff6ff;color:#1e40af;font-size:.76rem;font-weight:700;cursor:pointer}
+    .chat-msgs{flex:1;overflow-y:auto;padding:12px;background:#f1f5f9;display:flex;flex-direction:column;gap:8px}
+    .msg-b{max-width:86%;padding:9px 12px;border-radius:12px;font-size:.85rem;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+    .msg-bot,.msg-admin{align-self:flex-start;background:#fff;color:var(--text);border:1px solid var(--border);border-bottom-left-radius:3px}
+    .msg-admin{border-left:3px solid var(--success);background:#f0fdf4}
+    .msg-user{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:3px}
+    .msg-time{font-size:.68rem;opacity:.72;margin-top:3px;display:block}
+    .chat-live-form{background:#fffbeb;border-top:1px solid #fde68a;padding:8px 10px;display:none;gap:6px;flex-direction:column}
+    .chat-live-tools{display:none;justify-content:space-between;align-items:center;padding:5px 10px;background:#f0fdf4;border-top:1px solid #bbf7d0;font-size:.75rem;color:#166534;font-weight:700}
+    .chat-input-bar{display:flex;gap:6px;padding:8px 10px;background:#fff;border-top:1px solid var(--border)}
+    .chat-input-bar input{min-height:38px;padding:7px 10px;font-size:.88rem}
+    .chat-input-bar button{min-height:38px;padding:7px 13px;border-radius:9px;border:none;background:var(--primary);color:#fff;font-weight:700;cursor:pointer}
+    #printArea{display:none}
+    @media print{
+      body>*:not(#printArea){display:none!important}
+      #printArea{display:block!important;padding:16px;color:#000}
+      .print-box{max-width:600px;margin:0 auto;border:2px solid #000;padding:16px;border-radius:8px}
+      .print-head{text-align:center;border-bottom:2px dashed #000;padding-bottom:10px;margin-bottom:12px}
+      .print-table{width:100%;border-collapse:collapse;margin-bottom:12px}
+      .print-table td,.print-table th{border:1px solid #444;padding:6px 9px;text-align:left;font-size:13.5px}
+      .print-qrs{display:flex;justify-content:space-around;align-items:center;gap:12px;margin:12px 0;text-align:center}
+      .print-qr-box{border:1px solid #999;padding:6px 10px;border-radius:6px;font-size:11px}
+      .print-foot{text-align:center;font-size:12px;border-top:1px dashed #000;padding-top:8px}
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Devanagari', system-ui, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 84px; }
-
-    header {
-      background: #ffffff;
-      border-bottom: 2px solid var(--border);
-      padding: 10px 5%;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-    }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .brand-wrap img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid #cbd5e1; }
-    .logo-title { font-size: 1.08rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
-    .logo-sub { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-
-    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    nav { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-    nav a { text-decoration: none; color: #334155; font-weight: 700; font-size: 0.86rem; }
-    nav a:hover { color: var(--primary); }
-
-    .shop-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-    .shop-open { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .shop-closed { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-
-    .notice-bar {
-      background: linear-gradient(90deg, #b45309, #c2410c);
-      color: #ffffff;
-      padding: 7px 0;
-      font-size: 0.85rem;
-      font-weight: 600;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-    .notice-track {
-      display: inline-block;
-      padding-left: 100%;
-      animation: shiva-marquee 26s linear infinite;
-    }
-    .notice-bar:hover .notice-track { animation-play-state: paused; }
-    @keyframes shiva-marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .notice-track { animation: none; padding-left: 12px; white-space: normal; }
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #091e3a 0%, #1e3a8a 100%);
-      color: #fff;
-      text-align: center;
-      padding: 36px 16px 56px;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(253, 230, 138, 0.45);
-      color: #fde68a;
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .hero h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
-    .hero p { max-width: 700px; margin: 0 auto 18px; font-size: 0.92rem; color: #e2e8f0; }
-    .hero-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-
-    .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-    .hero-overlap { margin-top: -36px; position: relative; z-index: 20; border-top: 4px solid var(--primary); }
-
-    .card-title { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 4px; display: flex; align-items: center; gap: 7px; }
-    .card-sub { font-size: 0.87rem; color: var(--muted); margin-bottom: 14px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      min-height: 42px;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      transition: 0.15s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-coaching { background: var(--coaching); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-gold { background: #b45309; color: #fff; }
-    .btn-white { background: #ffffff; color: var(--navy); }
-    .btn-outline { background: #f8fafc; color: var(--text); border: 1.5px solid #cbd5e1; }
-
-    .search-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .search-row input { flex: 1 1 230px; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 13px;
-      min-height: 42px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.94rem;
-      background: #fff;
-      color: var(--text);
-    }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
-
-    .result-box {
-      margin-top: 14px;
-      padding: 15px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-    }
-    .result-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed #cbd5e1;
-      margin-bottom: 12px;
-    }
-    .stepper {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-    .step {
-      text-align: center;
-      padding: 9px 6px;
-      border-radius: 9px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: #e2e8f0;
-      color: #64748b;
-    }
-    .step.done { background: #dcfce7; color: #166534; border: 1.5px solid #22c55e; }
-    .step.curr { background: #dbeafe; color: #1e40af; border: 1.5px solid #3b82f6; }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 8px;
-      margin: 10px 0;
-    }
-    .info-cell { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; font-size: 0.86rem; }
-    .info-cell span { display: block; font-size: 0.76rem; color: var(--muted); }
-
-    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .p-blue { background: #dbeafe; color: #1e40af; }
-    .p-green { background: #dcfce7; color: #166534; }
-    .p-red { background: #fee2e2; color: #991b1b; }
-    .p-amber { background: #fef3c7; color: #92400e; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-
-    .service-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--primary);
-      border-radius: 12px;
-      padding: 15px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .service-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-    .service-card:focus-visible, .rate-item:focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; }
-    .service-card h3 { font-size: 1rem; margin-bottom: 5px; color: var(--navy); }
-    .service-card p { font-size: 0.86rem; color: var(--muted); }
-
-    .rate-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
-    .rate-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 13px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .rate-item:hover { border-color: var(--primary); background: #eff6ff; }
-    .rate-name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
-    .rate-note { font-size: 0.76rem; color: var(--muted); display: block; }
-    .rate-price {
-      background: #dcfce7;
-      color: #166534;
-      font-weight: 800;
-      font-size: 0.92rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .doc-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
-    .doc-item:last-child { border-bottom: none; }
-    .doc-item strong { display: block; color: var(--text); }
-
-    .fg { margin-bottom: 11px; }
-    .fg label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
-
-    .hp-field {
-      position: absolute;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .hw-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 11px 13px; margin-bottom: 8px; }
-    .hw-box h4 { font-size: 0.92rem; color: #115e59; }
-    .hw-box p { font-size: 0.85rem; margin-top: 3px; white-space: pre-wrap; }
-
-    .empty-msg { padding: 12px; text-align: center; color: var(--muted); background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; font-size: 0.88rem; }
-
-    .map-box {
-      display: none;
-      margin-bottom: 12px;
-      background: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      border-radius: 11px;
-      padding: 10px 12px;
-      text-align: center;
-    }
-
-    footer {
-      background: var(--navy);
-      color: #cbd5e1;
-      text-align: center;
-      padding: 22px 16px;
-      padding-bottom: 95px;
-      font-size: 0.84rem;
-      margin-top: 20px;
-    }
-
-    .sticky-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      display: flex;
-      z-index: 990;
-      box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.14);
-      border-top: 2px solid #d97706;
-    }
-    .sticky-bar a {
-      flex: 1;
-      text-align: center;
-      padding: 13px 10px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      text-decoration: none;
-      color: #fff;
-    }
-    .sticky-bar a:first-child { background: var(--navy); }
-    .sticky-bar a:last-child { background: var(--success); }
-
-    .chat-fab {
-      position: fixed;
-      bottom: 62px;
-      right: 14px;
-      z-index: 1000;
-      background: linear-gradient(135deg, #2563eb, #0f766e);
-      color: #fff;
-      border: 2px solid #fff;
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .chat-drawer {
-      position: fixed;
-      bottom: 62px;
-      right: 14px;
-      width: min(375px, calc(100vw - 24px));
-      height: min(510px, 78vh);
-      background: #fff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 16px;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.26);
-      z-index: 1001;
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .chat-drawer.open { display: flex; }
-    .chat-head {
-      background: linear-gradient(135deg, #091e3a, #1d4ed8);
-      color: #fff;
-      padding: 11px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .chat-chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 8px 10px;
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
-    }
-    .chat-chip {
-      white-space: nowrap;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid #bfdbfe;
-      background: #eff6ff;
-      color: #1e40af;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chat-msgs {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      background: #f1f5f9;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .msg-b {
-      max-width: 86%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    .msg-bot, .msg-admin {
-      align-self: flex-start;
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 3px;
-    }
-    .msg-admin { border-left: 3px solid var(--success); background: #f0fdf4; }
-    .msg-user {
-      align-self: flex-end;
-      background: var(--primary);
-      color: #fff;
-      border-bottom-right-radius: 3px;
-    }
-    .msg-time { font-size: 0.68rem; opacity: 0.72; margin-top: 3px; display: block; }
-    .chat-live-form {
-      background: #fffbeb;
-      border-top: 1px solid #fde68a;
-      padding: 8px 10px;
-      display: none;
-      gap: 6px;
-      flex-direction: column;
-    }
-    .chat-live-tools {
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px 10px;
-      background: #f0fdf4;
-      border-top: 1px solid #bbf7d0;
-      font-size: 0.75rem;
-      color: #166534;
-      font-weight: 700;
-    }
-    .chat-input-bar {
-      display: flex;
-      gap: 6px;
-      padding: 8px 10px;
-      background: #fff;
-      border-top: 1px solid var(--border);
-    }
-    .chat-input-bar input { min-height: 38px; padding: 7px 10px; font-size: 0.88rem; }
-    .chat-input-bar button { min-height: 38px; padding: 7px 13px; border-radius: 9px; border: none; background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; }
-
-    #printArea { display: none; }
-    @media print {
-      body > *:not(#printArea) { display: none !important; }
-      #printArea { display: block !important; padding: 16px; color: #000; }
-      .print-box { max-width: 600px; margin: 0 auto; border: 2px solid #000; padding: 16px; border-radius: 8px; }
-      .print-head { text-align: center; border-bottom: 2px dashed #000; padding-bottom: 10px; margin-bottom: 12px; }
-      .print-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
-      .print-table td, .print-table th { border: 1px solid #444; padding: 6px 9px; text-align: left; font-size: 13.5px; }
-      .print-qrs { display: flex; justify-content: space-around; align-items: center; gap: 12px; margin: 12px 0; text-align: center; }
-      .print-qr-box { border: 1px solid #999; padding: 6px 10px; border-radius: 6px; font-size: 11px; }
-      .print-foot { text-align: center; font-size: 12px; border-top: 1px dashed #000; padding-top: 8px; }
-    }
-    @media (max-width: 640px) {
-      .stepper { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 1.45rem; }
-      header { padding: 10px 4%; }
-      .header-right { width: 100%; justify-content: space-between; }
-      nav {
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        gap: 8px;
-        width: 100%;
-        padding-bottom: 2px;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-      nav::-webkit-scrollbar { display: none; }
-      nav a {
-        white-space: nowrap;
-        background: #f1f5f9;
-        border: 1px solid var(--border);
-        padding: 4px 10px;
-        border-radius: 999px;
-        font-size: 0.78rem;
-      }
+    @media (max-width:640px){
+      .stepper{grid-template-columns:1fr}
+      .hero h1{font-size:1.45rem}
+      header{padding:10px 4%}
+      .header-right{width:100%;justify-content:space-between}
+      nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;width:100%;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+      nav::-webkit-scrollbar{display:none}
+      nav a{white-space:nowrap;background:#f1f5f9;border:1px solid var(--border);padding:4px 10px;border-radius:999px;font-size:.78rem}
     }
   </style>
 </head>
@@ -563,31 +212,28 @@
       <h2 class="card-title">🎫 ग्राहक लाइव आवेदन स्थिति ट्रैकर</h2>
       <p class="card-sub">अपना 6-अंकों का टोकन नंबर या 10-अंकों का मोबाइल नंबर डालकर आवेदन की लाइव स्थिति देखें व QR वाली रसीद डाउनलोड करें।</p>
       <div class="search-row">
-        <input type="text" id="publicTokenInput" inputmode="numeric" maxlength="12" placeholder="टोकन नंबर (जैसे: 482913) या 10-अंकों का मोबाइल नंबर..." />
+        <input type="text" id="publicTokenInput" inputmode="numeric" maxlength="15" placeholder="टोकन नंबर (जैसे: 482913) या 10-अंकों का मोबाइल नंबर..." />
         <button type="button" class="btn btn-primary" onclick="searchPublicToken()">🔍 स्थिति देखें</button>
       </div>
       <div id="publicTokenResult"></div>
     </section>
 
-    <section class="card" id="coaching" style="border-top: 4px solid var(--coaching);">
-      <h2 class="card-title" style="color: var(--coaching);" id="coachingHeading">🎓 शिवा कोचिंग क्लासेस — छात्र फीस, हाजिरी व रिजल्ट पोर्टल</h2>
+    <section class="card" id="coaching" style="border-top:4px solid var(--coaching);">
+      <h2 class="card-title" style="color:var(--coaching);" id="coachingHeading">🎓 शिवा कोचिंग क्लासेस — छात्र फीस, हाजिरी व रिजल्ट पोर्टल</h2>
       <p class="card-sub">अभिभावक अपना पंजीकृत 10-अंकों का मोबाइल नंबर डालकर बच्चे की आज की उपस्थिति, कुल हाजिरी, मासिक फीस, ताज़ा टेस्ट अंक और होमवर्क देखें।</p>
-
       <div class="search-row">
-        <input type="tel" id="coachMobileInput" maxlength="10" inputmode="numeric" placeholder="अभिभावक का 10-अंकों का मोबाइल नंबर..." />
+        <input type="tel" id="coachMobileInput" maxlength="10" inputmode="numeric" placeholder="अभिभावक का 10-अंकों का मोबाइल नंबर..." oninput="this.value=this.value.replace(/\D/g,'')" />
         <button type="button" class="btn btn-coaching" onclick="searchCoachingPortal()">🎓 छात्र रिपोर्ट देखें</button>
       </div>
       <div id="coachPortalResult"></div>
-
-      <div style="margin-top: 16px;">
-        <h3 style="font-size: 0.96rem; color: var(--coaching); margin-bottom: 8px;">📚 ताज़ा होमवर्क व स्टडी मटेरियल सूचना</h3>
+      <div style="margin-top:16px;">
+        <h3 style="font-size:.96rem;color:var(--coaching);margin-bottom:8px;">📚 ताज़ा होमवर्क व स्टडी मटेरियल सूचना</h3>
         <div id="publicHomeworkList"><div class="empty-msg">अभी कोई नया होमवर्क नोटिस नहीं है।</div></div>
       </div>
-
-      <div id="publicCoachingGrid" class="grid-3" style="margin-top: 16px;"></div>
+      <div id="publicCoachingGrid" class="grid-3" style="margin-top:16px;"></div>
     </section>
 
-    <section class="card" id="rate-card" style="border-top: 4px solid var(--success);">
+    <section class="card" id="rate-card" style="border-top:4px solid var(--success);">
       <h2 class="card-title">💰 सेवा शुल्क रेट लिस्ट (पारदर्शी दरें)</h2>
       <p class="card-sub">किसी भी सेवा पर क्लिक करके सीधे ऑनलाइन रिक्वेस्ट भेज सकते हैं।</p>
       <div id="publicRateGrid" class="rate-grid"></div>
@@ -609,57 +255,38 @@
         <h2 class="card-title">📩 घर बैठे ऑनलाइन सेवा रिक्वेस्ट भेजें</h2>
         <p class="card-sub">अपनी जानकारी भेजें — केंद्र से आपसे तुरंत संपर्क किया जाएगा।</p>
         <form id="reqForm" onsubmit="submitPublicRequest(event)">
-          <div class="fg">
-            <label for="custName">आपका पूरा नाम *</label>
-            <input type="text" id="custName" maxlength="80" required placeholder="जैसे: रामकुमार यादव" />
-          </div>
-          <div class="fg">
-            <label for="custMobile">मोबाइल नंबर (10 अंक) *</label>
-            <input type="tel" id="custMobile" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="10-अंकों का मोबाइल नंबर" oninput="this.value=this.value.replace(/\D/g,'')" />
-          </div>
-          <div class="fg">
-            <label for="custVillage">गाँव / मोहल्ला *</label>
-            <input type="text" id="custVillage" maxlength="80" required placeholder="जैसे: दौलतपुर, डांडगांव" />
-          </div>
-          <div class="fg">
-            <label for="custService">सेवा चुनें *</label>
-            <select id="custService" required></select>
-          </div>
-          <div class="fg">
-            <label for="custNote">संदेश / विवरण (वैकल्पिक)</label>
-            <textarea id="custNote" rows="2" maxlength="300" placeholder="काम से जुड़ा कोई संदेश लिखें..."></textarea>
-          </div>
-          <!-- Honeypot field against automated spam bots -->
-          <div class="hp-field" aria-hidden="true">
-            <label for="custWebsite">Website</label>
-            <input type="text" id="custWebsite" name="website" tabindex="-1" autocomplete="off" />
-          </div>
+          <div class="fg"><label for="custName">आपका पूरा नाम *</label><input type="text" id="custName" maxlength="80" required placeholder="जैसे: रामकुमार यादव" /></div>
+          <div class="fg"><label for="custMobile">मोबाइल नंबर (10 अंक) *</label><input type="tel" id="custMobile" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required placeholder="10-अंकों का मोबाइल नंबर" oninput="this.value=this.value.replace(/\D/g,'')" /></div>
+          <div class="fg"><label for="custVillage">गाँव / मोहल्ला *</label><input type="text" id="custVillage" maxlength="80" required placeholder="जैसे: दौलतपुर, डांडगांव" /></div>
+          <div class="fg"><label for="custService">सेवा चुनें *</label><select id="custService" required></select></div>
+          <div class="fg"><label for="custNote">संदेश / विवरण (वैकल्पिक)</label><textarea id="custNote" rows="2" maxlength="300" placeholder="काम से जुड़ा कोई संदेश लिखें..."></textarea></div>
+          <div class="hp-field" aria-hidden="true"><label for="custWebsite">Website</label><input type="text" id="custWebsite" name="website" tabindex="-1" autocomplete="off" /></div>
           <button type="submit" id="reqSubmitBtn" class="btn btn-success" style="width:100%;">✅ रिक्वेस्ट भेजें</button>
-          <div id="reqSuccessMsg" style="display:none; margin-top:10px; padding:11px; border-radius:9px; font-weight:700; font-size:0.88rem;"></div>
+          <div id="reqSuccessMsg" style="display:none;margin-top:10px;padding:11px;border-radius:9px;font-weight:700;font-size:.88rem;"></div>
         </form>
       </section>
 
       <section class="card" id="contact">
         <h2 class="card-title">📍 केंद्र का पता, समय व UPI भुगतान</h2>
-        <p style="font-size:0.9rem; margin-bottom:6px;"><strong>🏢 केंद्र:</strong> <span id="cntShopName">शिवा जन सेवा केंद्र, दौलतपुर</span></p>
-        <p style="font-size:0.9rem; margin-bottom:6px;"><strong>📌 पता:</strong> <span id="cntAddress">ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा, छत्तीसगढ़</span></p>
-        <p style="font-size:0.9rem; margin-bottom:6px;"><strong>📞 संपर्क:</strong> <a id="cntPhoneLink" href="tel:+919301034208" style="color:var(--primary); font-weight:700; text-decoration:none;">+91 9301034208</a></p>
-        <p id="cntTiming" style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">⏰ सोम–शनि: सुबह 9:00 से रात 8:00 | रवि: सुबह 10:00 से शाम 5:00</p>
+        <p style="font-size:.9rem;margin-bottom:6px;"><strong>🏢 केंद्र:</strong> <span id="cntShopName">शिवा जन सेवा केंद्र, दौलतपुर</span></p>
+        <p style="font-size:.9rem;margin-bottom:6px;"><strong>📌 पता:</strong> <span id="cntAddress">ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा, छत्तीसगढ़</span></p>
+        <p style="font-size:.9rem;margin-bottom:6px;"><strong>📞 संपर्क:</strong> <a id="cntPhoneLink" href="tel:+919301034208" style="color:var(--primary);font-weight:700;text-decoration:none;">+91 9301034208</a></p>
+        <p id="cntTiming" style="font-size:.86rem;color:var(--muted);margin-bottom:12px;">⏰ सोम–शनि: सुबह 9:00 से रात 8:00 | रवि: सुबह 10:00 से शाम 5:00</p>
 
         <div id="publicMapBox" class="map-box">
           <a id="publicMapLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">📍 Google Map पर केंद्र की लोकेशन देखें</a>
         </div>
 
-        <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:14px; text-align:center;">
-          <h3 style="font-size:0.96rem; color:#166534; margin-bottom:8px;">💳 ऑनलाइन UPI भुगतान (QR स्कैन करें)</h3>
-          <div style="background:#fff; display:inline-block; padding:8px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:8px;">
+        <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:14px;text-align:center;">
+          <h3 style="font-size:.96rem;color:#166534;margin-bottom:8px;">💳 ऑनलाइन UPI भुगतान (QR स्कैन करें)</h3>
+          <div style="background:#fff;display:inline-block;padding:8px;border-radius:10px;border:1px solid #cbd5e1;margin-bottom:8px;">
             <img id="liveUpiQrImg" width="150" height="150" alt="UPI QR" style="display:block;" />
           </div>
-          <div style="font-size:0.86rem; font-weight:700; margin-bottom:8px;">
+          <div style="font-size:.86rem;font-weight:700;margin-bottom:8px;">
             UPI ID: <span id="dispUpiText" style="color:var(--primary);">9301034208@ybl</span>
-            <button type="button" onclick="copyUpiId()" style="margin-left:6px; padding:2px 8px; border-radius:6px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; font-size:0.76rem; font-weight:700;">📋 कॉपी</button>
+            <button type="button" onclick="copyUpiId()" style="margin-left:6px;padding:2px 8px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:.76rem;font-weight:700;">📋 कॉपी</button>
           </div>
-          <div style="display:flex; gap:8px; max-width:340px; margin:0 auto;">
+          <div style="display:flex;gap:8px;max-width:340px;margin:0 auto;">
             <input type="number" id="custPayAmt" min="1" step="1" placeholder="राशि ₹" style="flex:1;" oninput="updateUpiQrDebounced()" />
             <button type="button" class="btn btn-success" onclick="payViaUpi()">📲 UPI से भरें</button>
           </div>
@@ -671,7 +298,7 @@
   <footer>
     <div id="footerTxt">© 2026 शिवा जन सेवा केंद्र एवं शिवा कोचिंग क्लासेस — ग्राम दौलतपुर, पोस्ट डांडगांव, तह. उदयपुर, जिला सरगुजा (छ.ग.)</div>
     <div style="margin-top:12px;">
-      <a href="admin_shiva_29072001.html" style="display:inline-block; background:#1e293b; color:#fde68a; border:1px solid #475569; padding:8px 16px; border-radius:9px; text-decoration:none; font-weight:700; font-size:0.84rem;">🔒 एडमिन पैनल (Shop Login)</a>
+      <a href="admin_shiva_29072001.html" style="display:inline-block;background:#1e293b;color:#fde68a;border:1px solid #475569;padding:8px 16px;border-radius:9px;text-decoration:none;font-weight:700;font-size:.84rem;">🔒 एडमिन पैनल (Shop Login)</a>
     </div>
   </footer>
 
@@ -680,10 +307,10 @@
   <div id="chatDrawer" class="chat-drawer" role="dialog" aria-label="शिवा डिजिटल सहायक चैट">
     <div class="chat-head">
       <div>
-        <strong style="font-size:0.94rem;">🤖 शिवा डिजिटल सहायक</strong>
-        <div id="chatModeLabel" style="font-size:0.72rem; color:#bfdbfe;">त्वरित उत्तर व लाइव सहायता</div>
+        <strong style="font-size:.94rem;">🤖 शिवा डिजिटल सहायक</strong>
+        <div id="chatModeLabel" style="font-size:.72rem;color:#bfdbfe;">त्वरित उत्तर व लाइव सहायता</div>
       </div>
-      <button type="button" aria-label="चैट बंद करें" onclick="toggleChatDrawer()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; padding:4px 9px; border-radius:7px; cursor:pointer; font-weight:700;">✖</button>
+      <button type="button" aria-label="चैट बंद करें" onclick="toggleChatDrawer()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:4px 9px;border-radius:7px;cursor:pointer;font-weight:700;">✖</button>
     </div>
     <div class="chat-chips">
       <button type="button" class="chat-chip" onclick="quickBotAsk('रेट्स बताओ')">💰 रेट लिस्ट</button>
@@ -691,21 +318,21 @@
       <button type="button" class="chat-chip" onclick="quickBotAsk('टोकन कैसे देखें')">🎫 टोकन</button>
       <button type="button" class="chat-chip" onclick="quickBotAsk('कोचिंग बैच व समय')">🎓 कोचिंग</button>
       <button type="button" class="chat-chip" onclick="quickBotAsk('केंद्र खुला है क्या')">⏰ समय</button>
-      <button type="button" id="liveToggleChip" class="chat-chip" style="background:#dcfce7; color:#166534; border-color:#86efac;" onclick="toggleLiveChatMode()">👤 लाइव बात करें</button>
+      <button type="button" id="liveToggleChip" class="chat-chip" style="background:#dcfce7;color:#166534;border-color:#86efac;" onclick="toggleLiveChatMode()">👤 लाइव बात करें</button>
     </div>
-    <div id="chatMsgsBox" class="chat-msgs"></div>
+    <div id="chatMsgsBox" class="chat-msgs" aria-live="polite"></div>
     <div id="chatLiveTools" class="chat-live-tools">
       <span id="chatUserSummary">👤 लाइव चैट</span>
-      <span style="display:flex; gap:6px;">
-        <button type="button" onclick="editChatUserInfo()" style="border:1px solid #86efac; background:#fff; color:#166534; border-radius:6px; padding:2px 7px; font-size:0.72rem; font-weight:700; cursor:pointer;">✏️ नाम बदलें</button>
-        <button type="button" onclick="startFreshLiveChat()" style="border:1px solid #86efac; background:#fff; color:#166534; border-radius:6px; padding:2px 7px; font-size:0.72rem; font-weight:700; cursor:pointer;">🔄 नई चैट</button>
+      <span style="display:flex;gap:6px;">
+        <button type="button" onclick="editChatUserInfo()" style="border:1px solid #86efac;background:#fff;color:#166534;border-radius:6px;padding:2px 7px;font-size:.72rem;font-weight:700;cursor:pointer;">✏️ नाम बदलें</button>
+        <button type="button" onclick="startFreshLiveChat()" style="border:1px solid #86efac;background:#fff;color:#166534;border-radius:6px;padding:2px 7px;font-size:.72rem;font-weight:700;cursor:pointer;">🔄 नई चैट</button>
       </span>
     </div>
     <div id="chatLiveInfoForm" class="chat-live-form">
-      <div style="font-size:0.76rem; font-weight:700; color:#92400e;">👤 संचालक से लाइव जुड़ने के लिए अपना नाम व मोबाइल लिखें:</div>
-      <div style="display:flex; gap:6px;">
-        <input type="text" id="chatUserName" maxlength="50" placeholder="आपका नाम *" style="min-height:34px; padding:5px 8px; font-size:0.82rem;" />
-        <input type="tel" id="chatUserMobile" maxlength="10" inputmode="numeric" placeholder="मोबाइल (10 अंक)" style="min-height:34px; padding:5px 8px; font-size:0.82rem;" oninput="this.value=this.value.replace(/\D/g,'')" />
+      <div style="font-size:.76rem;font-weight:700;color:#92400e;">👤 संचालक से लाइव जुड़ने के लिए अपना नाम व मोबाइल लिखें:</div>
+      <div style="display:flex;gap:6px;">
+        <input type="text" id="chatUserName" maxlength="50" placeholder="आपका नाम *" style="min-height:34px;padding:5px 8px;font-size:.82rem;" />
+        <input type="tel" id="chatUserMobile" maxlength="10" inputmode="numeric" placeholder="मोबाइल (10 अंक)" style="min-height:34px;padding:5px 8px;font-size:.82rem;" oninput="this.value=this.value.replace(/\D/g,'')" />
       </div>
     </div>
     <form class="chat-input-bar" onsubmit="sendChatMessage(event)">
@@ -721,148 +348,98 @@
 
   <div id="printArea"></div>
 
-  <!-- Local QR code generator (falls back automatically to QR API if offline/blocked) -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
-
   <script>
     const FIREBASE_URL = "https://shiva-csc-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const CACHE_KEY = "shiva_public_data_cache";
+    const REQ_TS_KEY = "shiva_last_req_ts";
 
     const DEFAULT_SERVICES = [
-      { title: "🏦 आधार बैंकिंग (AEPS)", desc: "आधार और फिंगरप्रिंट से किसी भी बैंक से नकद निकासी, बैलेंस जांच व मनी ट्रांसफर।", reqValue: "आधार निकासी / मनी ट्रांसफर" },
-      { title: "📜 जाति / आय / निवास", desc: "छत्तीसगढ़ लोक सेवा केंद्र (e-District) के सभी प्रमाण पत्र व जन्म-मृत्यु प्रमाण पत्र।", reqValue: "जाति / आय / निवास प्रमाण पत्र" },
-      { title: "🪪 पैन कार्ड सेवा", desc: "नया पैन कार्ड आवेदन, नाम/जन्मतिथि सुधार एवं ई-पैन प्रिंट।", reqValue: "नया पैन कार्ड / सुधार" },
-      { title: "🏥 आयुष्मान भारत कार्ड", desc: "5 लाख तक मुफ्त इलाज हेतु आयुष्मान कार्ड पंजीयन, e-KYC व कार्ड प्रिंट।", reqValue: "आयुष्मान कार्ड" },
-      { title: "🌾 PM-Kisan व बिल भुगतान", desc: "पीएम किसान e-KYC, बिजली बिल, रिचार्ज, नौकरी फॉर्म, रंगीन प्रिंट व लेमिनेशन।", reqValue: "पीएम किसान / ऑनलाइन फॉर्म / बिल" },
-      { title: "⚡ अन्य सभी ऑनलाइन कार्य", desc: "स्कॉलरशिप, राशन कार्ड, ड्राइविंग लाइसेंस आवेदन, पासपोर्ट व दस्तावेज़ सेवाएँ।", reqValue: "अन्य डिजिटल सेवा" }
+      { title:"🏦 आधार बैंकिंग (AEPS)", desc:"आधार और फिंगरप्रिंट से किसी भी बैंक से नकद निकासी, बैलेंस जांच व मनी ट्रांसफर।", reqValue:"आधार निकासी / मनी ट्रांसफर" },
+      { title:"📜 जाति / आय / निवास", desc:"छत्तीसगढ़ लोक सेवा केंद्र (e-District) के सभी प्रमाण पत्र व जन्म-मृत्यु प्रमाण पत्र।", reqValue:"जाति / आय / निवास प्रमाण पत्र" },
+      { title:"🪪 पैन कार्ड सेवा", desc:"नया पैन कार्ड आवेदन, नाम/जन्मतिथि सुधार एवं ई-पैन प्रिंट।", reqValue:"नया पैन कार्ड / सुधार" },
+      { title:"🏥 आयुष्मान भारत कार्ड", desc:"5 लाख तक मुफ्त इलाज हेतु आयुष्मान कार्ड पंजीयन, e-KYC व कार्ड प्रिंट।", reqValue:"आयुष्मान कार्ड" },
+      { title:"🌾 PM-Kisan व बिल भुगतान", desc:"पीएम किसान e-KYC, बिजली बिल, रिचार्ज, नौकरी फॉर्म, रंगीन प्रिंट व लेमिनेशन।", reqValue:"पीएम किसान / ऑनलाइन फॉर्म / बिल" },
+      { title:"⚡ अन्य सभी ऑनलाइन कार्य", desc:"स्कॉलरशिप, राशन कार्ड, ड्राइविंग लाइसेंस आवेदन, पासपोर्ट व दस्तावेज़ सेवाएँ।", reqValue:"अन्य डिजिटल सेवा" }
     ];
-
     const DEFAULT_COACHING_CARDS = [
-      { title: "📖 बोर्ड परीक्षा (कक्षा 9 से 12)", desc: "गणित, विज्ञान व अंग्रेजी की विशेष तैयारी, नोट्स और साप्ताहिक टेस्ट (CGBSE / CBSE)।", color: "#d97706" },
-      { title: "🏆 नवोदय / सैनिक / व्यापम", desc: "नवोदय विद्यालय, सैनिक स्कूल व अन्य प्रतियोगी परीक्षाओं की विशेष तैयारी।", color: "#0284c7" },
-      { title: "💻 कंप्यूटर बेसिक व टाइपिंग", desc: "बेसिक कंप्यूटर, हिंदी-अंग्रेजी टाइपिंग व डिजिटल ज्ञान — सुबह व शाम के बैच।", color: "#0f766e" }
+      { title:"📖 बोर्ड परीक्षा (कक्षा 9 से 12)", desc:"गणित, विज्ञान व अंग्रेजी की विशेष तैयारी, नोट्स और साप्ताहिक टेस्ट (CGBSE / CBSE)।", color:"#d97706" },
+      { title:"🏆 नवोदय / सैनिक / व्यापम", desc:"नवोदय विद्यालय, सैनिक स्कूल व अन्य प्रतियोगी परीक्षाओं की विशेष तैयारी।", color:"#0284c7" },
+      { title:"💻 कंप्यूटर बेसिक व टाइपिंग", desc:"बेसिक कंप्यूटर, हिंदी-अंग्रेजी टाइपिंग व डिजिटल ज्ञान — सुबह व शाम के बैच।", color:"#0f766e" }
     ];
-
     const DEFAULT_DOCUMENTS = [
-      { title: "1. नया पैन कार्ड:", docs: "आधार कार्ड (मोबाइल लिंक), 2 पासपोर्ट फोटो व हस्ताक्षर।" },
-      { title: "2. आयुष्मान कार्ड:", docs: "राशन कार्ड एवं आधार कार्ड (फिंगरप्रिंट/OTP हेतु)।" },
-      { title: "3. जाति / आय / निवास प्रमाण पत्र:", docs: "आधार कार्ड, फोटो, राशन कार्ड, बी-1/पी-2 खसरा नकल व स्वघोषणा पत्र।" },
-      { title: "4. आधार निकासी (AEPS):", docs: "आधार नंबर और बैंक का नाम (फिंगरप्रिंट सत्यापन के साथ)।" }
+      { title:"1. नया पैन कार्ड:", docs:"आधार कार्ड (मोबाइल लिंक), 2 पासपोर्ट फोटो व हस्ताक्षर।" },
+      { title:"2. आयुष्मान कार्ड:", docs:"राशन कार्ड एवं आधार कार्ड (फिंगरप्रिंट/OTP हेतु)।" },
+      { title:"3. जाति / आय / निवास प्रमाण पत्र:", docs:"आधार कार्ड, फोटो, राशन कार्ड, बी-1/पी-2 खसरा नकल व स्वघोषणा पत्र।" },
+      { title:"4. आधार निकासी (AEPS):", docs:"आधार नंबर और बैंक का नाम (फिंगरप्रिंट सत्यापन के साथ)।" }
     ];
 
     let cfg = {
-      shopName: "शिवा जन सेवा केंद्र",
-      coachingName: "शिवा कोचिंग क्लासेस",
-      cityTitle: "दौलतपुर",
-      regionText: "डांडगांव, उदयपुर (सरगुजा)",
-      heroBadge: "✅ अधिकृत सीएससी (CSC) एवं छत्तीसगढ़ लोक सेवा केंद्र",
-      address: "ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा, छत्तीसगढ़",
-      phone: "9301034208",
-      timing: "⏰ सोम–शनि: सुबह 9:00 से रात 8:00 | रवि: सुबह 10:00 से शाम 5:00",
-      mapUrl: "",
-      showMap: false,
-      notice: "📢 सूचना: पीएम किसान e-KYC, नया आयुष्मान कार्ड, पैन कार्ड, जाति-आय-निवास प्रमाण पत्र, आधार निकासी एवं शिवा कोचिंग क्लासेस की सुविधा उपलब्ध है।",
-      servicesList: DEFAULT_SERVICES,
-      coachingCards: DEFAULT_COACHING_CARDS,
-      documentsList: DEFAULT_DOCUMENTS
+      shopName:"शिवा जन सेवा केंद्र", coachingName:"शिवा कोचिंग क्लासेस", cityTitle:"दौलतपुर",
+      regionText:"डांडगांव, उदयपुर (सरगुजा)", heroBadge:"✅ अधिकृत सीएससी (CSC) एवं छत्तीसगढ़ लोक सेवा केंद्र",
+      address:"ग्राम दौलतपुर, पोस्ट डांडगांव, तहसील उदयपुर, जिला सरगुजा, छत्तीसगढ़", phone:"9301034208",
+      timing:"⏰ सोम–शनि: सुबह 9:00 से रात 8:00 | रवि: सुबह 10:00 से शाम 5:00",
+      mapUrl:"", showMap:false,
+      notice:"📢 सूचना: पीएम किसान e-KYC, नया आयुष्मान कार्ड, पैन कार्ड, जाति-आय-निवास प्रमाण पत्र, आधार निकासी एवं शिवा कोचिंग क्लासेस की सुविधा उपलब्ध है।",
+      servicesList:DEFAULT_SERVICES, coachingCards:DEFAULT_COACHING_CARDS, documentsList:DEFAULT_DOCUMENTS
     };
-
     let rateCard = [
-      { name: "जाति प्रमाण पत्र", fee: 50, note: "लोक सेवा केंद्र" },
-      { name: "निवास प्रमाण पत्र", fee: 50, note: "लोक सेवा केंद्र" },
-      { name: "आय प्रमाण पत्र", fee: 50, note: "लोक सेवा केंद्र" },
-      { name: "नया पैन कार्ड", fee: 150, note: "ई-पैन व डाक कार्ड" },
-      { name: "आयुष्मान कार्ड", fee: 30, note: "e-KYC व प्रिंट" },
-      { name: "PM-Kisan e-KYC", fee: 30, note: "फिंगरप्रिंट / OTP" }
+      { name:"जाति प्रमाण पत्र", fee:50, note:"लोक सेवा केंद्र" },
+      { name:"निवास प्रमाण पत्र", fee:50, note:"लोक सेवा केंद्र" },
+      { name:"आय प्रमाण पत्र", fee:50, note:"लोक सेवा केंद्र" },
+      { name:"नया पैन कार्ड", fee:150, note:"ई-पैन व डाक कार्ड" },
+      { name:"आयुष्मान कार्ड", fee:30, note:"e-KYC व प्रिंट" },
+      { name:"PM-Kisan e-KYC", fee:30, note:"फिंगरप्रिंट / OTP" }
     ];
     let upiId = "9301034208@ybl";
     let publicData = {};
     let loadedTokensCache = {};
     let loadedStudentsCache = {};
     let upiQrTimer = null;
-    let lastReqSubmitAt = 0;
 
-    function esc(s) {
-      return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
-    function normalizePhone10(p) {
-      const digits = String(p || "9301034208").replace(/\D/g, "");
-      return digits.length >= 10 ? digits.slice(-10) : "9301034208";
-    }
+    function safeParse(key, fb) { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+    function normalizePhone10(p) { const d = String(p || "9301034208").replace(/\D/g, ""); return d.length >= 10 ? d.slice(-10) : "9301034208"; }
+    function normalizeArr(val, fb) { return Array.isArray(val) && val.length ? val : fb; }
 
     function getIstNowParts() {
       try {
-        const parts = new Intl.DateTimeFormat("en-CA", {
-          timeZone: "Asia/Kolkata",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          hour12: false,
-          weekday: "short"
-        }).formatToParts(new Date());
-        const map = {};
-        parts.forEach(p => { map[p.type] = p.value; });
-        return {
-          dateStr: `${map.year}-${map.month}-${map.day}`,
-          hour: parseInt(map.hour, 10) % 24,
-          isSunday: map.weekday === "Sun"
-        };
+        const parts = new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Kolkata", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", hour12:false, weekday:"short" }).formatToParts(new Date());
+        const m = {}; parts.forEach(p => { m[p.type] = p.value; });
+        return { dateStr:`${m.year}-${m.month}-${m.day}`, hour:parseInt(m.hour, 10) % 24, isSunday:m.weekday === "Sun" };
       } catch (e) {
         const ist = new Date(Date.now() + 330 * 60000);
-        return {
-          dateStr: ist.toISOString().slice(0, 10),
-          hour: ist.getUTCHours(),
-          isSunday: ist.getUTCDay() === 0
-        };
+        return { dateStr:ist.toISOString().slice(0, 10), hour:ist.getUTCHours(), isSunday:ist.getUTCDay() === 0 };
       }
     }
-
-    function todayStr() {
-      return getIstNowParts().dateStr;
-    }
-
+    function todayStr() { return getIstNowParts().dateStr; }
     function getTrackBaseUrl() {
-      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-        return window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
-      }
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") return window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
       return "https://shivajansevakendra.github.io/";
     }
-
     function hashMob(m) {
       const str = "shiva_csc_" + String(m || "").trim();
       let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
       for (let i = 0; i < str.length; i++) {
-        h1 ^= str.charCodeAt(i);
-        h1 = Math.imul(h1, 0x01000193);
-        h2 ^= str.charCodeAt(i);
-        h2 = Math.imul(h2, 0x85ebca6b);
+        h1 ^= str.charCodeAt(i); h1 = Math.imul(h1, 0x01000193);
+        h2 ^= str.charCodeAt(i); h2 = Math.imul(h2, 0x85ebca6b);
       }
       return "m_" + (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
     }
-
     function makeQrDataUrl(text, fallbackSize) {
       try {
         if (typeof qrcode === "function") {
-          if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs["UTF-8"]) {
-            qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
-          }
-          const qr = qrcode(0, "M");
-          qr.addData(text);
-          qr.make();
+          if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs["UTF-8"]) qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+          const qr = qrcode(0, "M"); qr.addData(text); qr.make();
           return qr.createDataURL(4, 2);
         }
       } catch (e) {}
       return `https://api.qrserver.com/v1/create-qr-code/?size=${fallbackSize}x${fallbackSize}&data=${encodeURIComponent(text)}`;
     }
-
     function makeRandomChatId() {
-      if (window.crypto && typeof window.crypto.randomUUID === "function") {
-        return "chat_" + window.crypto.randomUUID();
-      }
+      if (window.crypto && typeof window.crypto.randomUUID === "function") return "chat_" + window.crypto.randomUUID();
       if (window.crypto && typeof window.crypto.getRandomValues === "function") {
-        const arr = new Uint32Array(4);
-        window.crypto.getRandomValues(arr);
+        const arr = new Uint32Array(4); window.crypto.getRandomValues(arr);
         return "chat_" + Array.from(arr, n => n.toString(16).padStart(8, "0")).join("");
       }
       return "chat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
@@ -873,118 +450,49 @@
       const autoOpen = ist.isSunday ? (ist.hour >= 10 && ist.hour < 17) : (ist.hour >= 9 && ist.hour < 20);
       return mode === "open" ? true : (mode === "closed" ? false : autoOpen);
     }
-
     function updateShopStatusBadge(mode) {
-      const isOpen = isShopOpenNow(mode);
       const el = document.getElementById("shopStatusBadge");
-      if (isOpen) {
-        el.className = "shop-pill shop-open";
-        el.textContent = "🟢 केंद्र अभी खुला है";
-      } else {
-        el.className = "shop-pill shop-closed";
-        el.textContent = "🔴 केंद्र अभी बंद है";
-      }
+      if (isShopOpenNow(mode)) { el.className = "shop-pill shop-open"; el.textContent = "🟢 केंद्र अभी खुला है"; }
+      else { el.className = "shop-pill shop-closed"; el.textContent = "🔴 केंद्र अभी बंद है"; }
     }
-
-    function handleCardKey(e, fn) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        fn();
-      }
-    }
+    function handleCardKey(e, fn) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } }
 
     function renderRateCard() {
       const el = document.getElementById("publicRateGrid");
-      if (!rateCard || rateCard.length === 0) {
-        el.innerHTML = `<div class="empty-msg">रेट लिस्ट जल्द अपडेट होगी।</div>`;
-        return;
-      }
-      el.innerHTML = rateCard.map((item, idx) => `
-        <div class="rate-item" role="button" tabindex="0" onclick="pickCustomRateByIdx(${idx})" onkeydown="handleCardKey(event, () => pickCustomRateByIdx(${idx}))">
-          <div>
-            <span class="rate-name">${esc(item.name)}</span>
-            ${item.note ? `<span class="rate-note">${esc(item.note)}</span>` : ""}
-          </div>
-          <span class="rate-price">₹${Number(item.fee || 0)}</span>
-        </div>
-      `).join("");
+      if (!rateCard || !rateCard.length) { el.innerHTML = `<div class="empty-msg">रेट लिस्ट जल्द अपडेट होगी।</div>`; return; }
+      el.innerHTML = rateCard.map((item, idx) => `<div class="rate-item" role="button" tabindex="0" onclick="pickCustomRateByIdx(${idx})" onkeydown="handleCardKey(event,()=>pickCustomRateByIdx(${idx}))"><div><span class="rate-name">${esc(item.name)}</span>${item.note ? `<span class="rate-note">${esc(item.note)}</span>` : ""}</div><span class="rate-price">₹${Number(item.fee || 0)}</span></div>`).join("");
     }
-
     function renderDynamicSections() {
-      const services = Array.isArray(cfg.servicesList) && cfg.servicesList.length ? cfg.servicesList : DEFAULT_SERVICES;
-      document.getElementById("publicServicesGrid").innerHTML = services.map((s, idx) => `
-        <div class="service-card" role="button" tabindex="0" onclick="pickServiceByIdx(${idx})" onkeydown="handleCardKey(event, () => pickServiceByIdx(${idx}))">
-          <h3>${esc(s.title)}</h3>
-          <p>${esc(s.desc)}</p>
-        </div>
-      `).join("");
-
-      const coachCards = Array.isArray(cfg.coachingCards) && cfg.coachingCards.length ? cfg.coachingCards : DEFAULT_COACHING_CARDS;
+      const services = normalizeArr(cfg.servicesList, DEFAULT_SERVICES);
+      document.getElementById("publicServicesGrid").innerHTML = services.map((s, idx) => `<div class="service-card" role="button" tabindex="0" onclick="pickServiceByIdx(${idx})" onkeydown="handleCardKey(event,()=>pickServiceByIdx(${idx}))"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>`).join("");
+      const coachCards = normalizeArr(cfg.coachingCards, DEFAULT_COACHING_CARDS);
       document.getElementById("publicCoachingGrid").innerHTML = coachCards.map(c => {
         const col = /^#[0-9A-Fa-f]{6}$/.test(c.color || "") ? c.color : "#0f766e";
-        return `
-          <div class="service-card" role="button" tabindex="0" style="border-top-color:${col};" onclick="pickService('कोचिंग क्लास एडमिशन')" onkeydown="handleCardKey(event, () => pickService('कोचिंग क्लास एडमिशन'))">
-            <h3>${esc(c.title)}</h3>
-            <p>${esc(c.desc)}</p>
-          </div>
-        `;
+        return `<div class="service-card" role="button" tabindex="0" style="border-top-color:${col};" onclick="pickService('कोचिंग क्लास एडमिशन')" onkeydown="handleCardKey(event,()=>pickService('कोचिंग क्लास एडमिशन'))"><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></div>`;
       }).join("");
-
-      const docs = Array.isArray(cfg.documentsList) && cfg.documentsList.length ? cfg.documentsList : DEFAULT_DOCUMENTS;
-      document.getElementById("publicDocsList").innerHTML = docs.map(d => `
-        <div class="doc-item"><strong>${esc(d.title)}</strong> ${esc(d.docs)}</div>
-      `).join("");
-
-      const sel = document.getElementById("custService");
-      const currentVal = sel.value;
-      const baseOptions = [
-        ...services.map(s => s.reqValue || s.title),
-        "कोचिंग क्लास एडमिशन",
-        "अन्य डिजिटल सेवा"
-      ];
-      const uniqueOpts = [...new Set(baseOptions.filter(Boolean))];
-      sel.innerHTML = uniqueOpts.map(opt => `<option value="${esc(opt)}">${esc(opt)}</option>`).join("");
-      if (uniqueOpts.includes(currentVal)) sel.value = currentVal;
+      const docs = normalizeArr(cfg.documentsList, DEFAULT_DOCUMENTS);
+      document.getElementById("publicDocsList").innerHTML = docs.map(d => `<div class="doc-item"><strong>${esc(d.title)}</strong> ${esc(d.docs)}</div>`).join("");
+      const sel = document.getElementById("custService"), cur = sel.value;
+      const opts = [...new Set([...services.map(s => s.reqValue || s.title), "कोचिंग क्लास एडमिशन", "अन्य डिजिटल सेवा"].filter(Boolean))];
+      sel.innerHTML = opts.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("");
+      if (opts.includes(cur)) sel.value = cur;
     }
 
-    function pickServiceByIdx(idx) {
-      const services = Array.isArray(cfg.servicesList) && cfg.servicesList.length ? cfg.servicesList : DEFAULT_SERVICES;
-      const item = services[idx];
-      if (!item) return;
-      pickCustomRate(item.reqValue || item.title);
-    }
-
-    function pickCustomRateByIdx(idx) {
-      const item = rateCard[idx];
-      if (!item || !item.name) return;
-      pickCustomRate(item.name);
-    }
-
+    function pickServiceByIdx(i) { const s = normalizeArr(cfg.servicesList, DEFAULT_SERVICES)[i]; if (s) pickCustomRate(s.reqValue || s.title); }
+    function pickCustomRateByIdx(i) { const r = rateCard[i]; if (r && r.name) pickCustomRate(r.name); }
     function pickCustomRate(name) {
       const sel = document.getElementById("custService");
       if (sel) {
-        const exists = [...sel.options].some(o => o.value === name);
-        if (!exists) {
-          const opt = document.createElement("option");
-          opt.value = name;
-          opt.textContent = name;
-          sel.appendChild(opt);
-        }
+        if (![...sel.options].some(o => o.value === name)) { const opt = document.createElement("option"); opt.value = name; opt.textContent = name; sel.appendChild(opt); }
         sel.value = name;
       }
-      document.getElementById("request").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("request").scrollIntoView({ behavior:"smooth" });
     }
-
-    function pickService(svc) {
-      pickCustomRate(svc);
-    }
+    function pickService(svc) { pickCustomRate(svc); }
 
     function applyConfigUI() {
-      const phone10 = normalizePhone10(cfg.phone);
-      const waPhone = "91" + phone10;
-      const regTxt = cfg.regionText || "डांडगांव, उदयपुर (सरगुजा)";
-      const cName = cfg.coachingName || "शिवा कोचिंग क्लासेस";
-
+      const phone10 = normalizePhone10(cfg.phone), waPhone = "91" + phone10;
+      const regTxt = cfg.regionText || "डांडगांव, उदयपुर (सरगुजा)", cName = cfg.coachingName || "शिवा कोचिंग क्लासेस";
       document.title = `${cfg.shopName} - ${cfg.cityTitle} | ${cName}`;
       document.getElementById("hdrShopName").textContent = `${cfg.shopName}, ${cfg.cityTitle}`;
       document.getElementById("hdrSub").textContent = `${regTxt} | मो. ${phone10}`;
@@ -1002,50 +510,43 @@
       document.getElementById("stickyWa").href = `https://wa.me/${waPhone}?text=${encodeURIComponent("नमस्ते " + cfg.shopName + ", मुझे एक जानकारी चाहिए।")}`;
       document.getElementById("footerTxt").textContent = `© ${new Date().getFullYear()} ${cfg.shopName} एवं ${cName} — ${cfg.address}`;
       document.getElementById("dispUpiText").textContent = upiId;
-
-      const mapBox = document.getElementById("publicMapBox");
-      const mapLink = document.getElementById("publicMapLink");
-      const safeMapUrl = (cfg.mapUrl || "").trim();
-      if (cfg.showMap && /^https?:\/\/.+/i.test(safeMapUrl)) {
-        mapLink.href = safeMapUrl;
-        mapBox.style.display = "block";
-      } else {
-        mapBox.style.display = "none";
-      }
-
-      updateUpiQr();
-      renderRateCard();
-      renderDynamicSections();
+      const mapBox = document.getElementById("publicMapBox"), mapLink = document.getElementById("publicMapLink"), safeMapUrl = (cfg.mapUrl || "").trim();
+      if (cfg.showMap && /^https?:\/\/.+/i.test(safeMapUrl)) { mapLink.href = safeMapUrl; mapBox.style.display = "block"; }
+      else mapBox.style.display = "none";
+      updateUpiQr(); renderRateCard(); renderDynamicSections();
     }
 
-    function updateUpiQrDebounced() {
-      clearTimeout(upiQrTimer);
-      upiQrTimer = setTimeout(updateUpiQr, 300);
-    }
-
-    function getCleanPayAmount() {
-      const raw = parseFloat(document.getElementById("custPayAmt").value);
-      if (!isFinite(raw) || raw <= 0) return 0;
-      return Math.round(raw * 100) / 100;
-    }
-
+    function updateUpiQrDebounced() { clearTimeout(upiQrTimer); upiQrTimer = setTimeout(updateUpiQr, 300); }
+    function getCleanPayAmount() { const r = parseFloat(document.getElementById("custPayAmt").value); return (!isFinite(r) || r <= 0) ? 0 : Math.round(r * 100) / 100; }
     function updateUpiQr() {
       const amt = getCleanPayAmount();
       const link = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(cfg.shopName)}&cu=INR` + (amt > 0 ? `&am=${amt}` : "");
       document.getElementById("liveUpiQrImg").src = makeQrDataUrl(link, 160);
     }
-
     function copyUpiId() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(upiId).then(() => alert("✅ UPI ID कॉपी हो गई: " + upiId)).catch(() => prompt("UPI ID कॉपी करें:", upiId));
-      } else {
-        prompt("UPI ID कॉपी करें:", upiId);
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(upiId).then(() => alert("✅ UPI ID कॉपी हो गई: " + upiId)).catch(() => prompt("UPI ID कॉपी करें:", upiId));
+      else prompt("UPI ID कॉपी करें:", upiId);
     }
-
     function payViaUpi() {
       const amt = getCleanPayAmount();
       window.location.href = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(cfg.shopName)}&cu=INR` + (amt > 0 ? `&am=${amt}` : "");
+    }
+
+    function applyPublicDataPayload(d) {
+      publicData = d;
+      if (d.whiteLabelCfg && typeof d.whiteLabelCfg === "object") {
+        cfg = {
+          ...cfg, ...d.whiteLabelCfg,
+          servicesList: normalizeArr(d.whiteLabelCfg.servicesList, DEFAULT_SERVICES),
+          coachingCards: normalizeArr(d.whiteLabelCfg.coachingCards, DEFAULT_COACHING_CARDS),
+          documentsList: normalizeArr(d.whiteLabelCfg.documentsList, DEFAULT_DOCUMENTS)
+        };
+      }
+      if (d.shopUpiId) upiId = d.shopUpiId;
+      if (Array.isArray(d.rateCard) && d.rateCard.length) rateCard = d.rateCard;
+      updateShopStatusBadge(d.shopStatus || "auto");
+      renderPublicNotices(d.coachingNotices || []);
+      applyConfigUI();
     }
 
     async function refreshPublicDataSilent() {
@@ -1054,13 +555,8 @@
         if (!r.ok) return false;
         const d = await r.json();
         if (d && !d.error) {
-          publicData = d;
-          if (d.whiteLabelCfg) cfg = { ...cfg, ...d.whiteLabelCfg };
-          if (d.shopUpiId) upiId = d.shopUpiId;
-          if (Array.isArray(d.rateCard) && d.rateCard.length > 0) rateCard = d.rateCard;
-          updateShopStatusBadge(d.shopStatus || "auto");
-          renderPublicNotices(d.coachingNotices || []);
-          applyConfigUI();
+          applyPublicDataPayload(d);
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) {}
           return true;
         }
       } catch (e) {}
@@ -1068,652 +564,335 @@
     }
 
     async function loadPublicData() {
-      const ok = await refreshPublicDataSilent();
-      if (!ok) {
-        updateShopStatusBadge("auto");
-        applyConfigUI();
-      }
+      const cached = safeParse(CACHE_KEY, null);
+      if (cached && typeof cached === "object" && !cached.error) applyPublicDataPayload(cached);
+      else { updateShopStatusBadge("auto"); applyConfigUI(); }
+      await refreshPublicDataSilent();
       const urlTk = new URLSearchParams(window.location.search).get("token");
-      if (urlTk) {
-        document.getElementById("publicTokenInput").value = urlTk.trim();
-        searchPublicToken();
-      }
+      if (urlTk) { document.getElementById("publicTokenInput").value = urlTk.trim(); searchPublicToken(); }
     }
 
     function triggerPrintWithImages() {
-      const area = document.getElementById("printArea");
-      const imgs = [...area.querySelectorAll("img")];
-      if (imgs.length === 0) { window.print(); return; }
-      let done = false;
+      const imgs = [...document.getElementById("printArea").querySelectorAll("img")];
+      if (!imgs.length) { window.print(); return; }
+      let done = false, loaded = 0;
       const go = () => { if (!done) { done = true; window.print(); } };
-      let loaded = 0;
       imgs.forEach(img => {
-        if (img.complete) {
-          loaded++;
-          if (loaded >= imgs.length) setTimeout(go, 100);
-        } else {
-          img.onload = img.onerror = () => {
-            loaded++;
-            if (loaded >= imgs.length) setTimeout(go, 100);
-          };
-        }
+        if (img.complete) { if (++loaded >= imgs.length) setTimeout(go, 100); }
+        else img.onload = img.onerror = () => { if (++loaded >= imgs.length) setTimeout(go, 100); };
       });
       setTimeout(go, 1800);
     }
 
     async function searchPublicToken() {
-      const q = document.getElementById("publicTokenInput").value.trim();
+      const q = document.getElementById("publicTokenInput").value.replace(/^[#\s]+/, "").replace(/\s+/g, "").trim();
       const box = document.getElementById("publicTokenResult");
-      if (!q) {
-        box.innerHTML = `<div class="empty-msg">कृपया 6-अंकों का टोकन नंबर या 10-अंकों का मोबाइल नंबर डालें।</div>`;
+      if (!q) { box.innerHTML = `<div class="empty-msg">कृपया 6-अंकों का टोकन नंबर या 10-अंकों का मोबाइल नंबर डालें।</div>`; return; }
+      if (!/^\d{6}$/.test(q) && !/^\d{10}$/.test(q)) {
+        box.innerHTML = `<div class="empty-msg">कृपया सही 6-अंकों का टोकन नंबर या 10-अंकों का मोबाइल नंबर दर्ज करें।</div>`;
         return;
       }
       box.innerHTML = `<div class="empty-msg">⏳ जानकारी खोजी जा रही है...</div>`;
-
       let foundList = [];
       try {
         if (/^\d{10}$/.test(q)) {
           await refreshPublicDataSilent();
           if (publicData.tokenIndex) {
-            const tokensArr = [...new Set(publicData.tokenIndex[hashMob(q)] || publicData.tokenIndex[q] || [])];
-            if (tokensArr.length > 0) {
-              const fetches = tokensArr.map(tk =>
-                fetch(`${FIREBASE_URL}/public_tokens/${encodeURIComponent(tk)}.json?t=${Date.now()}`)
-                  .then(r => r.json())
-                  .then(d => (d && !d.error && d.status) ? ({ token: tk, ...d }) : null)
-              );
-              foundList = (await Promise.all(fetches)).filter(Boolean);
+            const arr = [...new Set(publicData.tokenIndex[hashMob(q)] || publicData.tokenIndex[q] || [])];
+            if (arr.length) {
+              const res = await Promise.all(arr.map(tk => fetch(`${FIREBASE_URL}/public_tokens/${encodeURIComponent(tk)}.json?t=${Date.now()}`).then(r => r.json()).then(d => (d && !d.error && d.status) ? ({ token:tk, ...d }) : null)));
+              foundList = res.filter(Boolean);
             }
           }
         } else {
           const r = await fetch(`${FIREBASE_URL}/public_tokens/${encodeURIComponent(q)}.json?t=${Date.now()}`);
           const d = await r.json();
-          if (d && !d.error && d.status) foundList = [{ token: q, ...d }];
+          if (d && !d.error && d.status) foundList = [{ token:q, ...d }];
         }
-      } catch (e) {
-        box.innerHTML = `<div class="empty-msg" style="color:var(--danger);">❌ इंटरनेट कनेक्शन जांचें और दोबारा प्रयास करें।</div>`;
-        return;
-      }
+      } catch (e) { box.innerHTML = `<div class="empty-msg" style="color:var(--danger);">❌ इंटरनेट कनेक्शन जांचें और दोबारा प्रयास करें।</div>`; return; }
 
-      if (foundList.length === 0) {
-        box.innerHTML = `<div class="empty-msg">🔍 "${esc(q)}" से जुड़ा कोई आवेदन नहीं मिला। कृपया सही टोकन/मोबाइल नंबर जांचें।</div>`;
-        return;
-      }
-
+      if (!foundList.length) { box.innerHTML = `<div class="empty-msg">🔍 "${esc(q)}" से जुड़ा कोई आवेदन नहीं मिला। कृपया नंबर जांचें।</div>`; return; }
       box.innerHTML = foundList.map(t => {
         loadedTokensCache[t.token] = t;
-        const stStr = String(t.status || "");
-        const stage = t.stage || (stStr.includes("तैयार") ? "ready" : (stStr.includes("प्रक्रिया") ? "processing" : "registered"));
-        const s1 = "step done";
-        const s2 = stage === "processing" ? "step curr" : (stage === "ready" ? "step done" : "step");
-        const s3 = stage === "ready" ? "step done" : "step";
-
-        const due = Number(t.dueAmount || 0);
-        const paid = Number(t.paidAmount || 0);
-        const feePill = due > 0
-          ? `<span class="pill p-red">बकाया ₹${due}</span>`
-          : (paid > 0 ? `<span class="pill p-green">शुल्क जमा ✅ (₹${paid})</span>` : `<span class="pill p-blue">${esc(stStr)}</span>`);
-
-        return `
-          <div class="result-box">
-            <div class="result-top">
-              <div><span class="pill p-blue">टोकन #${esc(t.token)}</span> <strong style="margin-left:6px;">${esc(t.work)}</strong></div>
-              <div>${feePill}</div>
-            </div>
-            <div class="stepper">
-              <div class="${s1}">1. आवेदन दर्ज ✅</div>
-              <div class="${s2}">2. प्रक्रिया में ⏳</div>
-              <div class="${s3}">3. प्रमाण पत्र तैयार 🎉</div>
-            </div>
-            <div class="info-grid">
-              <div class="info-cell"><span>आवेदक</span><strong>${esc(t.fullName || t.name)}</strong></div>
-              <div class="info-cell"><span>वर्तमान स्थिति</span><strong>${esc(stStr)}</strong></div>
-              <div class="info-cell"><span>दिनांक</span><strong>${esc(t.dateStr || "-")}</strong></div>
-              <div class="info-cell"><span>शुल्क (कुल / जमा / बकाया)</span><strong>₹${Number(t.totalFee||0)} / ₹${paid} / ₹${due}</strong></div>
-            </div>
-            ${t.remark ? `<div style="background:#fff; padding:9px 11px; border-radius:8px; border-left:3px solid var(--primary); font-size:0.86rem; margin-bottom:10px;">💬 <strong>रिमार्क:</strong> ${esc(t.remark)}</div>` : ""}
-            <button type="button" class="btn btn-outline" data-token="${esc(t.token)}" onclick="printPublicToken(this.dataset.token)">🖨️ रसीद प्रिंट / PDF सेव करें</button>
-          </div>
-        `;
+        const stStr = String(t.status || ""), stage = t.stage || (stStr.includes("तैयार") ? "ready" : (stStr.includes("प्रक्रिया") ? "processing" : "registered"));
+        const s2 = stage === "processing" ? "step curr" : (stage === "ready" ? "step done" : "step"), s3 = stage === "ready" ? "step done" : "step";
+        const due = Number(t.dueAmount || 0), paid = Number(t.paidAmount || 0);
+        const feePill = due > 0 ? `<span class="pill p-red">बकाया ₹${due}</span>` : (paid > 0 ? `<span class="pill p-green">शुल्क जमा ✅ (₹${paid})</span>` : `<span class="pill p-blue">${esc(stStr)}</span>`);
+        return `<div class="result-box"><div class="result-top"><div><span class="pill p-blue">टोकन #${esc(t.token)}</span> <strong style="margin-left:6px;">${esc(t.work)}</strong></div><div>${feePill}</div></div>
+          <div class="stepper"><div class="step done">1. आवेदन दर्ज ✅</div><div class="${s2}">2. प्रक्रिया में ⏳</div><div class="${s3}">3. प्रमाण पत्र तैयार 🎉</div></div>
+          <div class="info-grid"><div class="info-cell"><span>आवेदक</span><strong>${esc(t.fullName || t.name)}</strong></div><div class="info-cell"><span>वर्तमान स्थिति</span><strong>${esc(stStr)}</strong></div><div class="info-cell"><span>दिनांक</span><strong>${esc(t.dateStr || "-")}</strong></div><div class="info-cell"><span>शुल्क (कुल / जमा / बकाया)</span><strong>₹${Number(t.totalFee||0)} / ₹${paid} / ₹${due}</strong></div></div>
+          ${t.remark ? `<div style="background:#fff;padding:9px 11px;border-radius:8px;border-left:3px solid var(--primary);font-size:.86rem;margin-bottom:10px;">💬 <strong>रिमार्क:</strong> ${esc(t.remark)}</div>` : ""}
+          <button type="button" class="btn btn-outline" data-token="${esc(t.token)}" onclick="printPublicToken(this.dataset.token)">🖨️ रसीद प्रिंट / PDF सेव करें</button></div>`;
       }).join("");
     }
 
     function printPublicToken(token) {
-      const t = loadedTokensCache[token];
-      if (!t) return;
-      const phone10 = normalizePhone10(cfg.phone);
-      const trackUrl = `${getTrackBaseUrl()}?token=${encodeURIComponent(t.token)}`;
-      const trackQr = makeQrDataUrl(trackUrl, 110);
-      const due = Number(t.dueAmount || 0);
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(cfg.shopName)}&am=${due}&cu=INR`;
+      const t = loadedTokensCache[token]; if (!t) return;
+      const phone10 = normalizePhone10(cfg.phone), trackUrl = `${getTrackBaseUrl()}?token=${encodeURIComponent(t.token)}`;
+      const due = Number(t.dueAmount || 0), upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(cfg.shopName)}&am=${due}&cu=INR`;
       const payQr = due > 0 ? `<div class="print-qr-box"><img src="${makeQrDataUrl(upiUrl, 110)}" width="100" height="100" alt="UPI QR" /><br><strong>बकाया ₹${due} UPI से भरें</strong></div>` : "";
-
-      document.getElementById("printArea").innerHTML = `
-        <div class="print-box">
-          <div class="print-head">
-            <h2>${esc(cfg.shopName)}, ${esc(cfg.cityTitle)}</h2>
-            <p>${esc(cfg.address)}</p>
-            <p>मो. ${esc(phone10)} | UPI: ${esc(upiId)}</p>
-            <h3 style="margin-top:6px;">आवेदन टोकन रसीद</h3>
-          </div>
-          <table class="print-table">
-            <tr><th>टोकन नंबर</th><td><strong>#${esc(t.token)}</strong></td></tr>
-            <tr><th>दिनांक</th><td>${esc(t.dateStr || todayStr())}</td></tr>
-            <tr><th>आवेदक</th><td>${esc(t.fullName || t.name)}</td></tr>
-            <tr><th>सेवा</th><td>${esc(t.work)}</td></tr>
-            <tr><th>स्थिति</th><td>${esc(t.status)}</td></tr>
-            <tr><th>कुल / जमा / बकाया</th><td>₹${Number(t.totalFee||0)} / ₹${Number(t.paidAmount||0)} / <strong>₹${due}</strong></td></tr>
-            ${t.remark ? `<tr><th>रिमार्क</th><td>${esc(t.remark)}</td></tr>` : ""}
-          </table>
-          <div class="print-qrs">
-            <div class="print-qr-box"><img src="${trackQr}" width="100" height="100" alt="Track QR" /><br><strong>लाइव स्टेटस स्कैन करें</strong></div>
-            ${payQr}
-          </div>
-          <div class="print-foot">लाइव स्टेटस: ${esc(trackUrl)}</div>
-        </div>
-      `;
+      document.getElementById("printArea").innerHTML = `<div class="print-box"><div class="print-head"><h2>${esc(cfg.shopName)}, ${esc(cfg.cityTitle)}</h2><p>${esc(cfg.address)}</p><p>मो. ${esc(phone10)} | UPI: ${esc(upiId)}</p><h3 style="margin-top:6px;">आवेदन टोकन रसीद</h3></div><table class="print-table"><tr><th>टोकन नंबर</th><td><strong>#${esc(t.token)}</strong></td></tr><tr><th>दिनांक</th><td>${esc(t.dateStr || todayStr())}</td></tr><tr><th>आवेदक</th><td>${esc(t.fullName || t.name)}</td></tr><tr><th>सेवा</th><td>${esc(t.work)}</td></tr><tr><th>स्थिति</th><td>${esc(t.status)}</td></tr><tr><th>कुल / जमा / बकाया</th><td>₹${Number(t.totalFee||0)} / ₹${Number(t.paidAmount||0)} / <strong>₹${due}</strong></td></tr>${t.remark ? `<tr><th>रिमार्क</th><td>${esc(t.remark)}</td></tr>` : ""}</table><div class="print-qrs"><div class="print-qr-box"><img src="${makeQrDataUrl(trackUrl, 110)}" width="100" height="100" alt="Track QR" /><br><strong>लाइव स्टेटस स्कैन करें</strong></div>${payQr}</div><div class="print-foot">लाइव स्टेटस: ${esc(trackUrl)}</div></div>`;
       triggerPrintWithImages();
     }
 
     async function searchCoachingPortal() {
       const mob = document.getElementById("coachMobileInput").value.trim().replace(/\D/g, "");
       const box = document.getElementById("coachPortalResult");
-      if (!/^\d{10}$/.test(mob)) {
-        box.innerHTML = `<div class="empty-msg">कृपया अभिभावक का सही 10-अंकों का मोबाइल नंबर डालें।</div>`;
-        return;
-      }
+      if (!/^\d{10}$/.test(mob)) { box.innerHTML = `<div class="empty-msg">कृपया अभिभावक का सही 10-अंकों का मोबाइल नंबर डालें।</div>`; return; }
       box.innerHTML = `<div class="empty-msg">⏳ छात्र रिपोर्ट लोड हो रही है...</div>`;
       await refreshPublicDataSilent();
-
-      const map = publicData.coachingByMobile || {};
-      const list = map[hashMob(mob)] || map[mob] || [];
-      if (list.length === 0) {
-        box.innerHTML = `<div class="empty-msg">इस मोबाइल नंबर (${esc(mob)}) से कोई छात्र पंजीकृत नहीं मिला।</div>`;
-        return;
-      }
-
-      const today = todayStr();
-      const notices = publicData.coachingNotices || [];
+      const map = publicData.coachingByMobile || {}, list = map[hashMob(mob)] || map[mob] || [];
+      if (!list.length) { box.innerHTML = `<div class="empty-msg">इस मोबाइल नंबर (${esc(mob)}) से कोई छात्र पंजीकृत नहीं मिला।</div>`; return; }
+      const today = todayStr(), notices = publicData.coachingNotices || [];
       box.innerHTML = list.map((s, i) => {
-        const key = mob + "_" + i;
-        loadedStudentsCache[key] = { ...s, mobile: mob };
+        const key = mob + "_" + i; loadedStudentsCache[key] = { ...s, mobile:mob };
         let attBadge = `<span class="pill p-amber">आज की हाजिरी दर्ज नहीं ⏳</span>`;
         if (s.attendanceDate === today) {
           if (s.attendanceToday === "present") attBadge = `<span class="pill p-green">Present ✅ (आज उपस्थित)</span>`;
           else if (s.attendanceToday === "absent") attBadge = `<span class="pill p-red">Absent ❌ (आज अनुपस्थित)</span>`;
         }
         const mFee = Number(s.monthlyFee || 0);
-        const feeMonthTxt = s.feeMonth ? ` — ${esc(s.feeMonth)}` : "";
-        const feeBadge = s.feeStatus === "paid"
-          ? `<span class="pill p-green">फीस जमा ✅ (₹${mFee}${feeMonthTxt})</span>`
-          : `<span class="pill p-red">फीस बकाया ⏳ (₹${mFee})</span>`;
-
-        const totD = Number(s.totalAttDays || 0);
-        const presD = Number(s.presentDays || 0);
-        const totalAttTxt = totD > 0
-          ? `<strong>${Math.round((presD / totD) * 100)}%</strong> (${presD}/${totD} दिन)`
-          : "अभी दर्ज नहीं";
-
-        const testTxt = s.latestTest && s.latestTest.testName
-          ? `${esc(s.latestTest.testName)}: <strong>${esc(s.latestTest.marks)}/${esc(s.latestTest.total)}</strong> (${esc(s.latestTest.date || "")})`
-          : "अभी टेस्ट अंक दर्ज नहीं";
+        const feeBadge = s.feeStatus === "paid" ? `<span class="pill p-green">फीस जमा ✅ (₹${mFee}${s.feeMonth ? ` — ${esc(s.feeMonth)}` : ""})</span>` : `<span class="pill p-red">फीस बकाया ⏳ (₹${mFee})</span>`;
+        const totD = Number(s.totalAttDays || 0), presD = Number(s.presentDays || 0);
+        const totalAttTxt = totD > 0 ? `<strong>${Math.round((presD / totD) * 100)}%</strong> (${presD}/${totD} दिन)` : "अभी दर्ज नहीं";
+        const testTxt = s.latestTest && s.latestTest.testName ? `${esc(s.latestTest.testName)}: <strong>${esc(s.latestTest.marks)}/${esc(s.latestTest.total)}</strong> (${esc(s.latestTest.date || "")})` : "अभी टेस्ट अंक दर्ज नहीं";
         const batchHw = notices.filter(n => n.batch === "सभी बैच" || n.batch === s.batch);
-
-        return `
-          <div class="result-box" style="background:#f0fdfa; border-color:#99f6e4;">
-            <div class="result-top">
-              <div><strong style="color:var(--coaching); font-size:1.05rem;">🎓 ${esc(s.name)}</strong> (${esc(s.batch)})</div>
-              <div>${attBadge}</div>
-            </div>
-            <div class="info-grid">
-              <div class="info-cell"><span>अभिभावक</span><strong>${esc(s.parentName || "-")}</strong></div>
-              <div class="info-cell"><span>मासिक फीस</span><div>${feeBadge}</div></div>
-              <div class="info-cell"><span>कुल उपस्थिति</span><div>${totalAttTxt}</div></div>
-              <div class="info-cell"><span>ताज़ा टेस्ट परिणाम</span><div>${testTxt}</div></div>
-              <div class="info-cell"><span>अंतिम जमा दिनांक</span><strong>${esc(s.lastFeePaidDate || "-")}</strong></div>
-            </div>
-            ${batchHw.length ? `<div style="background:#fff; padding:9px 11px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.84rem; margin-bottom:10px;"><strong>📝 होमवर्क:</strong> ${esc(batchHw[0].title)} — ${esc(batchHw[0].content)}</div>` : ""}
-            <button type="button" class="btn btn-outline" data-key="${esc(key)}" onclick="printCoachingReport(this.dataset.key)">🖨️ छात्र रिपोर्ट / फीस रसीद प्रिंट करें</button>
-          </div>
-        `;
+        return `<div class="result-box" style="background:#f0fdfa;border-color:#99f6e4;"><div class="result-top"><div><strong style="color:var(--coaching);font-size:1.05rem;">🎓 ${esc(s.name)}</strong> (${esc(s.batch)})</div><div>${attBadge}</div></div>
+          <div class="info-grid"><div class="info-cell"><span>अभिभावक</span><strong>${esc(s.parentName || "-")}</strong></div><div class="info-cell"><span>मासिक फीस</span><div>${feeBadge}</div></div><div class="info-cell"><span>कुल उपस्थिति</span><div>${totalAttTxt}</div></div><div class="info-cell"><span>ताज़ा टेस्ट परिणाम</span><div>${testTxt}</div></div><div class="info-cell"><span>अंतिम जमा दिनांक</span><strong>${esc(s.lastFeePaidDate || "-")}</strong></div></div>
+          ${batchHw.length ? `<div style="background:#fff;padding:9px 11px;border-radius:8px;border:1px solid #cbd5e1;font-size:.84rem;margin-bottom:10px;"><strong>📝 होमवर्क:</strong> ${esc(batchHw[0].title)} — ${esc(batchHw[0].content)}</div>` : ""}
+          <button type="button" class="btn btn-outline" data-key="${esc(key)}" onclick="printCoachingReport(this.dataset.key)">🖨️ छात्र रिपोर्ट / फीस रसीद प्रिंट करें</button></div>`;
       }).join("");
     }
 
     function printCoachingReport(key) {
-      const s = loadedStudentsCache[key];
-      if (!s) return;
-      const phone10 = normalizePhone10(cfg.phone);
-      const today = todayStr();
+      const s = loadedStudentsCache[key]; if (!s) return;
+      const phone10 = normalizePhone10(cfg.phone), today = todayStr();
       const att = s.attendanceDate === today ? (s.attendanceToday === "present" ? "Present ✅" : "Absent ❌") : "दर्ज नहीं";
-      const totD = Number(s.totalAttDays || 0);
-      const presD = Number(s.presentDays || 0);
+      const totD = Number(s.totalAttDays || 0), presD = Number(s.presentDays || 0);
       const attSummary = totD > 0 ? `${att} (कुल: ${presD}/${totD} दिन — ${Math.round((presD / totD) * 100)}%)` : att;
       const test = s.latestTest?.testName ? `${s.latestTest.testName}: ${s.latestTest.marks}/${s.latestTest.total}` : "-";
-      const mFee = Number(s.monthlyFee || 0);
-      const feeDue = s.feeStatus !== "paid" && mFee > 0;
-      const feeMonthTxt = s.feeMonth ? ` (${esc(s.feeMonth)})` : "";
+      const mFee = Number(s.monthlyFee || 0), feeDue = s.feeStatus !== "paid" && mFee > 0;
       const upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(cfg.coachingName || cfg.shopName)}&am=${mFee}&cu=INR`;
       const payQr = feeDue ? `<div class="print-qrs"><div class="print-qr-box"><img src="${makeQrDataUrl(upiUrl, 110)}" width="100" height="100" alt="Fee UPI QR" /><br><strong>फीस ₹${mFee} UPI से जमा करें</strong></div></div>` : "";
-
-      document.getElementById("printArea").innerHTML = `
-        <div class="print-box">
-          <div class="print-head">
-            <h2>${esc(cfg.coachingName || "शिवा कोचिंग क्लासेस")}, ${esc(cfg.cityTitle)}</h2>
-            <p>${esc(cfg.address)} | मो. ${esc(phone10)}</p>
-            <h3 style="margin-top:6px;">छात्र प्रगति रिपोर्ट व फीस रसीद</h3>
-          </div>
-          <table class="print-table">
-            <tr><th>छात्र का नाम</th><td><strong>${esc(s.name)}</strong></td></tr>
-            <tr><th>अभिभावक</th><td>${esc(s.parentName || "-")} (${esc(s.mobile)})</td></tr>
-            <tr><th>बैच</th><td>${esc(s.batch)}</td></tr>
-            <tr><th>मासिक फीस</th><td>₹${mFee} — <strong>${s.feeStatus === "paid" ? "जमा ✅" : "बकाया ⏳"}</strong>${feeMonthTxt} (${esc(s.lastFeePaidDate || "-")})</td></tr>
-            <tr><th>उपस्थिति (${today})</th><td>${esc(attSummary)}</td></tr>
-            <tr><th>ताज़ा टेस्ट परिणाम</th><td>${esc(test)}</td></tr>
-          </table>
-          ${payQr}
-          <div class="print-foot">UPI भुगतान: ${esc(upiId)} | प्रिंट दिनांक: ${today}</div>
-        </div>
-      `;
+      document.getElementById("printArea").innerHTML = `<div class="print-box"><div class="print-head"><h2>${esc(cfg.coachingName || "शिवा कोचिंग क्लासेस")}, ${esc(cfg.cityTitle)}</h2><p>${esc(cfg.address)} | मो. ${esc(phone10)}</p><h3 style="margin-top:6px;">छात्र प्रगति रिपोर्ट व फीस रसीद</h3></div><table class="print-table"><tr><th>छात्र का नाम</th><td><strong>${esc(s.name)}</strong></td></tr><tr><th>अभिभावक</th><td>${esc(s.parentName || "-")} (${esc(s.mobile)})</td></tr><tr><th>बैच</th><td>${esc(s.batch)}</td></tr><tr><th>मासिक फीस</th><td>₹${mFee} — <strong>${s.feeStatus === "paid" ? "जमा ✅" : "बकाया ⏳"}</strong>${s.feeMonth ? ` (${esc(s.feeMonth)})` : ""} (${esc(s.lastFeePaidDate || "-")})</td></tr><tr><th>उपस्थिति (${today})</th><td>${esc(attSummary)}</td></tr><tr><th>ताज़ा टेस्ट परिणाम</th><td>${esc(test)}</td></tr></table>${payQr}<div class="print-foot">UPI भुगतान: ${esc(upiId)} | प्रिंट दिनांक: ${today}</div></div>`;
       triggerPrintWithImages();
     }
 
     function renderPublicNotices(notices) {
       const el = document.getElementById("publicHomeworkList");
-      if (!notices || notices.length === 0) {
-        el.innerHTML = `<div class="empty-msg">अभी कोई नया होमवर्क नोटिस नहीं है।</div>`;
-        return;
-      }
-      el.innerHTML = notices.slice(0, 5).map(n => `
-        <div class="hw-box">
-          <div style="font-size:0.76rem; color:var(--coaching); font-weight:700;">📌 बैच: ${esc(n.batch)} | ${esc(n.dateStr || "")}</div>
-          <h4>${esc(n.title)}</h4>
-          <p>${esc(n.content)}</p>
-        </div>
-      `).join("");
+      if (!notices || !notices.length) { el.innerHTML = `<div class="empty-msg">अभी कोई नया होमवर्क नोटिस नहीं है।</div>`; return; }
+      el.innerHTML = notices.slice(0, 5).map(n => `<div class="hw-box"><div style="font-size:.76rem;color:var(--coaching);font-weight:700;">📌 बैच: ${esc(n.batch)} | ${esc(n.dateStr || "")}</div><h4>${esc(n.title)}</h4><p>${esc(n.content)}</p></div>`).join("");
     }
 
     async function submitPublicRequest(e) {
       e.preventDefault();
-      // Honeypot check: ignore automated bot submissions silently
-      if ((document.getElementById("custWebsite").value || "").trim() !== "") {
-        e.target.reset();
-        return;
-      }
-
-      const now = Date.now();
-      if (now - lastReqSubmitAt < 15000) {
-        return alert("कृपया कुछ सेकंड प्रतीक्षा करें, आपकी पिछली रिक्वेस्ट अभी भेजी गई है।");
-      }
-
+      if ((document.getElementById("custWebsite").value || "").trim() !== "") { e.target.reset(); return; }
+      const lastTs = parseInt(localStorage.getItem(REQ_TS_KEY) || "0", 10);
+      if (Date.now() - lastTs < 15000) return alert("कृपया कुछ सेकंड प्रतीक्षा करें, आपकी पिछली रिक्वेस्ट अभी भेजी गई है।");
       const btn = document.getElementById("reqSubmitBtn");
       const name = document.getElementById("custName").value.trim().slice(0, 80);
       const mobile = document.getElementById("custMobile").value.trim().replace(/\D/g, "");
       const village = document.getElementById("custVillage").value.trim().slice(0, 80);
       const service = document.getElementById("custService").value;
       const note = document.getElementById("custNote").value.trim().slice(0, 300);
-
-      if (!name || !/^\d{10}$/.test(mobile) || !village) {
-        return alert("कृपया नाम, 10-अंकों का मोबाइल नंबर और गाँव सही भरें!");
-      }
-
-      const payload = { name, mobile, village, service, note, time: new Date().toLocaleString("hi-IN") };
-      btn.disabled = true;
-      btn.textContent = "⏳ भेजा जा रहा है...";
-
-      let savedToCloud = false;
+      if (!name || !/^\d{10}$/.test(mobile) || !village) return alert("कृपया नाम, 10-अंकों का मोबाइल नंबर और गाँव सही भरें!");
+      btn.disabled = true; btn.textContent = "⏳ भेजा जा रहा है...";
+      let saved = false;
       try {
         const r = await fetch(FIREBASE_URL + "/online_requests.json", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          method:"POST", headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify({ name, mobile, village, service, note, time:new Date().toLocaleString("hi-IN") })
         });
-        savedToCloud = r.ok;
+        saved = r.ok;
       } catch (err) {}
-
-      btn.disabled = false;
-      btn.textContent = "✅ रिक्वेस्ट भेजें";
-
-      const phone10 = normalizePhone10(cfg.phone);
-      const waNum = "91" + phone10;
-      const waText = `🕉 *${cfg.shopName} - नई ऑनलाइन रिक्वेस्ट*\n\n👤 नाम: ${name}\n📞 मोबाइल: ${mobile}\n🏡 गाँव: ${village}\n📋 सेवा: ${service}\n📝 नोट: ${note || "कोई नहीं"}`;
-      const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`;
-
+      btn.disabled = false; btn.textContent = "✅ रिक्वेस्ट भेजें";
+      const waNum = "91" + normalizePhone10(cfg.phone);
+      const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(`🕉 *${cfg.shopName} - नई ऑनलाइन रिक्वेस्ट*\n\n👤 नाम: ${name}\n📞 मोबाइल: ${mobile}\n🏡 गाँव: ${village}\n📋 सेवा: ${service}\n📝 नोट: ${note || "कोई नहीं"}`)}`;
       const msgBox = document.getElementById("reqSuccessMsg");
       msgBox.style.display = "block";
-
-      if (savedToCloud) {
-        lastReqSubmitAt = Date.now();
+      if (saved) {
+        localStorage.setItem(REQ_TS_KEY, String(Date.now()));
         e.target.reset();
-        msgBox.style.background = "#dcfce7";
-        msgBox.style.color = "#166534";
-        msgBox.innerHTML = `
-          ✔ आपकी रिक्वेस्ट सफलतापूर्वक दर्ज हो गई है! केंद्र से जल्द संपर्क किया जाएगा।
-          <div style="margin-top:8px;">
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="width:100%; min-height:38px; font-size:0.86rem;">📲 तुरंत WhatsApp पर भी भेजें</a>
-          </div>
-        `;
+        msgBox.style.background = "#dcfce7"; msgBox.style.color = "#166534";
+        msgBox.innerHTML = `✔ आपकी रिक्वेस्ट सफलतापूर्वक दर्ज हो गई है! केंद्र से जल्द संपर्क किया जाएगा।<div style="margin-top:8px;"><a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="width:100%;min-height:38px;font-size:.86rem;">📲 तुरंत WhatsApp पर भी भेजें</a></div>`;
       } else {
-        msgBox.style.background = "#fef3c7";
-        msgBox.style.color = "#92400e";
-        msgBox.innerHTML = `
-          ⚠️ इंटरनेट समस्या के कारण ऑनलाइन सर्वर पर सेव नहीं हो सका। कृपया नीचे बटन दबाकर सीधे WhatsApp पर भेजें:
-          <div style="margin-top:8px;">
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="width:100%; min-height:38px; font-size:0.86rem;">📲 WhatsApp पर रिक्वेस्ट भेजें</a>
-          </div>
-        `;
+        msgBox.style.background = "#fef3c7"; msgBox.style.color = "#92400e";
+        msgBox.innerHTML = `⚠️ इंटरनेट समस्या के कारण ऑनलाइन सर्वर पर सेव नहीं हो सका। कृपया WhatsApp पर भेजें:<div style="margin-top:8px;"><a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="width:100%;min-height:38px;font-size:.86rem;">📲 WhatsApp पर रिक्वेस्ट भेजें</a></div>`;
       }
     }
 
-    // =========================================================================
-    // 🤖 SMART DIGITAL ASSISTANT BOT + 2-WAY LIVE CHAT
-    // =========================================================================
+    // Smart Assistant Bot + 2-Way Live Chat
     let chatId = localStorage.getItem("shiva_live_chat_id") || "";
     let liveChatActive = localStorage.getItem("shiva_live_chat_active") === "1";
-    let localBotMsgs = [
-      { sender: "bot", text: "नमस्ते! 🙏 मैं शिवा जन सेवा केंद्र एवं कोचिंग क्लासेस का डिजिटल सहायक हूँ।\n\nआप मुझसे पूछ सकते हैं:\n• कोई 6-अंकों का टोकन नंबर लिखें\n• सेवा शुल्क / रेट लिस्ट\n• पैन / जाति / आयुष्मान के कागजात\n• कोचिंग या दुकान का समय\n\nया सीधे संचालक से बात करने के लिए '👤 लाइव बात करें' दबाएं।", time: "" }
-    ];
-    let liveMsgs = [];
-    let chatPollTimer = null;
-    let lastLiveChatSig = "";
-    let liveWelcomeShown = false;
+    let localBotMsgs = [{ sender:"bot", text:"नमस्ते! 🙏 मैं शिवा जन सेवा केंद्र एवं कोचिंग क्लासेस का डिजिटल सहायक हूँ।\n\nआप मुझसे पूछ सकते हैं:\n• कोई 6-अंकों का टोकन नंबर लिखें\n• सेवा शुल्क / रेट लिस्ट\n• पैन / जाति / आयुष्मान के कागजात\n• कोचिंग या दुकान का समय\n\nया सीधे संचालक से बात करने के लिए '👤 लाइव बात करें' दबाएं।", time:"" }];
+    let liveMsgs = [], chatPollTimer = null, lastLiveChatSig = "", liveWelcomeShown = false;
 
     function updateChatModeUI() {
-      const lbl = document.getElementById("chatModeLabel");
-      const chip = document.getElementById("liveToggleChip");
-      const infoForm = document.getElementById("chatLiveInfoForm");
-      const toolsBar = document.getElementById("chatLiveTools");
-      const sumEl = document.getElementById("chatUserSummary");
-      const inp = document.getElementById("chatInput");
-      const savedName = localStorage.getItem("shiva_chat_user_name") || "";
-      const savedMob = localStorage.getItem("shiva_chat_user_mob") || "";
-
+      const lbl = document.getElementById("chatModeLabel"), chip = document.getElementById("liveToggleChip");
+      const infoForm = document.getElementById("chatLiveInfoForm"), toolsBar = document.getElementById("chatLiveTools");
+      const sumEl = document.getElementById("chatUserSummary"), inp = document.getElementById("chatInput");
+      const savedName = localStorage.getItem("shiva_chat_user_name") || "", savedMob = localStorage.getItem("shiva_chat_user_mob") || "";
       if (liveChatActive) {
         lbl.textContent = "🟢 लाइव चैट चालू (संचालक से जुड़े)";
-        chip.textContent = "🤖 बॉट पर वापस जाएं";
-        chip.style.background = "#fef3c7";
-        chip.style.color = "#92400e";
-        chip.style.borderColor = "#fde68a";
+        chip.textContent = "🤖 बॉट पर वापस जाएं"; chip.style.background = "#fef3c7"; chip.style.color = "#92400e"; chip.style.borderColor = "#fde68a";
         inp.placeholder = "संचालक को संदेश लिखें...";
         infoForm.style.display = savedName ? "none" : "flex";
         toolsBar.style.display = "flex";
         sumEl.textContent = savedName ? `👤 ${savedName}${savedMob ? " (" + savedMob + ")" : ""}` : "👤 लाइव चैट";
       } else {
         lbl.textContent = "त्वरित उत्तर व लाइव सहायता";
-        chip.textContent = "👤 लाइव बात करें";
-        chip.style.background = "#dcfce7";
-        chip.style.color = "#166534";
-        chip.style.borderColor = "#86efac";
+        chip.textContent = "👤 लाइव बात करें"; chip.style.background = "#dcfce7"; chip.style.color = "#166534"; chip.style.borderColor = "#86efac";
         inp.placeholder = "सवाल या 6-अंकों का टोकन लिखें...";
-        infoForm.style.display = "none";
-        toolsBar.style.display = "none";
+        infoForm.style.display = "none"; toolsBar.style.display = "none";
       }
     }
-
     function editChatUserInfo() {
       document.getElementById("chatUserName").value = localStorage.getItem("shiva_chat_user_name") || "";
       document.getElementById("chatUserMobile").value = localStorage.getItem("shiva_chat_user_mob") || "";
-      localStorage.removeItem("shiva_chat_user_name");
       document.getElementById("chatLiveInfoForm").style.display = "flex";
       document.getElementById("chatUserName").focus();
     }
-
     function startFreshLiveChat() {
       if (!confirm("क्या नई लाइव चैट शुरू करनी है?")) return;
-      chatId = "";
-      liveMsgs = [];
-      lastLiveChatSig = "";
+      chatId = ""; liveMsgs = []; lastLiveChatSig = "";
       localStorage.removeItem("shiva_live_chat_id");
       localStorage.removeItem("shiva_chat_user_name");
       localStorage.removeItem("shiva_chat_user_mob");
       document.getElementById("chatUserName").value = "";
       document.getElementById("chatUserMobile").value = "";
-      updateChatModeUI();
-      renderChatMessages(true);
+      updateChatModeUI(); renderChatMessages(true);
     }
-
     function toggleChatDrawer() {
-      const dr = document.getElementById("chatDrawer");
-      const open = dr.classList.toggle("open");
+      const open = document.getElementById("chatDrawer").classList.toggle("open");
       if (open) {
         updateChatModeUI();
-        if (liveChatActive && chatId) {
-          fetchLiveChatMessages(true);
-          startChatPolling();
-        }
+        if (liveChatActive && chatId) { fetchLiveChatMessages(true); startChatPolling(); }
         renderChatMessages(true);
-      } else {
-        clearInterval(chatPollTimer);
-      }
+      } else clearInterval(chatPollTimer);
     }
-
     function toggleLiveChatMode() {
       liveChatActive = !liveChatActive;
       localStorage.setItem("shiva_live_chat_active", liveChatActive ? "1" : "0");
       updateChatModeUI();
-
       if (liveChatActive) {
-        if (!liveWelcomeShown) {
-          liveWelcomeShown = true;
-          localBotMsgs.push({
-            sender: "bot",
-            text: "👤 लाइव चैट शुरू हो गई है! अपना नाम लिखें और नीचे संदेश भेजें — केंद्र से जवाब यहीं दिखेगा। (ऑटो-जवाब के लिए ऊपर '🤖 बॉट पर वापस जाएं' दबा सकते हैं।)",
-            time: ""
-          });
-        }
-        if (chatId) {
-          fetchLiveChatMessages(true);
-          startChatPolling();
-        }
-      } else {
-        clearInterval(chatPollTimer);
-      }
+        if (!liveWelcomeShown) { liveWelcomeShown = true; localBotMsgs.push({ sender:"bot", text:"👤 लाइव चैट शुरू हो गई है! अपना नाम लिखें और नीचे संदेश भेजें — केंद्र से जवाब यहीं दिखेगा।", time:"" }); }
+        if (chatId) { fetchLiveChatMessages(true); startChatPolling(); }
+      } else clearInterval(chatPollTimer);
       renderChatMessages(true);
     }
-
     function renderChatMessages(forceScroll) {
       const box = document.getElementById("chatMsgsBox");
-      const combined = [...localBotMsgs, ...liveMsgs];
-      box.innerHTML = combined.map(m => {
+      const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 65;
+      box.innerHTML = [...localBotMsgs, ...liveMsgs].map(m => {
         const cls = m.sender === "user" ? "msg-user" : (m.sender === "admin" ? "msg-admin" : "msg-bot");
-        const prefix = m.sender === "admin" ? "👨‍💼 संचालक: " : "";
-        return `<div class="msg-b ${cls}">${prefix}${esc(m.text)}${m.time ? `<span class="msg-time">${esc(m.time)}</span>` : ""}</div>`;
+        return `<div class="msg-b ${cls}">${m.sender === "admin" ? "👨‍💼 संचालक: " : ""}${esc(m.text)}${m.time ? `<span class="msg-time">${esc(m.time)}</span>` : ""}</div>`;
       }).join("");
-      if (forceScroll) {
-        box.scrollTop = box.scrollHeight;
-      }
+      if (forceScroll || nearBottom) box.scrollTop = box.scrollHeight;
     }
-
     async function quickBotAsk(txt) {
-      const nowTime = new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
-      localBotMsgs.push({ sender: "user", text: txt, time: nowTime });
-      renderChatMessages(true);
+      const nowTime = new Date().toLocaleTimeString("hi-IN", { hour:"2-digit", minute:"2-digit" });
+      localBotMsgs.push({ sender:"user", text:txt, time:nowTime }); renderChatMessages(true);
       const reply = await getSmartBotReply(txt);
-      localBotMsgs.push({ sender: "bot", text: reply, time: nowTime });
-      renderChatMessages(true);
+      localBotMsgs.push({ sender:"bot", text:reply, time:nowTime }); renderChatMessages(true);
     }
-
     async function sendChatMessage(e) {
       e.preventDefault();
-      const inp = document.getElementById("chatInput");
-      const text = inp.value.trim();
+      const inp = document.getElementById("chatInput"), text = inp.value.trim();
       if (!text) return;
-      const nowTime = new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
-
+      const nowTime = new Date().toLocaleTimeString("hi-IN", { hour:"2-digit", minute:"2-digit" });
       if (!liveChatActive) {
         inp.value = "";
-        localBotMsgs.push({ sender: "user", text, time: nowTime });
-        renderChatMessages(true);
+        localBotMsgs.push({ sender:"user", text, time:nowTime }); renderChatMessages(true);
         const reply = await getSmartBotReply(text);
-        localBotMsgs.push({ sender: "bot", text: reply, time: nowTime });
-        renderChatMessages(true);
+        localBotMsgs.push({ sender:"bot", text:reply, time:nowTime }); renderChatMessages(true);
         return;
       }
-
-      let uName = (document.getElementById("chatUserName").value || localStorage.getItem("shiva_chat_user_name") || "").trim();
-      let uMob = (document.getElementById("chatUserMobile").value || localStorage.getItem("shiva_chat_user_mob") || "").trim().replace(/\D/g, "");
-      if (!uName) {
-        document.getElementById("chatLiveInfoForm").style.display = "flex";
-        alert("कृपया पहले ऊपर बॉक्स में अपना नाम लिखें!");
-        document.getElementById("chatUserName").focus();
-        return;
-      }
+      const infoOpen = document.getElementById("chatLiveInfoForm").style.display === "flex";
+      const uName = (infoOpen ? document.getElementById("chatUserName").value : (localStorage.getItem("shiva_chat_user_name") || document.getElementById("chatUserName").value)).trim();
+      const uMob = (infoOpen ? document.getElementById("chatUserMobile").value : (localStorage.getItem("shiva_chat_user_mob") || document.getElementById("chatUserMobile").value)).trim().replace(/\D/g, "");
+      if (!uName) { document.getElementById("chatLiveInfoForm").style.display = "flex"; alert("कृपया पहले ऊपर बॉक्स में अपना नाम लिखें!"); document.getElementById("chatUserName").focus(); return; }
+      if (uMob && !/^\d{10}$/.test(uMob)) { document.getElementById("chatLiveInfoForm").style.display = "flex"; alert("कृपया सही 10-अंकों का मोबाइल नंबर लिखें या इसे खाली छोड़ें।"); document.getElementById("chatUserMobile").focus(); return; }
       inp.value = "";
       localStorage.setItem("shiva_chat_user_name", uName);
-      if (uMob) localStorage.setItem("shiva_chat_user_mob", uMob);
+      if (uMob) localStorage.setItem("shiva_chat_user_mob", uMob); else if (infoOpen) localStorage.removeItem("shiva_chat_user_mob");
       updateChatModeUI();
-
-      if (!chatId) {
-        chatId = makeRandomChatId();
-        localStorage.setItem("shiva_live_chat_id", chatId);
-      }
-
-      const msgObj = { sender: "user", text: text.slice(0, 390), time: nowTime, ts: Date.now() };
-      liveMsgs.push(msgObj);
-      lastLiveChatSig = `${liveMsgs.length}:${msgObj.ts}`;
-      renderChatMessages(true);
-
+      if (!chatId) { chatId = makeRandomChatId(); localStorage.setItem("shiva_live_chat_id", chatId); }
+      const msgObj = { sender:"user", text:text.slice(0, 390), time:nowTime, ts:Date.now() };
+      liveMsgs.push(msgObj); lastLiveChatSig = `${liveMsgs.length}:${msgObj.ts}`; renderChatMessages(true);
       try {
         await fetch(`${FIREBASE_URL}/live_chats/${chatId}.json`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: uName.slice(0, 50),
-            mobile: uMob.slice(0, 15),
-            unreadAdmin: true,
-            updatedAt: new Date().toLocaleString("hi-IN"),
-            updatedTs: Date.now()
-          })
+          method:"PATCH", headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify({ name:uName.slice(0, 50), mobile:uMob.slice(0, 15), unreadAdmin:true, updatedAt:new Date().toLocaleString("hi-IN"), updatedTs:Date.now() })
         });
-        await fetch(`${FIREBASE_URL}/live_chats/${chatId}/messages.json`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(msgObj)
-        });
+        await fetch(`${FIREBASE_URL}/live_chats/${chatId}/messages.json`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(msgObj) });
         startChatPolling();
       } catch (err) {
-        localBotMsgs.push({ sender: "bot", text: "⚠️ संदेश भेजने में इंटरनेट समस्या आई। कृपया नीचे WhatsApp से संपर्क करें।", time: nowTime });
+        localBotMsgs.push({ sender:"bot", text:"⚠️ संदेश भेजने में इंटरनेट समस्या आई। कृपया WhatsApp से संपर्क करें।", time:nowTime });
         renderChatMessages(true);
       }
     }
-
     async function fetchLiveChatMessages(forceScroll) {
       if (!chatId) return;
       try {
         const r = await fetch(`${FIREBASE_URL}/live_chats/${chatId}/messages.json?t=${Date.now()}`);
         const d = await r.json();
-        if (d === null) {
-          if (liveMsgs.length > 0) {
-            liveMsgs = [];
-            lastLiveChatSig = "";
-            renderChatMessages(true);
-          }
-          return;
-        }
+        if (d === null) { if (liveMsgs.length) { liveMsgs = []; lastLiveChatSig = ""; renderChatMessages(false); } return; }
         if (d && !d.error) {
           const sorted = Object.values(d).sort((a, b) => (a.ts || 0) - (b.ts || 0));
           const sig = `${sorted.length}:${sorted[sorted.length - 1]?.ts || 0}`;
-          if (forceScroll || sig !== lastLiveChatSig) {
-            liveMsgs = sorted;
-            lastLiveChatSig = sig;
-            renderChatMessages(true);
-          }
+          if (forceScroll || sig !== lastLiveChatSig) { liveMsgs = sorted; lastLiveChatSig = sig; renderChatMessages(forceScroll); }
         }
       } catch (e) {}
     }
-
-    function startChatPolling() {
-      clearInterval(chatPollTimer);
-      chatPollTimer = setInterval(() => fetchLiveChatMessages(false), 4500);
-    }
+    function startChatPolling() { clearInterval(chatPollTimer); chatPollTimer = setInterval(() => fetchLiveChatMessages(false), 4500); }
 
     async function getSmartBotReply(qRaw) {
       const q = qRaw.toLowerCase();
-
-      // 1. Direct 6-digit token lookup
       const tkMatch = qRaw.match(/\b\d{6}\b/);
       if (tkMatch) {
         const tk = tkMatch[0];
         try {
           const r = await fetch(`${FIREBASE_URL}/public_tokens/${tk}.json?t=${Date.now()}`);
           const t = await r.json();
-          if (t && !t.error && t.status) {
-            return `🎫 टोकन #${tk} की स्थिति:\n• आवेदक: ${t.fullName || t.name}\n• काम: ${t.work}\n• स्थिति: ${t.status}\n• बकाया: ₹${Number(t.dueAmount || 0)}${t.remark ? `\n• रिमार्क: ${t.remark}` : ""}`;
-          }
+          if (t && !t.error && t.status) return `🎫 टोकन #${tk} की स्थिति:\n• आवेदक: ${t.fullName || t.name}\n• काम: ${t.work}\n• स्थिति: ${t.status}\n• बकाया: ₹${Number(t.dueAmount || 0)}${t.remark ? `\n• रिमार्क: ${t.remark}` : ""}`;
           return `🔍 टोकन #${tk} अभी सिस्टम में नहीं मिला। कृपया नंबर दोबारा जांचें।`;
-        } catch (e) {
-          return "❌ टोकन चेक करने के लिए इंटरनेट कनेक्शन जांचें।";
-        }
+        } catch (e) { return "❌ टोकन चेक करने के लिए इंटरनेट कनेक्शन जांचें।"; }
       }
-
-      // 2. Token help (checked BEFORE phone/address so "टोकन नंबर" works accurately)
       if (q.includes("टोकन") || q.includes("रसीद") || /\b(token|status|receipt)\b/i.test(q) || q.includes("स्थिति")) {
         return "🎫 अपना 6-अंकों का टोकन नंबर यहीं चैट में लिखें (जैसे: 482913) या पेज के सबसे ऊपर वाले बॉक्स में डालकर रसीद डाउनलोड करें!";
       }
-
-      // 3. Rates / Fees
       if (q.includes("रेट") || q.includes("फीस") || q.includes("पैसा") || q.includes("शुल्क") || q.includes("चार्ज") || q.includes("कितना") || /\b(rate|rates|fee|fees|charge|charges|price)\b/i.test(q)) {
-        const listTxt = rateCard.map(r => `• ${r.name}: ₹${r.fee}`).join("\n");
-        return `💰 हमारी वर्तमान सेवा दरें:\n${listTxt}\n\n(कोचिंग फीस के लिए अभिभावक पोर्टल में मोबाइल नंबर डालकर देखें।)`;
+        return `💰 हमारी वर्तमान सेवा दरें:\n${rateCard.map(r => `• ${r.name}: ₹${r.fee}`).join("\n")}\n\n(कोचिंग फीस के लिए अभिभावक पोर्टल में मोबाइल नंबर डालकर देखें।)`;
       }
-
-      // 4. Required Documents
-      if (
-        q.includes("कागज") || q.includes("दस्तावेज") || q.includes("पैन") || q.includes("आयुष्मान") ||
-        q.includes("जाति") || q.includes("निवास") || q.includes("आय प्रमाण") || q.includes("आय-जाति") ||
-        /(?:^|[\s,।?!])आय(?:$|[\s,।?!])/.test(q) ||
-        /\b(document|documents|doc|docs|pan|ayushman|caste|income|domicile)\b/i.test(q)
-      ) {
-        const docsList = Array.isArray(cfg.documentsList) && cfg.documentsList.length ? cfg.documentsList : DEFAULT_DOCUMENTS;
-        return "📄 जरूरी कागजात:\n" + docsList.map(d => `• ${d.title} ${d.docs}`).join("\n");
+      if (q.includes("कागज") || q.includes("दस्तावेज") || q.includes("पैन") || q.includes("आयुष्मान") || q.includes("जाति") || q.includes("निवास") || q.includes("आय प्रमाण") || q.includes("आय-जाति") || /(?:^|[\s,।?!])आय(?:$|[\s,।?!])/.test(q) || /\b(document|documents|doc|docs|pan|ayushman|caste|income|domicile)\b/i.test(q)) {
+        return "📄 जरूरी कागजात:\n" + normalizeArr(cfg.documentsList, DEFAULT_DOCUMENTS).map(d => `• ${d.title} ${d.docs}`).join("\n");
       }
-
-      // 5. Coaching Info
       if (q.includes("कोचिंग") || q.includes("क्लास") || q.includes("बैच") || q.includes("होमवर्क") || /\b(coaching|class|classes|batch|homework|student)\b/i.test(q)) {
-        const ccList = Array.isArray(cfg.coachingCards) && cfg.coachingCards.length ? cfg.coachingCards : DEFAULT_COACHING_CARDS;
-        return `🎓 ${cfg.coachingName || "शिवा कोचिंग क्लासेस"}:\n` + ccList.map(c => `• ${c.title}: ${c.desc}`).join("\n") + `\n\nअभिभावक ऊपर '🎓 कोचिंग पोर्टल' में 10-अंकों का मोबाइल डालकर हाजिरी, फीस व टेस्ट अंक देख सकते हैं!`;
+        return `🎓 ${cfg.coachingName || "शिवा कोचिंग क्लासेस"}:\n` + normalizeArr(cfg.coachingCards, DEFAULT_COACHING_CARDS).map(c => `• ${c.title}: ${c.desc}`).join("\n") + `\n\nअभिभावक ऊपर '🎓 कोचिंग पोर्टल' में 10-अंकों का मोबाइल डालकर हाजिरी, फीस व टेस्ट अंक देख सकते हैं!`;
       }
-
-      // 6. Shop Timing / Open Status (IST)
       if (q.includes("खुला") || q.includes("बंद") || q.includes("समय") || q.includes("टाइम") || /\b(open|close|closed|time|timing|hours)\b/i.test(q)) {
-        const openNow = isShopOpenNow(publicData.shopStatus || "auto");
-        return `${openNow ? "🟢 केंद्र अभी खुला है!" : "🔴 केंद्र अभी बंद है।"}\n${cfg.timing || "⏰ सोम–शनि: सुबह 9:00 से रात 8:00 | रवि: सुबह 10:00 से शाम 5:00"}`;
+        return `${isShopOpenNow(publicData.shopStatus || "auto") ? "🟢 केंद्र अभी खुला है!" : "🔴 केंद्र अभी बंद है।"}\n${cfg.timing || "⏰ सोम–शनि: सुबह 9:00 से रात 8:00 | रवि: सुबह 10:00 से शाम 5:00"}`;
       }
-
-      // 7. Address / Contact / UPI / Map
-      if (
-        q.includes("पता") || q.includes("कहाँ") || q.includes("कहां") || q.includes("मोबाइल") ||
-        q.includes("फोन") || q.includes("संपर्क") || q.includes("लोकेशन") || q.includes("कॉल") ||
-        /\b(address|location|map|upi|phone|mobile|contact|call|number|whatsapp)\b/i.test(q)
-      ) {
-        const phone10 = normalizePhone10(cfg.phone);
+      if (q.includes("पता") || q.includes("कहाँ") || q.includes("कहां") || q.includes("मोबाइल") || q.includes("फोन") || q.includes("संपर्क") || q.includes("लोकेशन") || q.includes("कॉल") || /\b(address|location|map|upi|phone|mobile|contact|call|number|whatsapp)\b/i.test(q)) {
         const mapTxt = (cfg.showMap && cfg.mapUrl) ? `\n🗺️ Map: ${cfg.mapUrl}` : "";
-        return `📍 पता: ${cfg.address}\n📞 मोबाइल/WhatsApp: +91 ${phone10}\n💳 UPI ID: ${upiId}${mapTxt}`;
+        return `📍 पता: ${cfg.address}\n📞 मोबाइल/WhatsApp: +91 ${normalizePhone10(cfg.phone)}\n💳 UPI ID: ${upiId}${mapTxt}`;
       }
-
-      // 8. Greeting
       if (q.includes("नमस्ते") || q.includes("प्रणाम") || q.includes("राम") || /\b(hi|hello|hii|hey|namaste)\b/i.test(qRaw)) {
         return "नमस्ते! 🙏 बताइए, आज मैं आपकी क्या सहायता कर सकता हूँ? आप टोकन नंबर, रेट लिस्ट, कागजात या कोचिंग के बारे में पूछ सकते हैं।";
       }
-
       return "इस विषय में सही जानकारी देने के लिए आप ऊपर हरी चिप '👤 लाइव बात करें' दबाकर सीधे संचालक (शिवा जी) को संदेश भेज सकते हैं, या नीचे WhatsApp बटन से पूछ सकते हैं।";
     }
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
     let deferredPrompt = null;
-    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
     document.getElementById("pwaInstallBtn").addEventListener("click", async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-      } else {
-        alert("📲 ऐप इंस्टॉल करने के लिए ब्राउज़र के ऊपर (⋮) मेनू में जाकर 'Install app' या 'Add to Home screen' चुनें।");
-      }
+      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+      else alert("📲 ऐप इंस्टॉल करने के लिए ब्राउज़र के ऊपर (⋮) मेनू में जाकर 'Install app' या 'Add to Home screen' चुनें।");
     });
 
     document.getElementById("publicTokenInput").addEventListener("keydown", e => { if (e.key === "Enter") searchPublicToken(); });
     document.getElementById("coachMobileInput").addEventListener("keydown", e => { if (e.key === "Enter") searchCoachingPortal(); });
-
     window.addEventListener("DOMContentLoaded", loadPublicData);
   </script>
 </body>
