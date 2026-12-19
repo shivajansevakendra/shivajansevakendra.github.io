@@ -345,7 +345,7 @@
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
 
-    /* ===== NEW: Multi-step YONO Security Gate & Cloud Login Styles ===== */
+    /* ===== Multi-step Security Gate & Cloud Login Styles ===== */
     .sec-step { display: none; }
     .sec-step.active { display: block; }
     .sec-brand-bar {
@@ -513,7 +513,7 @@
 </head>
 <body>
 
-  <!-- ===== STEP 1 & STEP 2: Multi-Step Security Gate (PC Register -> YONO 6-Digit PIN) ===== -->
+  <!-- ===== STEP 1 & STEP 2: Multi-Step Security Gate (PC Register -> 6-Digit PIN) ===== -->
   <div id="pinScreen" class="overlay show">
     <div class="modal-box" style="max-width:420px; text-align:center; overflow:hidden;">
       <div class="sec-brand-bar">
@@ -532,7 +532,7 @@
         <form onsubmit="registerThisPC(event)" style="text-align:left;">
           <div style="margin-bottom:9px;">
             <label for="pcRegEmail">PC रजिस्टर Email ID</label>
-            <input type="email" id="pcRegEmail" placeholder="shiva.csc3@gmail.com" autocomplete="username" required />
+            <input type="email" id="pcRegEmail" placeholder="रजिस्टर्ड ईमेल दर्ज करें" autocomplete="username" required />
           </div>
           <div style="margin-bottom:12px;">
             <label for="pcRegPass">PC रजिस्टर Password</label>
@@ -546,11 +546,11 @@
         </p>
       </div>
 
-      <!-- STEP 2A: First-time YONO 6-digit PIN setup & confirm -->
+      <!-- STEP 2A: First-time 6-digit PIN setup & confirm -->
       <div id="secStep2Setup" class="sec-step">
         <div id="setupDevInfo" class="dev-info-chip"></div>
         <p style="font-size:0.83rem; color:var(--muted); margin-bottom:6px;">
-          <strong>YONO स्टाइल सुरक्षा:</strong> इस PC के लिए अपना नया <strong>6-अंकों का PIN</strong> सेट करें और कन्फर्म करें।
+          इस PC के लिए अपना नया <strong>6-अंकों का सुरक्षा PIN</strong> सेट करें और कन्फर्म करें।
         </p>
         <label style="text-align:center; color:#1e3a8a;">नया 6-अंकों का PIN</label>
         <div id="yonoSetupDigits" class="yono-pin-row">
@@ -575,10 +575,10 @@
         <p style="font-size:0.73rem; color:var(--muted); margin-top:8px;">आपका PIN SHA-256 एन्क्रिप्टेड रूप में सुरक्षित रहेगा।</p>
       </div>
 
-      <!-- STEP 2B: Returning PC YONO 6-digit PIN login -->
+      <!-- STEP 2B: Returning PC 6-digit PIN login -->
       <div id="secStep2Login" class="sec-step">
         <div id="loginDevInfo" class="dev-info-chip"></div>
-        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:6px;">एडमिन पेज खोलने के लिए अपना <strong>6-अंकों का YONO PIN</strong> दर्ज करें।</p>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:6px;">एडमिन पेज खोलने के लिए अपना <strong>6-अंकों का सुरक्षा PIN</strong> दर्ज करें।</p>
         <div id="yonoLoginDigits" class="yono-pin-row">
           <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
           <input type="password" class="yono-digit" maxlength="1" inputmode="numeric" autocomplete="off" />
@@ -597,7 +597,7 @@
   <!-- Sensitive action 6-digit PIN confirm modal -->
   <div id="pinConfirmModal" class="overlay" style="z-index:260;">
     <div class="modal-box" style="max-width:360px; text-align:center;">
-      <h3 style="margin-bottom:6px;">🔐 6-अंकों का YONO PIN ज़रूरी है</h3>
+      <h3 style="margin-bottom:6px;">🔐 6-अंकों का सुरक्षा PIN ज़रूरी है</h3>
       <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">यह बदलाव करने के लिए अपना 6-अंकों का सुरक्षा PIN डालें।</p>
       <input type="password" id="pinConfirmInput" maxlength="6" inputmode="numeric" placeholder="••••••" autocomplete="off" style="text-align:center; font-size:1.35rem; letter-spacing:8px; margin-bottom:12px;" />
       <div style="display:flex; gap:8px;">
@@ -619,7 +619,7 @@
         <h4>☁️ क्लाउड लॉगिन व सुरक्षित वॉल्ट</h4>
         <p id="cloudModalStatus" style="font-size:0.8rem; font-weight:700; margin-bottom:8px;"></p>
         <div class="form-grid">
-          <input type="email" id="cloudEmail" placeholder="shiva.csc3@gmail.com" autocomplete="username" />
+          <input type="email" id="cloudEmail" placeholder="एडमिन ईमेल दर्ज करें" autocomplete="username" />
           <input type="password" id="cloudPass" placeholder="Password" autocomplete="current-password" />
         </div>
         <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:8px;">
@@ -678,7 +678,7 @@
             </select>
           </div>
           <div>
-            <label>नया 6-अंकों का YONO PIN (बदलने हेतु)</label>
+            <label>नया 6-अंकों का सुरक्षा PIN (बदलने हेतु)</label>
             <input type="password" id="newPinInput" maxlength="6" inputmode="numeric" placeholder="नया 6-अंकों का पिन" />
           </div>
         </div>
@@ -793,7 +793,7 @@
         <form onsubmit="doCloudLoginFromGate(event)">
           <div style="margin-bottom:10px;">
             <label for="gateCloudEmail">Firebase Authentication Email</label>
-            <input type="email" id="gateCloudEmail" value="shiva.csc3@gmail.com" placeholder="shiva.csc3@gmail.com" autocomplete="username" required />
+            <input type="email" id="gateCloudEmail" value="" placeholder="एडमिन ईमेल दर्ज करें" autocomplete="username" required />
           </div>
           <div style="margin-bottom:12px;">
             <label for="gateCloudPass">Firebase Password</label>
@@ -1188,7 +1188,7 @@
       documentsList: JSON.parse(JSON.stringify(DEFAULT_DOCUMENTS))
     };
 
-    // ===== Security Keys (PC Registration + YONO SHA-256 PIN + Active Session) =====
+    // ===== Security Keys (PC Registration + SHA-256 PIN + Active Session) =====
     const SEC_KEYS = {
       pcRegistered: "shiva_pc_registered",
       deviceId: "shiva_device_id",
@@ -1448,7 +1448,7 @@
         (getMyDeviceRegTime() ? `<div>🕒 <strong>रजिस्टर समय:</strong> ${esc(getMyDeviceRegTime())}</div>` : "");
     }
 
-    // ===== YONO 6-Digit Box Wiring =====
+    // ===== 6-Digit PIN Box Wiring =====
     function getDigitsValue(containerId) {
       const inputs = [...document.querySelectorAll(`#${containerId} .yono-digit`)];
       return inputs.map(i => i.value.replace(/\D/g, "")).join("");
@@ -1519,7 +1519,7 @@
         document.getElementById("pcRegPass").value = "";
         setTimeout(() => document.getElementById("pcRegEmail").focus(), 60);
       } else if (stepName === "step2Setup") {
-        badge.textContent = "स्टेप 2 • पहली बार YONO PIN सेट करें";
+        badge.textContent = "स्टेप 2 • पहली बार सुरक्षा PIN सेट करें";
         title.textContent = "🔐 नया 6-अंकों का PIN बनाएं";
         fillDeviceInfoBox("setupDevInfo");
         document.getElementById("secStep2Setup").classList.add("active");
@@ -1527,7 +1527,7 @@
         clearDigitsValue("yonoSetupDigits", true);
         clearDigitsValue("yonoConfirmDigits", false);
       } else {
-        badge.textContent = "स्टेप 2 • YONO PIN लॉगिन";
+        badge.textContent = "स्टेप 2 • सुरक्षा PIN लॉगिन";
         title.textContent = "🔒 6-अंकों का PIN दर्ज करें";
         fillDeviceInfoBox("loginDevInfo");
         document.getElementById("secStep2Login").classList.add("active");
@@ -1600,7 +1600,7 @@
       }
     }
 
-    // ===== STEP 2A: Save YONO 6-Digit PIN (SHA-256 encrypted) =====
+    // ===== STEP 2A: Save 6-Digit PIN (SHA-256 encrypted) =====
     async function saveYonoPinSetup() {
       const pin1 = getDigitsValue("yonoSetupDigits");
       const pin2 = getDigitsValue("yonoConfirmDigits");
@@ -1629,14 +1629,14 @@
         localStorage.setItem(SEC_KEYS.yonoPinFails, "0");
         clearDigitsValue("yonoSetupDigits", false);
         clearDigitsValue("yonoConfirmDigits", false);
-        toast("🔐 6-अंकों का YONO PIN सुरक्षित सेव हो गया!");
+        toast("🔐 6-अंकों का सुरक्षा PIN सेव हो गया!");
         enterAfterPinSuccess();
       } finally {
         btn.disabled = false;
       }
     }
 
-    // ===== STEP 2B: Verify YONO 6-Digit PIN (3-Strike Auto-Reset) =====
+    // ===== STEP 2B: Verify 6-Digit PIN (3-Strike Auto-Reset) =====
     async function unlockAdmin() {
       if (!isPcRegistered()) {
         showSecurityStep("step1");
@@ -1695,7 +1695,7 @@
     }
 
     function lockAdmin() {
-      // Locks back to YONO 6-digit PIN screen (keeps PC registered & Firebase Auth session)
+      // Locks back to 6-digit PIN screen (keeps PC registered & Firebase Auth session)
       sessionStorage.removeItem(SEC_KEYS.unlockedOk);
       clearTimeout(idleTimer);
       stopSessionMonitoring();
@@ -1859,7 +1859,7 @@
         const payload = {
           deviceId: myId,
           deviceName: getMyDeviceName(),
-          email: (fbSession && fbSession.email) ? fbSession.email : "shiva.csc3@gmail.com",
+          email: (fbSession && fbSession.email) ? fbSession.email : "",
           loginTime: nowStr,
           lastActive: nowStr,
           loginTs: nowTs,
@@ -2582,7 +2582,7 @@
 
     function openSettings() {
       updateCloudBadge();
-      document.getElementById("cloudEmail").value = (fbSession && fbSession.email) || "shiva.csc3@gmail.com";
+      document.getElementById("cloudEmail").value = (fbSession && fbSession.email) || "";
       document.getElementById("cfgShopStatus").value = shopStatus;
       document.getElementById("cfgUpi").value = shopUpiId;
       document.getElementById("cfgShopName").value = whiteCfg.shopName || "";
@@ -2612,7 +2612,7 @@
     async function saveAllSettings() {
       const newPin = document.getElementById("newPinInput").value.trim();
       if (newPin) {
-        if (!/^\d{6}$/.test(newPin)) return alert("नया YONO PIN केवल 6-अंकों का नंबर होना चाहिए!");
+        if (!/^\d{6}$/.test(newPin)) return alert("नया सुरक्षा PIN केवल 6-अंकों का नंबर होना चाहिए!");
         const newHash = await sha256Hex(newPin);
         localStorage.setItem(SEC_KEYS.yonoPinHash, newHash);
       }
@@ -3783,7 +3783,7 @@
       updateCloudBadge();
     }
 
-    // ===== YONO 6-Digit PIN protection for sensitive changes =====
+    // ===== 6-Digit Security PIN protection for sensitive changes =====
     let pinConfirmAction = null, pinConfirmCancel = null;
     function requirePin(action, onCancel) {
       if (!getYonoPinHash()) { action(); return; }
@@ -3828,7 +3828,7 @@
     }
     document.getElementById("pinConfirmInput").addEventListener("keydown", e => { if (e.key === "Enter") submitPinConfirm(); });
 
-    // जिन कामों में बदलाव/डिलीट/रीस्टोर होता है, उन पर 6-अंकों का YONO PIN लगाया गया है
+    // जिन कामों में बदलाव/डिलीट/रीस्टोर होता है, उन पर 6-अंकों का सुरक्षा PIN लगाया गया है
     ["saveAllSettings", "resetWebsiteContentDefaults", "manualCloudLogout", "manualCloudRestore",
      "restoreJsonBackup", "editRateItem", "delRateItem", "delToken", "delBankTx", "delStudent",
      "delExpense", "resetAllMonthlyFees", "deleteChatThread", "startNewDay"
