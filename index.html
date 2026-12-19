@@ -9,7 +9,6 @@
   <meta name="geo.region" content="IN-CT" />
   <meta name="geo.placename" content="Daulatpur, Dandgaon, Udaipur, Surguja, Chhattisgarh" />
 
-  <!-- Open Graph / WhatsApp / Twitter Share -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="hi_IN" />
   <meta property="og:title" content="शिवा जन सेवा केंद्र एवं शिवा कोचिंग क्लासेस - दौलतपुर, उदयपुर (सरगुजा)" />
@@ -308,7 +307,7 @@
     <div class="chat-head">
       <div>
         <strong style="font-size:.94rem;">🤖 शिवा डिजिटल सहायक</strong>
-        <div id="chatModeLabel" style="font-size:.72rem;color:#bfdbfe;">त्वरित उत्तर व लाइव सहायता</div>
+        <div id="chatModeLabel" style="font-size:.72rem;color:#bfdbfe;">त्वरित उत्तर व WhatsApp सहायता</div>
       </div>
       <button type="button" aria-label="चैट बंद करें" onclick="toggleChatDrawer()" style="background:rgba(255,255,255,.2);border:none;color:#fff;padding:4px 9px;border-radius:7px;cursor:pointer;font-weight:700;">✖</button>
     </div>
@@ -322,14 +321,14 @@
     </div>
     <div id="chatMsgsBox" class="chat-msgs" aria-live="polite"></div>
     <div id="chatLiveTools" class="chat-live-tools">
-      <span id="chatUserSummary">👤 लाइव चैट</span>
+      <span id="chatUserSummary">👤 संचालक को संदेश भेजें</span>
       <span style="display:flex;gap:6px;">
         <button type="button" onclick="editChatUserInfo()" style="border:1px solid #86efac;background:#fff;color:#166534;border-radius:6px;padding:2px 7px;font-size:.72rem;font-weight:700;cursor:pointer;">✏️ नाम बदलें</button>
         <button type="button" onclick="startFreshLiveChat()" style="border:1px solid #86efac;background:#fff;color:#166534;border-radius:6px;padding:2px 7px;font-size:.72rem;font-weight:700;cursor:pointer;">🔄 नई चैट</button>
       </span>
     </div>
     <div id="chatLiveInfoForm" class="chat-live-form">
-      <div style="font-size:.76rem;font-weight:700;color:#92400e;">👤 संचालक से लाइव जुड़ने के लिए अपना नाम व मोबाइल लिखें:</div>
+      <div style="font-size:.76rem;font-weight:700;color:#92400e;">👤 संचालक को संदेश भेजने के लिए अपना नाम व मोबाइल लिखें (जवाब WhatsApp/कॉल पर मिलेगा):</div>
       <div style="display:flex;gap:6px;">
         <input type="text" id="chatUserName" maxlength="50" placeholder="आपका नाम *" style="min-height:34px;padding:5px 8px;font-size:.82rem;" />
         <input type="tel" id="chatUserMobile" maxlength="10" inputmode="numeric" placeholder="मोबाइल (10 अंक)" style="min-height:34px;padding:5px 8px;font-size:.82rem;" oninput="this.value=this.value.replace(/\D/g,'')" />
@@ -443,6 +442,10 @@
         return "chat_" + Array.from(arr, n => n.toString(16).padStart(8, "0")).join("");
       }
       return "chat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+    }
+    function safeChatPathId() {
+      const clean = String(chatId || "").replace(/[^a-zA-Z0-9_-]/g, "");
+      return /^chat_[a-zA-Z0-9_-]{16,64}$/.test(clean) ? encodeURIComponent(clean) : "";
     }
 
     function isShopOpenNow(mode) {
@@ -721,11 +724,11 @@
       }
     }
 
-    // Smart Assistant Bot + 2-Way Live Chat
+    // Smart Assistant Bot + Send-Only Live Message (Replies via WhatsApp / Call)
     let chatId = localStorage.getItem("shiva_live_chat_id") || "";
     let liveChatActive = localStorage.getItem("shiva_live_chat_active") === "1";
-    let localBotMsgs = [{ sender:"bot", text:"नमस्ते! 🙏 मैं शिवा जन सेवा केंद्र एवं कोचिंग क्लासेस का डिजिटल सहायक हूँ।\n\nआप मुझसे पूछ सकते हैं:\n• कोई 6-अंकों का टोकन नंबर लिखें\n• सेवा शुल्क / रेट लिस्ट\n• पैन / जाति / आयुष्मान के कागजात\n• कोचिंग या दुकान का समय\n\nया सीधे संचालक से बात करने के लिए '👤 लाइव बात करें' दबाएं।", time:"" }];
-    let liveMsgs = [], chatPollTimer = null, lastLiveChatSig = "", liveWelcomeShown = false;
+    let localBotMsgs = [{ sender:"bot", text:"नमस्ते! 🙏 मैं शिवा जन सेवा केंद्र एवं कोचिंग क्लासेस का डिजिटल सहायक हूँ।\n\nआप मुझसे पूछ सकते हैं:\n• कोई 6-अंकों का टोकन नंबर लिखें\n• सेवा शुल्क / रेट लिस्ट\n• पैन / जाति / आयुष्मान के कागजात\n• कोचिंग या दुकान का समय\n\nसंचालक को संदेश भेजने के लिए '👤 लाइव बात करें' दबाएं (जवाब WhatsApp या कॉल पर मिलेगा)।", time:"" }];
+    let liveMsgs = [], chatPollTimer = null, lastLiveChatSig = "", liveWelcomeShown = false, replyPrivacyNoticeShown = false;
 
     function updateChatModeUI() {
       const lbl = document.getElementById("chatModeLabel"), chip = document.getElementById("liveToggleChip");
@@ -733,14 +736,14 @@
       const sumEl = document.getElementById("chatUserSummary"), inp = document.getElementById("chatInput");
       const savedName = localStorage.getItem("shiva_chat_user_name") || "", savedMob = localStorage.getItem("shiva_chat_user_mob") || "";
       if (liveChatActive) {
-        lbl.textContent = "🟢 लाइव चैट चालू (संचालक से जुड़े)";
+        lbl.textContent = "🟢 संदेश मोड (जवाब WhatsApp/कॉल पर)";
         chip.textContent = "🤖 बॉट पर वापस जाएं"; chip.style.background = "#fef3c7"; chip.style.color = "#92400e"; chip.style.borderColor = "#fde68a";
         inp.placeholder = "संचालक को संदेश लिखें...";
         infoForm.style.display = savedName ? "none" : "flex";
         toolsBar.style.display = "flex";
-        sumEl.textContent = savedName ? `👤 ${savedName}${savedMob ? " (" + savedMob + ")" : ""}` : "👤 लाइव चैट";
+        sumEl.textContent = savedName ? `👤 ${savedName}${savedMob ? " (" + savedMob + ")" : ""}` : "👤 संचालक को संदेश भेजें";
       } else {
-        lbl.textContent = "त्वरित उत्तर व लाइव सहायता";
+        lbl.textContent = "त्वरित उत्तर व WhatsApp सहायता";
         chip.textContent = "👤 लाइव बात करें"; chip.style.background = "#dcfce7"; chip.style.color = "#166534"; chip.style.borderColor = "#86efac";
         inp.placeholder = "सवाल या 6-अंकों का टोकन लिखें...";
         infoForm.style.display = "none"; toolsBar.style.display = "none";
@@ -753,8 +756,8 @@
       document.getElementById("chatUserName").focus();
     }
     function startFreshLiveChat() {
-      if (!confirm("क्या नई लाइव चैट शुरू करनी है?")) return;
-      chatId = ""; liveMsgs = []; lastLiveChatSig = "";
+      if (!confirm("क्या नई चैट शुरू करनी है?")) return;
+      chatId = ""; liveMsgs = []; lastLiveChatSig = ""; replyPrivacyNoticeShown = false;
       localStorage.removeItem("shiva_live_chat_id");
       localStorage.removeItem("shiva_chat_user_name");
       localStorage.removeItem("shiva_chat_user_mob");
@@ -775,7 +778,10 @@
       localStorage.setItem("shiva_live_chat_active", liveChatActive ? "1" : "0");
       updateChatModeUI();
       if (liveChatActive) {
-        if (!liveWelcomeShown) { liveWelcomeShown = true; localBotMsgs.push({ sender:"bot", text:"👤 लाइव चैट शुरू हो गई है! अपना नाम लिखें और नीचे संदेश भेजें — केंद्र से जवाब यहीं दिखेगा।", time:"" }); }
+        if (!liveWelcomeShown) {
+          liveWelcomeShown = true;
+          localBotMsgs.push({ sender:"bot", text:"👤 आप संचालक को संदेश भेज सकते हैं। प्राइवेसी Rules के कारण रिप्लाई इस बॉक्स में नहीं दिखेगा — संचालक आपसे WhatsApp या कॉल पर संपर्क करेंगे।", time:"" });
+        }
         if (chatId) { fetchLiveChatMessages(true); startChatPolling(); }
       } else clearInterval(chatPollTimer);
       renderChatMessages(true);
@@ -817,24 +823,43 @@
       if (uMob) localStorage.setItem("shiva_chat_user_mob", uMob); else if (infoOpen) localStorage.removeItem("shiva_chat_user_mob");
       updateChatModeUI();
       if (!chatId) { chatId = makeRandomChatId(); localStorage.setItem("shiva_live_chat_id", chatId); }
+      const sid = safeChatPathId();
+      if (!sid) return;
       const msgObj = { sender:"user", text:text.slice(0, 390), time:nowTime, ts:Date.now() };
       liveMsgs.push(msgObj); lastLiveChatSig = `${liveMsgs.length}:${msgObj.ts}`; renderChatMessages(true);
       try {
-        await fetch(`${FIREBASE_URL}/live_chats/${chatId}.json`, {
+        await fetch(`${FIREBASE_URL}/live_chats/${sid}.json`, {
           method:"PATCH", headers:{ "Content-Type":"application/json" },
           body: JSON.stringify({ name:uName.slice(0, 50), mobile:uMob.slice(0, 15), unreadAdmin:true, updatedAt:new Date().toLocaleString("hi-IN"), updatedTs:Date.now() })
         });
-        await fetch(`${FIREBASE_URL}/live_chats/${chatId}/messages.json`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(msgObj) });
-        startChatPolling();
+        await fetch(`${FIREBASE_URL}/live_chats/${sid}/messages.json`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(msgObj) });
+        const waNum = "91" + normalizePhone10(cfg.phone);
+        const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(`नमस्ते ${cfg.shopName}, मेरा नाम ${uName} है। संदेश: ${text}`)}`;
+        localBotMsgs.push({ sender:"bot", text:`✅ संदेश संचालक तक पहुँच गया है। जवाब WhatsApp या कॉल पर मिलेगा:\n${waUrl}`, time:nowTime });
+        renderChatMessages(true);
       } catch (err) {
-        localBotMsgs.push({ sender:"bot", text:"⚠️ संदेश भेजने में इंटरनेट समस्या आई। कृपया WhatsApp से संपर्क करें।", time:nowTime });
+        localBotMsgs.push({ sender:"bot", text:"⚠️ संदेश भेजने में इंटरनेट समस्या आई। कृपया नीचे WhatsApp से संपर्क करें।", time:nowTime });
         renderChatMessages(true);
       }
     }
     async function fetchLiveChatMessages(forceScroll) {
-      if (!chatId) return;
+      const sid = safeChatPathId();
+      if (!sid) return;
       try {
-        const r = await fetch(`${FIREBASE_URL}/live_chats/${chatId}/messages.json?t=${Date.now()}`);
+        const r = await fetch(`${FIREBASE_URL}/live_chats/${sid}/messages.json?t=${Date.now()}`);
+        if (r.status === 401 || r.status === 403) {
+          clearInterval(chatPollTimer);
+          if (!replyPrivacyNoticeShown) {
+            replyPrivacyNoticeShown = true;
+            localBotMsgs.push({
+              sender:"bot",
+              text:"🔒 प्राइवेसी Rules के कारण ब्राउज़र में रिप्लाई नहीं दिखता। संचालक का जवाब WhatsApp या कॉल पर मिलेगा।",
+              time:""
+            });
+            renderChatMessages(true);
+          }
+          return;
+        }
         const d = await r.json();
         if (d === null) { if (liveMsgs.length) { liveMsgs = []; lastLiveChatSig = ""; renderChatMessages(false); } return; }
         if (d && !d.error) {
@@ -844,7 +869,7 @@
         }
       } catch (e) {}
     }
-    function startChatPolling() { clearInterval(chatPollTimer); chatPollTimer = setInterval(() => fetchLiveChatMessages(false), 4500); }
+    function startChatPolling() { clearInterval(chatPollTimer); chatPollTimer = setInterval(() => fetchLiveChatMessages(false), 15000); }
 
     async function getSmartBotReply(qRaw) {
       const q = qRaw.toLowerCase();
@@ -880,7 +905,7 @@
       if (q.includes("नमस्ते") || q.includes("प्रणाम") || q.includes("राम") || /\b(hi|hello|hii|hey|namaste)\b/i.test(qRaw)) {
         return "नमस्ते! 🙏 बताइए, आज मैं आपकी क्या सहायता कर सकता हूँ? आप टोकन नंबर, रेट लिस्ट, कागजात या कोचिंग के बारे में पूछ सकते हैं।";
       }
-      return "इस विषय में सही जानकारी देने के लिए आप ऊपर हरी चिप '👤 लाइव बात करें' दबाकर सीधे संचालक (शिवा जी) को संदेश भेज सकते हैं, या नीचे WhatsApp बटन से पूछ सकते हैं।";
+      return "इस विषय में सही जानकारी देने के लिए आप ऊपर हरी चिप '👤 लाइव बात करें' दबाकर संचालक को संदेश भेज सकते हैं, या नीचे WhatsApp बटन से पूछ सकते हैं।";
     }
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
